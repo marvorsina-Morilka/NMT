@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>house h-w 3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --surface: #ffffff;
+      --accent: #4f46e5;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.7;
+    }
+
+    .blank-input {
+      display: inline-block;
+      min-width: 8rem;
+      max-width: 100%;
+      padding: 0.2rem 0.65rem;
+      margin: 0.1rem 0.2rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.15s ease;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(.chip-used) {
+      transform: translateY(-1px);
+      border-color: #6366f1;
+      background-color: #eef2ff;
+    }
+
+    .word-chip.chip-used {
+      opacity: 0.42;
+      background-color: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm shadow-sm">
+            🏘️
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            house h-w 3
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови • Максимум: <strong class="text-slate-700">20 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 20
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: Intelligent homes (10 points)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1 • Reading &amp; Vocabulary
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Intelligent homes (1–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Complete the text with the correct words from the word bank. (Натисніть на слово в банку, щоб підставити його в активне поле, або впишіть вручну).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <!-- Word Bank 1 -->
+      <div class="mt-5 p-4 rounded-xl bg-indigo-50/70 border border-indigo-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-900 mb-2.5">
+          Банк слів (Word bank)
+        </div>
+        <div id="ex1-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Text 1 -->
+      <article id="ex1-text" class="mt-6 space-y-4 p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-slate-800 text-base leading-loose">
+        <!-- Populated dynamically via JS -->
+      </article>
+    </section>
+
+    <!-- =========================================================
+         READING REFERENCE SECTION: Unusual Homes (Texts A–F)
+    ========================================================== -->
+    <section aria-labelledby="reading-ref-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md mb-1.5">
+            Тексти для читання • Context Reference
+          </span>
+          <h2 id="reading-ref-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Unusual Homes (Texts A–F)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Ознайомтеся з текстами A–F, щоб побачити нову лексику в контексті перед виконанням Вправи 2.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="toggle-texts-btn"
+          aria-expanded="true"
+          class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+        >
+          Згорнути тексти
+        </button>
+      </div>
+
+      <div id="reading-cards-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: Vocabulary in Context (10 points)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2 • Vocabulary in Context
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the sentences with the correct words or phrases from the box (1–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Доповніть речення словами або словосполученнями з рамки (натисніть на фразу в банку або впишіть її в поле).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <!-- Word Bank 2 -->
+      <div class="mt-5 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2.5">
+          Банк слів і фраз (Word bank)
+        </div>
+        <div id="ex2-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Sentences 1–10 -->
+      <div id="ex2-sentences" class="mt-6 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACTION BUTTONS (ONLY TWO BUTTONS, NO "SHOW ANSWERS")
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання «house h-w 3»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити результати», щоб дізнатися загальний бал, відсоток виконання та розбивку по вправах.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Очистити все
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-indigo-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «house h-w 3»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-center">
+            <div class="text-xs font-semibold uppercase text-indigo-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-0.5">0 / 20 балів</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Visual Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <span>Загальний прогрес виконання</span>
+          <span id="overall-bar-label">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Exercise-by-Exercise Breakdown -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. DATA & ACCEPTED ANSWERS (Total = 10 + 10 = 20 points)
+      // =========================================================================
+
+      // Exercise 1: Intelligent homes (10 points)
+      const EX1_WORD_BANK = [
+        'scroll', 'households', 'electronic', 'mood', 'delivery',
+        'unbelievable', 'store', 'likely', 'dramatic', 'expression'
+      ];
+
+      const EX1_ANSWERS = {
+        1: 'electronic',
+        2: 'store',
+        3: 'unbelievable',
+        4: 'delivery',
+        5: 'dramatic',
+        6: 'scroll',
+        7: 'expression',
+        8: 'mood',
+        9: 'households',
+        10: 'likely'
+      };
+
+      // Reading Reference: Unusual Homes (Texts A–F)
+      const READING_TEXTS = [
+        {
+          letter: 'A',
+          title: 'Canal boat living',
+          body: 'Gina can only get to her home by cautiously walking across a narrow wooden plank. She’s been living with her partner Tom and 18-month-old daughter Kyra on a 15-metre canal boat for just over a year. Living on a boat is an exercise in making the most of every centimetre of space. ‘It’s really hard to keep it tidy,’ says Gina. ‘The space is just enough at the moment, but there’s no room for stuff you don’t need. And I can’t imagine how it’s going to be as Kyra gets bigger.’ At the moment, Kyra seems to love it, most of all because she’s surrounded by ducks!'
+        },
+        {
+          letter: 'B',
+          title: 'Nick Weston’s tree house',
+          body: 'Have you ever thought of getting away from it all — escaping from conventional ways of living? That’s exactly what Nick Weston did when he moved out of London. He spent £170 on wood, and built a tree house in West Sussex. Constructing the house was hard. Due to the limited budget, Nick and his friends had to cut down nearby trees to make support posts for the house. Nick managed to live off the land for six months, eating mainly the things that he could grow in his vegetable garden, or find in the countryside. The practical advice on how he did it is an inspiration to anyone considering this way of life.'
+        },
+        {
+          letter: 'C',
+          title: 'A renovation project',
+          body: 'If you’d asked me what kind of property I wanted to buy with an eighteen-month-old and a three-month-old baby, I would have said, ‘something that I can just move straight into.’ So why, oh why, did I buy a house that an old lady and her ten cats had just vacated — a house that needed the electrics and central heating replacing as well as a new kitchen and new bathroom? That’s not to mention the flooring, decorating, fences, etc. The list goes on and on. But, although it certainly wasn’t what I had in mind when I first started looking, now that we’ve done all the work, it’s absolutely perfect!'
+        },
+        {
+          letter: 'D',
+          title: 'Double-decker bus in Horsham',
+          body: 'If you’re looking for a cool property to live in, then why not consider a double-decker bus? There’s a double bedroom, bathroom, kitchen, lounge and toilet. It also has a 200-litre water tank and has been fully wired by its electrician owner, so there are all the modern-day comforts on board that you’d expect from a normal home, such as a television, a microwave and a coffee machine. The bus is currently located in the town of Horsham, but the beauty of living on a bus is that if you need a change of scenery, you can just start up the engine and drive your property somewhere else. There are plenty of caravan sites in the UK that will be happy to have you on site!'
+        },
+        {
+          letter: 'E',
+          title: 'The Oxford ‘shark house’',
+          body: 'It’s easy to see how the so-called ‘shark house’ in Oxford got its name. It was in 1986 that a local journalist, Bill Heine, decided it would be a good idea to have a giant shark installed on the roof of his house. The shark is 7.5 metres long and made of fibreglass. Heine’s modest red-brick terraced property soon became a major attraction with many people posting comments and photos of it online. Oxford City Council ordered Heine to remove the shark, saying he did not have the necessary building permission to put it there. However, it is still there today.'
+        },
+        {
+          letter: 'F',
+          title: 'Freddie and Maya Stark’s yurt',
+          body: 'This home is similar to the traditional Mongolian tent called a yurt. Freddie and Maya Stark wanted to feel more closely connected to nature. The interior of the yurt is dark because the windows are small, and the only heating comes from a central wood-burning stove. ‘We don’t mind the darkness — it’s cosy — and with the countryside right outside, we see the seasons and the weather change. We can’t imagine living anywhere else.’ We asked them whether living together in one small room was a problem. ‘Sometimes,’ Maya said. ‘But it’s easy to get some personal space — by going out for a long walk!’'
+        }
+      ];
+
+      // Exercise 2: Vocabulary in Context (10 points)
+      const EX2_WORD_BANK = [
+        'change of scenery',
+        'live off the land',
+        'located',
+        'narrow',
+        'on board',
+        'support posts',
+        'surrounded',
+        'vacate',
+        'wood-burning stove',
+        'wooden plank'
+      ];
+
+      const EX2_ITEMS = [
+        {
+          id: 1,
+          before: 'The old buildings of central Amsterdam rest on ',
+          after: ' embedded in the bottom of the canals.',
+          answer: 'support posts'
+        },
+        {
+          id: 2,
+          before: 'More than one million UK households use a ',
+          after: ' to heat their homes during the winter.',
+          answer: 'wood-burning stove'
+        },
+        {
+          id: 3,
+          before: 'When I graduated, I was asked to ',
+          after: ' my university flat.',
+          answer: 'vacate'
+        },
+        {
+          id: 4,
+          before: 'I was able to make a new bookshelf for my living room by recycling an old ',
+          after: '.',
+          answer: 'wooden plank'
+        },
+        {
+          id: 5,
+          before: 'My parents retired to the countryside because they wanted a ',
+          after: '.',
+          answer: 'change of scenery'
+        },
+        {
+          id: 6,
+          before: 'You can find a range of accommodation ',
+          after: ' our cruise liners.',
+          answer: 'on board'
+        },
+        {
+          id: 7,
+          before: 'It’s our dream to ',
+          after: ': keeping chickens and sheep, and growing our own vegetables.',
+          answer: 'live off the land'
+        },
+        {
+          id: 8,
+          before: 'The roads in this old town are extremely ',
+          after: ': it’s impossible for two cars to pass each other.',
+          answer: 'narrow'
+        },
+        {
+          id: 9,
+          before: 'We’re going to have a picnic in a beautiful spot – it’s a lake that’s completely ',
+          after: ' by trees.',
+          answer: 'surrounded'
+        },
+        {
+          id: 10,
+          before: 'Our offices are conveniently ',
+          after: ' a few minutes from the station.',
+          answer: 'located'
+        }
+      ];
+
+      let lastFocusedInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. RENDERERS & WORD BANK SYNC
+      // =========================================================================
+      function syncWordBankAvailability(exName) {
+        const inputs = Array.from(document.querySelectorAll(`input[data-ex="${exName}"]`));
+        const usedCounts = {};
+
+        inputs.forEach((inp) => {
+          const val = normalize(inp.value);
+          if (val) {
+            usedCounts[val] = (usedCounts[val] || 0) + 1;
+          }
+        });
+
+        const chips = Array.from(document.querySelectorAll(`.word-chip[data-ex="${exName}"]`));
+        const seenCounts = {};
+
+        chips.forEach((chip) => {
+          const wordNorm = normalize(chip.dataset.word);
+          seenCounts[wordNorm] = (seenCounts[wordNorm] || 0) + 1;
+          if ((usedCounts[wordNorm] || 0) >= seenCounts[wordNorm]) {
+            chip.classList.add('chip-used');
+          } else {
+            chip.classList.remove('chip-used');
+          }
+        });
+      }
+
+      function renderWordBank(containerId, words, exName) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+
+        words.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.dataset.ex = exName;
+          btn.dataset.word = word;
+          btn.className = 'word-chip px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-sm font-medium text-slate-800 shadow-2xs cursor-pointer';
+
+          btn.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll(`input[data-ex="${exName}"]`));
+            let target = null;
+
+            if (
+              lastFocusedInput &&
+              lastFocusedInput.dataset.ex === exName &&
+              !lastFocusedInput.value.trim()
+            ) {
+              target = lastFocusedInput;
+            } else if (
+              lastFocusedInput &&
+              lastFocusedInput.dataset.ex === exName &&
+              document.activeElement === lastFocusedInput
+            ) {
+              target = lastFocusedInput;
+            } else {
+              target = inputs.find((inp) => !inp.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = word;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              // Advance focus to next empty input if available
+              const nextEmpty = inputs.find((inp) => !inp.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                lastFocusedInput = nextEmpty;
+              } else {
+                lastFocusedInput = target;
+              }
+
+              syncWordBankAvailability(exName);
+              updateFilledCount();
+            }
+          });
+
+          container.appendChild(btn);
+        });
+      }
+
+      function createInputSlot(exName, gapId, widthClass) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.dataset.ex = exName;
+        inp.dataset.id = String(gapId);
+        inp.className = `blank-input ${widthClass || 'w-36'}`;
+        inp.placeholder = `(${gapId})`;
+        inp.setAttribute('aria-label', `${exName} gap ${gapId}`);
+
+        inp.addEventListener('focus', () => {
+          lastFocusedInput = inp;
+        });
+
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          syncWordBankAvailability(exName);
+          updateFilledCount();
+        });
+
+        // Clicking a filled input when grading is cleared or double-clicking clears it back to word bank
+        inp.addEventListener('dblclick', () => {
+          if (inp.value.trim()) {
+            inp.value = '';
+            inp.classList.remove('is-correct', 'is-wrong');
+            const fb = wrap.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            syncWordBankAvailability(exName);
+            updateFilledCount();
+          }
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function renderExercise1() {
+        renderWordBank('ex1-wordbank', EX1_WORD_BANK, 'ex1');
+        const container = document.getElementById('ex1-text');
+        container.innerHTML = '';
+
+        const p1 = document.createElement('p');
+        p1.append('Our homes have become much smarter lately. We now live in houses which contain ');
+        p1.append(createInputSlot('ex1', 1, 'w-32'));
+        p1.append(' devices that make our lives easier and more entertaining, and in the future, they will do even more.');
+
+        const p2 = document.createElement('p');
+        p2.append('There’s good news for those who hate shopping. In the past, fridges were just somewhere cold to ');
+        p2.append(createInputSlot('ex1', 2, 'w-28'));
+        p2.append(' your food. It may sound ');
+        p2.append(createInputSlot('ex1', 3, 'w-36'));
+        p2.append(', but very soon intelligent refrigerators will be able to automatically generate a shopping list. Then they will arrange a door-to-door ');
+        p2.append(createInputSlot('ex1', 4, 'w-32'));
+        p2.append(' to your home.');
+
+        const p3 = document.createElement('p');
+        p3.append('Televisions have gone through the most ');
+        p3.append(createInputSlot('ex1', 5, 'w-32'));
+        p3.append(' changes recently. We can now use voice control to pause what we’re watching and ');
+        p3.append(createInputSlot('ex1', 6, 'w-28'));
+        p3.append(' through a list of available channels. And it seems very likely that soon our TVs will be able to tell from the ');
+        p3.append(createInputSlot('ex1', 7, 'w-32'));
+        p3.append(' on your face how you are feeling. Then they will offer suggestions of what to watch based on your ');
+        p3.append(createInputSlot('ex1', 8, 'w-28'));
+        p3.append('.');
+
+        const p4 = document.createElement('p');
+        p4.append('Smart showers now offer personalized water flow and temperature control for each adult family member with additional parental control – perfect for ');
+        p4.append(createInputSlot('ex1', 9, 'w-36'));
+        p4.append(' with teenagers who stay too long in the bathroom!');
+
+        const p5 = document.createElement('p');
+        p5.append('Mobile phones and the Internet have already become an important part of our daily routine. It’s very ');
+        p5.append(createInputSlot('ex1', 10, 'w-28'));
+        p5.append(' that technology will soon control every aspect of our lives, from our diet to the settings of our electric toothbrush.');
+
+        container.append(p1, p2, p3, p4, p5);
+      }
+
+      function renderReadingReference() {
+        const grid = document.getElementById('reading-cards-grid');
+        grid.innerHTML = '';
+
+        READING_TEXTS.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-800 text-white text-xs font-bold">
+                ${item.letter}
+              </span>
+              <h3 class="text-sm font-bold text-slate-900">${item.title}</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.body}</p>
+          `;
+          grid.appendChild(card);
+        });
+
+        const toggleBtn = document.getElementById('toggle-texts-btn');
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = grid.classList.toggle('hidden');
+          toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+          toggleBtn.textContent = isHidden ? 'Розгорнути тексти' : 'Згорнути тексти';
+        });
+      }
+
+      function renderExercise2() {
+        renderWordBank('ex2-wordbank', EX2_WORD_BANK, 'ex2');
+        const container = document.getElementById('ex2-sentences');
+        container.innerHTML = '';
+
+        EX2_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 leading-relaxed';
+
+          const num = document.createElement('strong');
+          num.className = 'text-emerald-700 mr-1.5';
+          num.textContent = `${item.id}.`;
+
+          const inputWrap = createInputSlot('ex2', item.id, 'w-44');
+
+          row.append(num, item.before, inputWrap, item.after);
+          container.appendChild(row);
+        });
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & SUMMARY (NO ANSWER KEYS REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setStatusBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1 (10 points)
+        let ex1Score = 0;
+        Object.entries(EX1_ANSWERS).forEach(([id, expectedWord]) => {
+          const inp = document.querySelector(`input[data-ex="ex1"][data-id="${id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const isRight = raw.length > 0 && normalize(raw) === normalize(expectedWord);
+
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex1Score += 1;
+          setStatusBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 2. Exercise 2 (10 points)
+        let ex2Score = 0;
+        EX2_ITEMS.forEach((item) => {
+          const inp = document.querySelector(`input[data-ex="ex2"][data-id="${item.id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const isRight = raw.length > 0 && normalize(raw) === normalize(item.answer);
+
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex2Score += 1;
+          setStatusBadge(slot, isRight, raw.length === 0);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: Intelligent homes', earned: ex1Score, max: 10 },
+          { title: 'Вправа 2: Vocabulary in Context', earned: ex2Score, max: 10 }
+        ];
+
+        const totalEarned = breakdown.reduce((sum, b) => sum + b.earned, 0);
+        const totalMax = breakdown.reduce((sum, b) => sum + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        renderResultsPanel(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function renderResultsPanel(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax} балів`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('overall-bar-label').textContent = `${pct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+        let comment = 'Відмінний результат! Ви чудово засвоїли нову лексику з теми «Homes».';
+        if (pct < 50) {
+          comment = 'Варто ще раз переглянути тексти A–F та значення слів у банку і спробувати виконати завдання уважніше.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Зверніть увагу на виділені червоним поля та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-indigo-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        clearFeedback();
+        syncWordBankAvailability('ex1');
+        syncWordBankAvailability('ex2');
+        lastFocusedInput = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderReadingReference();
+        renderExercise2();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

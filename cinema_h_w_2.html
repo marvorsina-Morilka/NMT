@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cinema h/w-2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #2563eb;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .worksheet-select {
+      padding: 0.45rem 0.75rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.6rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .worksheet-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .worksheet-select.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .worksheet-select.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .phrase-pill {
+      transition: all 0.15s ease;
+    }
+
+    .phrase-pill.selected {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .phrase-pill.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .phrase-pill.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            🎞️
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            cinema h/w-2
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з лексики та ідіом кіно • Максимум: <strong class="text-slate-700">40 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 40
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: MOVIE VOCABULARY ANTONYMS — Part A (10 points)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1 • Movie Vocabulary Antonyms (Part A)
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Match the words 1–10 with their opposites a–j
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Зіставте кожне слово (1–10) з протилежним за значенням словом (a–j).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <div id="ex1-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: MOVIE VOCABULARY ANTONYMS — Part B (10 points)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2 • Movie Vocabulary Antonyms (Part B)
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Match the words 1–10 with their opposites a–j
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Зіставте слова з другої частини (1–10) з відповідними антонімами (a–j).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <div id="ex2-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3: MOVIE IDIOMS — Task One (5 points)
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3 • Movie Idioms (Task One)
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Match the idioms 1–5 with the definitions a–e
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            З’єднайте кожну кіноідіому (1–5) з її значенням (a–e).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          5 балів
+        </span>
+      </div>
+
+      <div id="ex3-container" class="space-y-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 4: MOVIE IDIOMS — Task Two (5 points)
+    ========================================================== -->
+    <section aria-labelledby="ex4-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 4 • Movie Idioms (Task Two)
+          </span>
+          <h2 id="ex4-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the sentences with the correct idiom from Task One (1–5)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильну ідіому з першого завдання для кожного речення (1–5).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          5 балів
+        </span>
+      </div>
+
+      <div id="ex4-container" class="space-y-3.5 text-slate-800 text-sm sm:text-base">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 5: MOVIE IDIOMS — Task Three (5 points)
+    ========================================================== -->
+    <section aria-labelledby="ex5-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 5 • Movie Idioms &amp; Phrases (Task Three)
+          </span>
+          <h2 id="ex5-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Choose the missing words to form the phrase (1–5)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильний варіант слів, щоб утворити стійкий вираз чи ідіому у кожному реченні (1–5).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          5 балів
+        </span>
+      </div>
+
+      <div id="ex5-container" class="space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET BAR
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання «cinema h/w-2»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити результати», щоб побачити загальний бал, відсоток та розбивку по всіх 5 вправах.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL (40 POINTS MAX)
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «cinema h/w-2»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 40</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Visual Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <span>Загальний відсоток виконання</span>
+          <span id="overall-progress-label">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown across all 5 exercises -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXERCISE DATA & ANSWER KEYS (10 + 10 + 5 + 5 + 5 = 40 points total)
+      // =========================================================================
+
+      // Exercise 1: Antonyms Part A (10 points)
+      const EX1_OPPOSITES = [
+        { key: 'a', word: 'loss' },
+        { key: 'b', word: 'tragedy' },
+        { key: 'c', word: 'ordinary' },
+        { key: 'd', word: 'actor' },
+        { key: 'e', word: 'discouraging' },
+        { key: 'f', word: 'nervous' },
+        { key: 'g', word: 'gorgeous' },
+        { key: 'h', word: 'suppression' },
+        { key: 'i', word: 'dull' },
+        { key: 'j', word: 'outstanding' }
+      ];
+
+      const EX1_ITEMS = [
+        { id: 1, word: 'comedy', answer: 'b' },
+        { id: 2, word: 'audience', answer: 'd' },
+        { id: 3, word: 'award', answer: 'a' },
+        { id: 4, word: 'calm', answer: 'f' },
+        { id: 5, word: 'dazzling', answer: 'i' },
+        { id: 6, word: 'promotion', answer: 'h' },
+        { id: 7, word: 'inspiring', answer: 'e' },
+        { id: 8, word: 'homely', answer: 'g' },
+        { id: 9, word: 'inferior', answer: 'j' },
+        { id: 10, word: 'intriguing', answer: 'c' }
+      ];
+
+      // Exercise 2: Antonyms Part B (10 points)
+      const EX2_OPPOSITES = [
+        { key: 'a', word: 'keep secret' },
+        { key: 'b', word: 'unattractive' },
+        { key: 'c', word: 'ignore' },
+        { key: 'd', word: 'quietly' },
+        { key: 'e', word: 'bored' },
+        { key: 'f', word: 'long' },
+        { key: 'g', word: 'laugh' },
+        { key: 'h', word: 'short' },
+        { key: 'i', word: 'silence' },
+        { key: 'j', word: 'loser' }
+      ];
+
+      const EX2_ITEMS = [
+        { id: 1, word: 'stunning', answer: 'b' },
+        { id: 2, word: 'loudly', answer: 'd' },
+        { id: 3, word: 'announce', answer: 'a' },
+        { id: 4, word: 'brief', answer: 'f' },
+        { id: 5, word: 'sob', answer: 'g' },
+        { id: 6, word: 'lengthy', answer: 'h' },
+        { id: 7, word: 'applause', answer: 'i' },
+        { id: 8, word: 'nominate', answer: 'c' },
+        { id: 9, word: 'winner', answer: 'j' },
+        { id: 10, word: 'excited', answer: 'e' }
+      ];
+
+      // Exercise 3: Movie Idioms — Task One (5 points)
+      const EX3_DEFINITIONS = [
+        { key: 'a', text: 'attract attention' },
+        { key: 'b', text: 'start doing something' },
+        { key: 'c', text: 'be well-prepared' },
+        { key: 'd', text: 'very difficult to do better' },
+        { key: 'e', text: 'be noisy or dramatic' }
+      ];
+
+      const EX3_ITEMS = [
+        { id: 1, idiom: 'get the show on the road', answer: 'b' },
+        { id: 2, idiom: 'know your lines', answer: 'c' },
+        { id: 3, idiom: 'make a scene', answer: 'e' },
+        { id: 4, idiom: 'steal the show', answer: 'a' },
+        { id: 5, idiom: 'tough act to follow', answer: 'd' }
+      ];
+
+      // Exercise 4: Movie Idioms — Task Two (5 points)
+      const TASK_ONE_IDIOMS = [
+        'get the show on the road',
+        'know your lines',
+        'make a scene',
+        'steal the show',
+        'tough act to follow'
+      ];
+
+      const EX4_ITEMS = [
+        {
+          id: 1,
+          before: 'A child actor can really ',
+          after: '.',
+          answer: 'steal the show'
+        },
+        {
+          id: 2,
+          before: 'If the bank doesn’t help me, I’m going to ',
+          after: '.',
+          answer: 'make a scene'
+        },
+        {
+          id: 3,
+          before: 'She was impressive at the meeting. She really ',
+          after: '.',
+          answer: 'stole the show',
+          accepted: ['steal the show', 'stole the show']
+        },
+        {
+          id: 4,
+          before: 'The first pianist was amazing. His performance is ',
+          after: '.',
+          answer: 'tough act to follow'
+        },
+        {
+          id: 5,
+          before: 'We’ve had our coffee. Now it’s time to ',
+          after: '.',
+          answer: 'get the show on the road'
+        }
+      ];
+
+      // Exercise 5: Movie Idioms — Task Three (5 points)
+      const EX5_ITEMS = [
+        {
+          id: 1,
+          prefix: 'The sunset was beautiful as if it were a scene ',
+          suffix: ' of a movie.',
+          options: ['from', 'out', 'in', 'off'],
+          answer: 'from'
+        },
+        {
+          id: 2,
+          prefix: 'The concert ended ',
+          suffix: ' a high note.',
+          options: ['on', 'at', 'in', 'with'],
+          answer: 'on'
+        },
+        {
+          id: 3,
+          prefix: 'Music played a big role ',
+          suffix: ' his life.',
+          options: ['in', 'on', 'at', 'for'],
+          answer: 'in'
+        },
+        {
+          id: 4,
+          prefix: 'We didn’t know what to do ',
+          suffix: ' we had to play it _____ ear.',
+          options: ['so ... by', 'and ... on', 'but ... by', 'or ... in'],
+          answer: 'so ... by'
+        },
+        {
+          id: 5,
+          prefix: 'DeMille made movies with casts ',
+          suffix: ' thousands.',
+          options: ['of', 'for', 'in', 'with'],
+          answer: 'of'
+        }
+      ];
+
+      // =========================================================================
+      // 2. RENDERERS
+      // =========================================================================
+      function renderAntonymGrid(containerId, items, opposites, exPrefix) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+
+        items.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex items-center justify-between gap-3';
+
+          const left = document.createElement('div');
+          left.className = 'text-sm sm:text-base font-semibold text-slate-800';
+          left.innerHTML = `<span class="text-blue-700 mr-1.5">${item.id}.</span>${item.word}<span class="feedback-slot"></span>`;
+
+          const sel = document.createElement('select');
+          sel.dataset.ex = exPrefix;
+          sel.dataset.id = String(item.id);
+          sel.className = 'worksheet-select shrink-0';
+          sel.setAttribute('aria-label', `${exPrefix} item ${item.id}`);
+
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = 'Оберіть...';
+          sel.appendChild(defOpt);
+
+          opposites.forEach((opp) => {
+            const opt = document.createElement('option');
+            opt.value = opp.key;
+            opt.textContent = `${opp.key}. ${opp.word}`;
+            sel.appendChild(opt);
+          });
+
+          sel.addEventListener('change', () => {
+            sel.classList.remove('is-correct', 'is-wrong');
+            const fb = left.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            updateFilledCount();
+          });
+
+          row.append(left, sel);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise3() {
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        EX3_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          const left = document.createElement('div');
+          left.className = 'text-sm sm:text-base font-semibold text-slate-800';
+          left.innerHTML = `<span class="text-teal-700 mr-1.5">${item.id}.</span>“${item.idiom}”<span class="feedback-slot"></span>`;
+
+          const sel = document.createElement('select');
+          sel.dataset.ex = 'ex3';
+          sel.dataset.id = String(item.id);
+          sel.className = 'worksheet-select shrink-0';
+          sel.setAttribute('aria-label', `Task One idiom ${item.id}`);
+
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = 'Оберіть визначення...';
+          sel.appendChild(defOpt);
+
+          EX3_DEFINITIONS.forEach((d) => {
+            const opt = document.createElement('option');
+            opt.value = d.key;
+            opt.textContent = `${d.key}. ${d.text}`;
+            sel.appendChild(opt);
+          });
+
+          sel.addEventListener('change', () => {
+            sel.classList.remove('is-correct', 'is-wrong');
+            const fb = left.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            updateFilledCount();
+          });
+
+          row.append(left, sel);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise4() {
+        const container = document.getElementById('ex4-container');
+        container.innerHTML = '';
+
+        EX4_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-2 leading-relaxed';
+
+          const num = document.createElement('strong');
+          num.className = 'text-amber-700';
+          num.textContent = `${item.id}.`;
+
+          const beforeSpan = document.createElement('span');
+          beforeSpan.textContent = item.before;
+
+          const sel = document.createElement('select');
+          sel.dataset.ex = 'ex4';
+          sel.dataset.id = String(item.id);
+          sel.className = 'worksheet-select';
+          sel.setAttribute('aria-label', `Task Two sentence ${item.id}`);
+
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = '___ оберіть ідіому ___';
+          sel.appendChild(defOpt);
+
+          TASK_ONE_IDIOMS.forEach((idiom) => {
+            const opt = document.createElement('option');
+            opt.value = idiom;
+            opt.textContent = idiom;
+            sel.appendChild(opt);
+          });
+
+          const afterSpan = document.createElement('span');
+          afterSpan.textContent = item.after;
+
+          const fb = document.createElement('span');
+          fb.className = 'feedback-slot';
+
+          sel.addEventListener('change', () => {
+            sel.classList.remove('is-correct', 'is-wrong');
+            fb.innerHTML = '';
+            updateFilledCount();
+          });
+
+          row.append(num, beforeSpan, sel, afterSpan, fb);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise5() {
+        const container = document.getElementById('ex5-container');
+        container.innerHTML = '';
+
+        EX5_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50/85 border border-slate-200/80 space-y-3';
+          card.dataset.q = String(item.id);
+
+          const sentence = document.createElement('div');
+          sentence.className = 'text-sm sm:text-base font-medium text-slate-800 leading-relaxed';
+
+          if (item.id === 4) {
+            sentence.innerHTML = `<strong class="text-purple-700 mr-1.5">${item.id}.</strong>We didn’t know what to do <span class="px-2 py-0.5 mx-0.5 rounded bg-white border border-slate-300 font-bold text-slate-500">_____</span> we had to play it <span class="px-2 py-0.5 mx-0.5 rounded bg-white border border-slate-300 font-bold text-slate-500">_____</span> ear.<span class="feedback-slot"></span>`;
+          } else {
+            sentence.innerHTML = `<strong class="text-purple-700 mr-1.5">${item.id}.</strong>${item.prefix}<span class="px-2.5 py-0.5 mx-0.5 rounded bg-white border border-slate-300 font-bold text-slate-500">_____</span>${item.suffix}<span class="feedback-slot"></span>`;
+          }
+
+          const pillsWrap = document.createElement('div');
+          pillsWrap.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+
+          item.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(item.id);
+            btn.dataset.val = opt;
+            btn.textContent = opt;
+            btn.className = 'phrase-pill px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-purple-500 cursor-pointer';
+
+            btn.addEventListener('click', () => {
+              pillsWrap.querySelectorAll('.phrase-pill').forEach((b) => {
+                b.classList.remove('selected', 'graded-correct', 'graded-wrong');
+              });
+              btn.classList.add('selected');
+              const fb = card.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            pillsWrap.appendChild(btn);
+          });
+
+          card.append(sentence, pillsWrap);
+          container.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & SUMMARY (NO EXPECTED ANSWERS REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+
+        document.querySelectorAll('select.worksheet-select').forEach((sel) => {
+          if (sel.value) filled += 1;
+        });
+
+        EX5_ITEMS.forEach((item) => {
+          if (document.querySelector(`.phrase-pill[data-q="${item.id}"].selected`)) {
+            filled += 1;
+          }
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('select.worksheet-select').forEach((sel) => {
+          sel.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.phrase-pill').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не обрано</span>';
+        }
+      }
+
+      function gradeSelectItems(items, exPrefix) {
+        let score = 0;
+        items.forEach((item) => {
+          const sel = document.querySelector(`select[data-ex="${exPrefix}"][data-id="${item.id}"]`);
+          const row = sel ? sel.closest('div') : null;
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+          const val = sel ? sel.value : '';
+          const isRight = val !== '' && val === item.answer;
+
+          if (sel) sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) score += 1;
+          setBadge(slot, isRight, val === '');
+        });
+        return score;
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1: Antonyms Part A (10 points)
+        const ex1Score = gradeSelectItems(EX1_ITEMS, 'ex1');
+
+        // 2. Exercise 2: Antonyms Part B (10 points)
+        const ex2Score = gradeSelectItems(EX2_ITEMS, 'ex2');
+
+        // 3. Exercise 3: Idioms Task One (5 points)
+        const ex3Score = gradeSelectItems(EX3_ITEMS, 'ex3');
+
+        // 4. Exercise 4: Idioms Task Two (5 points)
+        let ex4Score = 0;
+        EX4_ITEMS.forEach((item) => {
+          const sel = document.querySelector(`select[data-ex="ex4"][data-id="${item.id}"]`);
+          const row = sel ? sel.closest('div') : null;
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+          const val = sel ? sel.value : '';
+          const accepted = item.accepted || [item.answer];
+          const isRight = val !== '' && accepted.includes(val);
+
+          if (sel) sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex4Score += 1;
+          setBadge(slot, isRight, val === '');
+        });
+
+        // 5. Exercise 5: Idioms Task Three (5 points)
+        let ex5Score = 0;
+        EX5_ITEMS.forEach((item) => {
+          const selectedBtn = document.querySelector(`.phrase-pill[data-q="${item.id}"].selected`);
+          const chosen = selectedBtn ? selectedBtn.dataset.val : null;
+          const isRight = chosen === item.answer;
+          const card = document.querySelector(`#ex5-container > div[data-q="${item.id}"]`);
+          const slot = card ? card.querySelector('.feedback-slot') : null;
+
+          if (selectedBtn) {
+            selectedBtn.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+
+          if (isRight) ex5Score += 1;
+          setBadge(slot, isRight, !chosen);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: Antonyms A', earned: ex1Score, max: 10 },
+          { title: 'Вправа 2: Antonyms B', earned: ex2Score, max: 10 },
+          { title: 'Вправа 3: Idioms Task 1', earned: ex3Score, max: 5 },
+          { title: 'Вправа 4: Idioms Task 2', earned: ex4Score, max: 5 },
+          { title: 'Вправа 5: Idioms Task 3', earned: ex5Score, max: 5 }
+        ];
+
+        const totalEarned = breakdown.reduce((sum, b) => sum + b.earned, 0);
+        const totalMax = breakdown.reduce((sum, b) => sum + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        showResultsPanel(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function showResultsPanel(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('overall-progress-label').textContent = `${pct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+        let comment = 'Відмінний результат! Ви впевнено володієте лексикою та ідіомами з теми «Cinema».';
+        if (pct < 50) {
+          comment = 'Варто ще раз переглянути антоніми та кіноідіоми і спробувати виконати вправи уважніше.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Перегляньте позначені червоним пункти та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('select.worksheet-select').forEach((sel) => {
+          sel.value = '';
+        });
+        document.querySelectorAll('.phrase-pill').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+        });
+        clearFeedback();
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderAntonymGrid('ex1-container', EX1_ITEMS, EX1_OPPOSITES, 'ex1');
+        renderAntonymGrid('ex2-container', EX2_ITEMS, EX2_OPPOSITES, 'ex2');
+        renderExercise3();
+        renderExercise4();
+        renderExercise5();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

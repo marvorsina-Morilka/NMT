@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>job h/w-2</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (100% SELF-CONTAINED, ZERO EXTERNAL ASSETS)
+    ========================================================================= */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-warm: #fffbeb;
+      --bg-sky: #f0f9ff;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-warm: #fde68a;
+      --border-sky: #bae6fd;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #f0f9ff;
+      --accent-border: #bae6fd;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(15, 23, 42, 0.09);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & PROGRESS BAR
+    ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.35rem;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .max-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-full);
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================================
+       BUTTONS & CARDS
+    ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.75rem;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 7px;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .points-badge {
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       EXERCISE 1: WORD BANK & TEXT INPUTS (7 POINTS)
+    ========================================================================= */
+    .bank-panel {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .bank-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #92400e;
+      margin-bottom: 0.55rem;
+    }
+
+    .bank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .bank-chip {
+      padding: 0.36rem 0.72rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .bank-chip:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .ex-row {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .row-num {
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: 0.35rem;
+    }
+
+    .hw-text-input {
+      display: inline-block;
+      min-width: 8.5rem;
+      max-width: 100%;
+      padding: 0.26rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .hw-text-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    .hw-text-input.is-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .hw-text-input.is-incorrect {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* =========================================================================
+       CHOICE BUTTONS (.is-correct / .is-incorrect)
+    ========================================================================= */
+    .choice-btn {
+      padding: 0.45rem 0.7rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .choice-btn.selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Highlight ONLY the user's selected answer without revealing expected answers */
+    .choice-btn.is-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .choice-btn.is-incorrect {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .ex2-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 820px) {
+      .ex2-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    }
+
+    .ex2-sentence {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ex2-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       EXERCISE 3: MATCHING SENTENCES (1–10 WITH A–J LEGEND, 10 POINTS)
+    ========================================================================= */
+    .endings-legend {
+      background-color: var(--bg-sky);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .endings-legend-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0369a1;
+      margin-bottom: 0.55rem;
+    }
+
+    .endings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.35rem 1.25rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 720px) {
+      .endings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .match-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .match-starter {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .aj-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    @media (min-width: 640px) {
+      .aj-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+    }
+
+    /* =========================================================================
+       EXERCISE 4: MULTIPLE CHOICE A–D (6 ITEMS, 6 POINTS)
+    ========================================================================= */
+    .mcq-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .mcq-prompt {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .abcd-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    @media (min-width: 640px) {
+      .abcd-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .status-tag {
+      display: none;
+      margin-left: 0.4rem;
+      padding: 0.08rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .status-tag.show-ok {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-tag.show-err {
+      display: inline-block;
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* =========================================================================
+       BOTTOM ACTION BAR & RESULTS PANEL (33 POINTS TOTAL)
+    ========================================================================= */
+    .action-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .action-bar h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .action-bar p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .results-panel {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .results-panel {
+        padding: 2rem;
+      }
+    }
+
+    .results-panel.is-visible {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .results-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.35rem;
+    }
+
+    .results-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .results-note {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .score-cards {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .score-box.green {
+      background-color: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+    }
+
+    .score-box.blue {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .score-box-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-box.green .score-box-label {
+      color: var(--ok-text);
+    }
+
+    .score-box.blue .score-box-label {
+      color: var(--accent-hover);
+    }
+
+    .score-box-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+    }
+
+    .score-box.green .score-box-val {
+      color: #064e3b;
+    }
+
+    .score-box.blue .score-box-val {
+      color: #0c4a6e;
+    }
+
+    .summary-meter {
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .summary-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .summary-meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      border-radius: var(--radius-full);
+      transition: width 0.45s ease;
+    }
+
+    .breakdown-title {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 960px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .breakdown-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .breakdown-card-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .breakdown-card-stat {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .breakdown-card-pts {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .breakdown-card-pct {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">J2</span>
+          <div>
+            <h1 class="brand-title">job h/w-2</h1>
+            <p class="brand-subtitle">4 інтерактивні вправи • 33 завдання • <span class="max-pill">Максимум: 33 бали</span></p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="progress-pill">
+            <span>Виконано:</span>
+            <span id="answered-counter">0 / 33</span>
+          </div>
+          <button type="button" id="top-reset-btn" class="btn btn-secondary">
+            Скинути спробу
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" aria-hidden="true">
+      <div id="top-progress-bar" class="progress-bar-fill"></div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- =====================================================================
+         EXERCISE 1: Complete using the correct form of the words in the box (7 балів)
+    ====================================================================== -->
+    <section aria-labelledby="ex1-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 1 • 7 балів</span>
+          <h2 id="ex1-heading" class="section-title">
+            Вправа 1. Complete using the correct form of the words in the box.
+          </h2>
+          <p class="section-desc">
+            Впишіть потрібну форму слова з банку в кожне речення (1–7). Натисніть на слово в банку, щоб підставити його в активне або наступне порожнє поле, або введіть вручну. Клік по заповненому полю очищує його для зручного редагування.
+          </p>
+        </div>
+        <span class="points-badge">7 балів</span>
+      </div>
+
+      <div class="bank-panel">
+        <div class="bank-label">Банк слів: commute • deliver • earn • gain • make • sack • win</div>
+        <div id="ex1-bank" class="bank-chips"></div>
+      </div>
+
+      <div id="ex1-container" class="rows-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 2: Choose the correct word for each sentence (10 балів)
+    ====================================================================== -->
+    <section aria-labelledby="ex2-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 2 • 10 балів</span>
+          <h2 id="ex2-heading" class="section-title">
+            Вправа 2. Choose the correct word for each sentence.
+          </h2>
+          <p class="section-desc">
+            Оберіть правильне слово для кожного речення (1–10), натиснувши відповідну кнопку вибору.
+          </p>
+        </div>
+        <span class="points-badge">10 балів</span>
+      </div>
+
+      <div id="ex2-container" class="rows-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 3: Match to make sentences (10 балів)
+    ====================================================================== -->
+    <section aria-labelledby="ex3-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 3 • 10 балів</span>
+          <h2 id="ex3-heading" class="section-title">
+            Вправа 3. Match to make sentences.
+          </h2>
+          <p class="section-desc">
+            З'єднайте початки речень (1–10) із правильними закінченнями (A–J). Перегляньте повний список закінчень у довідці нижче та оберіть літеру A–J для кожного пункту.
+          </p>
+        </div>
+        <span class="points-badge">10 балів</span>
+      </div>
+
+      <div class="endings-legend" aria-label="Закінчення речень A–J">
+        <div class="endings-legend-title">Закінчення речень (A–J)</div>
+        <div id="ex3-endings-legend" class="endings-grid"></div>
+      </div>
+
+      <div id="ex3-container" class="rows-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 4: Choose the correct answer (6 балів)
+    ====================================================================== -->
+    <section aria-labelledby="ex4-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 4 • 6 балів</span>
+          <h2 id="ex4-heading" class="section-title">
+            Вправа 4. Choose the correct answer.
+          </h2>
+          <p class="section-desc">
+            Для кожного речення (1–6) оберіть один правильний варіант (A, B, C або D).
+          </p>
+        </div>
+        <span class="points-badge">6 балів</span>
+      </div>
+
+      <div id="ex4-container" class="rows-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         BOTTOM ACTION BAR (ONLY "Перевірити результати" & "Скинути спробу")
+    ====================================================================== -->
+    <section class="action-bar" aria-label="Керування перевіркою">
+      <div>
+        <h3>Завершили виконання «job h/w-2»?</h3>
+        <p>Натисніть «Перевірити результати», щоб переглянути загальний бал (з 33), відсоток і розбивку по всіх 4 вправах.</p>
+      </div>
+      <div class="action-buttons">
+        <button type="button" id="reset-btn" class="btn btn-secondary">
+          Скинути спробу
+        </button>
+        <button type="button" id="check-btn" class="btn btn-primary">
+          Перевірити результати
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         RESULTS SUMMARY PANEL (33 POINTS TOTAL)
+    ====================================================================== -->
+    <section id="results-panel" class="results-panel" aria-live="polite">
+      <div class="results-top">
+        <div>
+          <span class="results-kicker">Результати перевірки</span>
+          <h2 class="results-title">Підсумок «job h/w-2»</h2>
+          <p id="results-note" class="results-note"></p>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-box green">
+            <div class="score-box-label">Загальний бал</div>
+            <div id="total-score-display" class="score-box-val">0 / 33</div>
+          </div>
+          <div class="score-box blue">
+            <div class="score-box-label">Відсоток</div>
+            <div id="percentage-display" class="score-box-val">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-meter">
+        <div class="summary-meter-head">
+          <span>Загальний відсоток виконання</span>
+          <span id="summary-meter-pct">0%</span>
+        </div>
+        <div class="summary-meter-track">
+          <div id="summary-meter-fill" class="summary-meter-fill"></div>
+        </div>
+      </div>
+
+      <h3 class="breakdown-title">Розбивка по вправах</h3>
+      <div id="breakdown-grid" class="breakdown-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. DATA & ANSWER KEYS (7 + 10 + 10 + 6 = 33 POINTS TOTAL)
+      ======================================================================= */
+
+      // Exercise 1: Complete using the correct form of the words in the box (7 points)
+      const EX1_BANK = ['commute', 'deliver', 'earn', 'gain', 'make', 'sack', 'win'];
+      const EX1_ITEMS = [
+        {
+          id: 1,
+          before: 'No sooner had Denzil ',
+          after: ' the lottery than he decided to quit his job.',
+          accepted: ['won']
+        },
+        {
+          id: 2,
+          before: 'How long does it take you to ',
+          after: ' to work every day?',
+          accepted: ['commute']
+        },
+        {
+          id: 3,
+          before: 'How much does a state school teacher ',
+          after: ' each year?',
+          accepted: ['earn']
+        },
+        {
+          id: 4,
+          before: 'Over a hundred workers were ',
+          after: ' redundant when the factory closed.',
+          accepted: ['made']
+        },
+        {
+          id: 5,
+          before: 'Our next-door neighbour was ',
+          after: ' for stealing company property.',
+          accepted: ['sacked']
+        },
+        {
+          id: 6,
+          before: 'Does your local supermarket ',
+          after: '?',
+          accepted: ['deliver']
+        },
+        {
+          id: 7,
+          before: 'Rarely have I ',
+          after: ' so much valuable experience in such a short space of time.',
+          accepted: ['gained']
+        }
+      ];
+
+      // Exercise 2: Choose the correct word for each sentence (10 points)
+      const EX2_ITEMS = [
+        {
+          id: 1,
+          before: "The ",
+          after: " I'm a member of is calling for a nationwide strike next week.",
+          options: ['charity', 'union'],
+          answer: 'union'
+        },
+        {
+          id: 2,
+          before: "It's ",
+          after: ' policy not to allow the use of phones for personal calls during working hours.',
+          options: ['company', 'firm', 'business'],
+          answer: 'company'
+        },
+        {
+          id: 3,
+          before: 'The recent ',
+          after: ' in the cost of petrol has affected loads of small businesses round here.',
+          options: ['raise', 'rise'],
+          answer: 'rise'
+        },
+        {
+          id: 4,
+          before: "In some professions, you have to ",
+          after: " when you're 60 or 65 years old.",
+          options: ['retire', 'resign'],
+          answer: 'retire'
+        },
+        {
+          id: 5,
+          before: 'My grandfather gets a ',
+          after: ' from the company he used to work for.',
+          options: ['pension', 'promotion'],
+          answer: 'pension'
+        },
+        {
+          id: 6,
+          before: "Not only did we all have to work ",
+          after: " this weekend, but we didn't get paid for it!",
+          options: ['overtime', 'promotion'],
+          answer: 'overtime'
+        },
+        {
+          id: 7,
+          before: 'Have you had any news about that ',
+          after: ' you applied for yet?',
+          options: ['work', 'job', 'career'],
+          answer: 'job'
+        },
+        {
+          id: 8,
+          before: 'The starting ',
+          after: ' is €20000 per year.',
+          options: ['salary', 'wage'],
+          answer: 'salary'
+        },
+        {
+          id: 9,
+          before: "You'll get a weekly ",
+          after: ' of about €300 before deductions.',
+          options: ['pay', 'wage'],
+          answer: 'wage'
+        },
+        {
+          id: 10,
+          before: 'She became a full-time member of ',
+          after: ' last year.',
+          options: ['employees', 'staff', 'employers'],
+          answer: 'staff'
+        }
+      ];
+
+      // Exercise 3: Match to make sentences (10 points)
+      const EX3_ENDINGS = {
+        A: 'on hold for ages.',
+        B: "about who's going to get promoted.",
+        C: 'of work for over two months now.',
+        D: 'into writing this report.',
+        E: 'business long,',
+        F: 'in your work.',
+        G: 'for that position.',
+        H: 'accept a pay cut.',
+        I: "work, doesn't he?",
+        J: "on this, aren't we?"
+      };
+
+      const EX3_ITEMS = [
+        { id: 1, starter: 'I put a lot of effort...', answer: 'D' },
+        { id: 2, starter: "They've made their decision...", answer: 'B' },
+        { id: 3, starter: "It's not in your interest to...", answer: 'H' },
+        { id: 4, starter: "The secretary's kept me...", answer: 'A' },
+        { id: 5, starter: "I don't know why you didn't apply...", answer: 'G' },
+        { id: 6, starter: "I think we're all in agreement...", answer: 'J' },
+        { id: 7, starter: "Dean's been out...", answer: 'C' },
+        { id: 8, starter: "The shop hasn't been in...", answer: 'E' },
+        { id: 9, starter: "I'm glad you're finally taking an interest...", answer: 'F' },
+        { id: 10, starter: 'Jason lives fairly near his place of...', answer: 'I' }
+      ];
+
+      // Exercise 4: Choose the correct answer (6 points)
+      const EX4_ITEMS = [
+        {
+          id: 1,
+          before: 'Who is responsible ',
+          after: ' dealing with complaints?',
+          options: { A: 'with', B: 'for', C: 'in', D: 'at' },
+          answer: 'B'
+        },
+        {
+          id: 2,
+          before: 'We began ',
+          after: ' looking round for advertising agencies which had experience of our market.',
+          options: { A: 'to', B: 'with', C: 'by', D: 'at' },
+          answer: 'C'
+        },
+        {
+          id: 3,
+          before: "The covering letter wasn't attached ",
+          after: ' the CV.',
+          options: { A: 'to', B: 'with', C: 'from', D: 'by' },
+          answer: 'A'
+        },
+        {
+          id: 4,
+          before: "Don't you think you should apply for the job ",
+          after: ' writing?',
+          options: { A: 'with', B: 'for', C: 'at', D: 'in' },
+          answer: 'D'
+        },
+        {
+          id: 5,
+          before: 'I was only absent ',
+          after: ' the office for a few minutes!',
+          options: { A: 'for', B: 'from', C: 'in', D: 'about' },
+          answer: 'B'
+        },
+        {
+          id: 6,
+          before: 'Success in this industry depends a lot ',
+          after: ' luck!',
+          options: { A: 'with', B: 'from', C: 'at', D: 'on' },
+          answer: 'D'
+        }
+      ];
+
+      const TOTAL_POINTS = 33;
+      const selections = {
+        ex2: {}, // { [id]: string }
+        ex3: {}, // { [id]: 'A'..'J' }
+        ex4: {}  // { [id]: 'A'..'D' }
+      };
+      let activeEx1Input = null;
+
+      function normalize(str) {
+        return (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      /* =======================================================================
+         2. RENDERERS FOR EXERCISES 1–4
+      ======================================================================= */
+      function clearInputGrading(inp) {
+        inp.classList.remove('is-correct', 'is-incorrect');
+        const slot = inp.parentElement?.querySelector('.feedback-slot');
+        if (slot) slot.innerHTML = '';
+      }
+
+      function renderEx1() {
+        const bankEl = document.getElementById('ex1-bank');
+        bankEl.innerHTML = '';
+
+        EX1_BANK.forEach((word) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'bank-chip';
+          chip.textContent = word;
+
+          chip.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll('input[data-ex1-id]'));
+            let target = null;
+
+            if (activeEx1Input && document.activeElement === activeEx1Input) {
+              target = activeEx1Input;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = word;
+              clearInputGrading(target);
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                activeEx1Input = nextEmpty;
+              } else {
+                activeEx1Input = target;
+              }
+              updateProgressCounter();
+            }
+          });
+
+          bankEl.appendChild(chip);
+        });
+
+        const container = document.getElementById('ex1-container');
+        container.innerHTML = '';
+
+        EX1_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'ex-row';
+
+          const num = document.createElement('span');
+          num.className = 'row-num';
+          num.textContent = `${item.id}.`;
+
+          const wrap = document.createElement('span');
+          wrap.style.display = 'inline-flex';
+          wrap.style.alignItems = 'center';
+          wrap.style.flexWrap = 'wrap';
+          wrap.style.verticalAlign = 'middle';
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'hw-text-input';
+          inp.placeholder = '...';
+          inp.dataset.ex1Id = String(item.id);
+          inp.dataset.accepted = JSON.stringify(item.accepted);
+          inp.setAttribute('aria-label', `Вправа 1, речення ${item.id}`);
+
+          inp.addEventListener('focus', () => {
+            activeEx1Input = inp;
+          });
+
+          // Clicking a filled input clears it cleanly so the user can re-pick or type
+          inp.addEventListener('click', () => {
+            activeEx1Input = inp;
+            if (inp.value.trim()) {
+              inp.value = '';
+              clearInputGrading(inp);
+              updateProgressCounter();
+            }
+          });
+
+          inp.addEventListener('input', () => {
+            clearInputGrading(inp);
+            updateProgressCounter();
+          });
+
+          const slot = document.createElement('span');
+          slot.className = 'feedback-slot';
+          wrap.append(inp, slot);
+
+          row.append(num, item.before, wrap, item.after);
+          container.appendChild(row);
+        });
+      }
+
+      function renderEx2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        EX2_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'ex2-card';
+
+          const sent = document.createElement('div');
+          sent.className = 'ex2-sentence';
+
+          const tag = document.createElement('span');
+          tag.className = 'status-tag';
+          tag.dataset.ex2Tag = String(item.id);
+
+          sent.innerHTML = `<span class="row-num">${item.id}.</span>${item.before}<strong>[ ... ]</strong>${item.after}`;
+          sent.appendChild(tag);
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'ex2-opts';
+
+          item.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            btn.dataset.ex2Id = String(item.id);
+            btn.dataset.opt = opt;
+            btn.textContent = opt;
+            btn.setAttribute('aria-pressed', 'false');
+
+            btn.addEventListener('click', () => {
+              selections.ex2[item.id] = opt;
+              optsWrap.querySelectorAll('.choice-btn').forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('selected', active);
+                b.classList.remove('is-correct', 'is-incorrect');
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+              });
+              tag.textContent = '';
+              tag.classList.remove('show-ok', 'show-err');
+              updateProgressCounter();
+            });
+
+            optsWrap.appendChild(btn);
+          });
+
+          card.append(sent, optsWrap);
+          container.appendChild(card);
+        });
+      }
+
+      function renderEx3() {
+        const legend = document.getElementById('ex3-endings-legend');
+        legend.innerHTML = '';
+
+        Object.entries(EX3_ENDINGS).forEach(([letter, endingText]) => {
+          const div = document.createElement('div');
+          div.innerHTML = `<strong>${letter}:</strong> ${endingText}`;
+          legend.appendChild(div);
+        });
+
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        EX3_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'match-card';
+
+          const starter = document.createElement('div');
+          starter.className = 'match-starter';
+
+          const tag = document.createElement('span');
+          tag.className = 'status-tag';
+          tag.dataset.ex3Tag = String(item.id);
+
+          starter.innerHTML = `<span class="row-num">${item.id}.</span>${item.starter}`;
+          starter.appendChild(tag);
+
+          const ajGrid = document.createElement('div');
+          ajGrid.className = 'aj-grid';
+
+          Object.keys(EX3_ENDINGS).forEach((letter) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            btn.dataset.ex3Id = String(item.id);
+            btn.dataset.letter = letter;
+            btn.textContent = letter;
+            btn.title = `${letter}: ${EX3_ENDINGS[letter]}`;
+            btn.setAttribute('aria-pressed', 'false');
+
+            btn.addEventListener('click', () => {
+              selections.ex3[item.id] = letter;
+              ajGrid.querySelectorAll('.choice-btn').forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('selected', active);
+                b.classList.remove('is-correct', 'is-incorrect');
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+              });
+              tag.textContent = '';
+              tag.classList.remove('show-ok', 'show-err');
+              updateProgressCounter();
+            });
+
+            ajGrid.appendChild(btn);
+          });
+
+          card.append(starter, ajGrid);
+          container.appendChild(card);
+        });
+      }
+
+      function renderEx4() {
+        const container = document.getElementById('ex4-container');
+        container.innerHTML = '';
+
+        EX4_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'mcq-card';
+
+          const prompt = document.createElement('div');
+          prompt.className = 'mcq-prompt';
+
+          const tag = document.createElement('span');
+          tag.className = 'status-tag';
+          tag.dataset.ex4Tag = String(item.id);
+
+          prompt.innerHTML = `<span class="row-num">${item.id}.</span>${item.before}<strong>_____</strong>${item.after}`;
+          prompt.appendChild(tag);
+
+          const row = document.createElement('div');
+          row.className = 'abcd-row';
+
+          ['A', 'B', 'C', 'D'].forEach((letter) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            btn.dataset.ex4Id = String(item.id);
+            btn.dataset.letter = letter;
+            btn.textContent = `${letter}: ${item.options[letter]}`;
+            btn.setAttribute('aria-pressed', 'false');
+
+            btn.addEventListener('click', () => {
+              selections.ex4[item.id] = letter;
+              row.querySelectorAll('.choice-btn').forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('selected', active);
+                b.classList.remove('is-correct', 'is-incorrect');
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+              });
+              tag.textContent = '';
+              tag.classList.remove('show-ok', 'show-err');
+              updateProgressCounter();
+            });
+
+            row.appendChild(btn);
+          });
+
+          card.append(prompt, row);
+          container.appendChild(card);
+        });
+      }
+
+      /* =======================================================================
+         3. PROGRESS, GRADING (.is-correct / .is-incorrect) & RESULTS PANEL
+      ======================================================================= */
+      function updateProgressCounter() {
+        let filled =
+          Object.keys(selections.ex2).length +
+          Object.keys(selections.ex3).length +
+          Object.keys(selections.ex4).length;
+
+        document.querySelectorAll('input[data-ex1-id]').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        const pct = Math.round((filled / TOTAL_POINTS) * 100);
+        document.getElementById('answered-counter').textContent = `${filled} / ${TOTAL_POINTS}`;
+        document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      }
+
+      function clearAllGrading() {
+        document.querySelectorAll('input[data-ex1-id]').forEach((inp) => clearInputGrading(inp));
+        document.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.classList.remove('is-correct', 'is-incorrect');
+        });
+        document.querySelectorAll('.status-tag').forEach((tag) => {
+          tag.textContent = '';
+          tag.classList.remove('show-ok', 'show-err');
+        });
+      }
+
+      function applyTag(el, isRight, isEmpty) {
+        if (!el) return;
+        el.classList.remove('show-ok', 'show-err');
+        if (isRight) {
+          el.textContent = '✓ Правильно';
+          el.classList.add('show-ok');
+        } else if (!isEmpty) {
+          el.textContent = '✕ Неправильно';
+          el.classList.add('show-err');
+        } else {
+          el.textContent = 'Не вибрано';
+          el.classList.add('show-err');
+        }
+      }
+
+      function evaluateResults() {
+        clearAllGrading();
+
+        // Exercise 1: 7 points
+        let ex1Score = 0;
+        document.querySelectorAll('input[data-ex1-id]').forEach((inp) => {
+          const accepted = JSON.parse(inp.dataset.accepted || '[]');
+          const raw = inp.value.trim();
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && accepted.some((a) => normalize(a) === norm);
+
+          inp.classList.add(isRight ? 'is-correct' : 'is-incorrect');
+          if (isRight) ex1Score += 1;
+
+          const slot = inp.parentElement?.querySelector('.feedback-slot');
+          if (slot) {
+            slot.innerHTML = isRight
+              ? '<span style="display:inline-block;margin-left:0.25rem;padding:0.06rem 0.45rem;border-radius:6px;font-size:0.72rem;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;">✓</span>'
+              : '<span style="display:inline-block;margin-left:0.25rem;padding:0.06rem 0.45rem;border-radius:6px;font-size:0.72rem;font-weight:800;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;">✕</span>';
+          }
+        });
+
+        // Exercise 2: 10 points
+        let ex2Score = 0;
+        EX2_ITEMS.forEach((item) => {
+          const picked = selections.ex2[item.id] || null;
+          const isRight = picked !== null && picked === item.answer;
+          const tag = document.querySelector(`.status-tag[data-ex2-tag="${item.id}"]`);
+
+          if (picked) {
+            const btn = document.querySelector(`.choice-btn[data-ex2-id="${item.id}"][data-opt="${picked}"]`);
+            if (btn) btn.classList.add(isRight ? 'is-correct' : 'is-incorrect');
+          }
+          if (isRight) ex2Score += 1;
+          applyTag(tag, isRight, !picked);
+        });
+
+        // Exercise 3: 10 points
+        let ex3Score = 0;
+        EX3_ITEMS.forEach((item) => {
+          const picked = selections.ex3[item.id] || null;
+          const isRight = picked !== null && picked === item.answer;
+          const tag = document.querySelector(`.status-tag[data-ex3-tag="${item.id}"]`);
+
+          if (picked) {
+            const btn = document.querySelector(`.choice-btn[data-ex3-id="${item.id}"][data-letter="${picked}"]`);
+            if (btn) btn.classList.add(isRight ? 'is-correct' : 'is-incorrect');
+          }
+          if (isRight) ex3Score += 1;
+          applyTag(tag, isRight, !picked);
+        });
+
+        // Exercise 4: 6 points
+        let ex4Score = 0;
+        EX4_ITEMS.forEach((item) => {
+          const picked = selections.ex4[item.id] || null;
+          const isRight = picked !== null && picked === item.answer;
+          const tag = document.querySelector(`.status-tag[data-ex4-tag="${item.id}"]`);
+
+          if (picked) {
+            const btn = document.querySelector(`.choice-btn[data-ex4-id="${item.id}"][data-letter="${picked}"]`);
+            if (btn) btn.classList.add(isRight ? 'is-correct' : 'is-incorrect');
+          }
+          if (isRight) ex4Score += 1;
+          applyTag(tag, isRight, !picked);
+        });
+
+        const breakdown = [
+          { label: 'Вправа 1: Дієслова у формі', earned: ex1Score, max: 7 },
+          { label: 'Вправа 2: Вибір слова', earned: ex2Score, max: 10 },
+          { label: 'Вправа 3: З’єднання речень', earned: ex3Score, max: 10 },
+          { label: 'Вправа 4: Вибір відповіді A–D', earned: ex4Score, max: 6 }
+        ];
+
+        const totalEarned = breakdown.reduce((acc, item) => acc + item.earned, 0);
+        const totalPct = Math.round((totalEarned / TOTAL_POINTS) * 100);
+
+        showResultsPanel(totalEarned, TOTAL_POINTS, totalPct, breakdown);
+      }
+
+      function showResultsPanel(earned, max, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${earned} / ${max}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('summary-meter-pct').textContent = `${pct}%`;
+        document.getElementById('summary-meter-fill').style.width = `${pct}%`;
+
+        let note = 'Чудова робота! Ви впевнено володієте лексикою, словосполученнями та прийменниками з теми роботи.';
+        if (pct < 50) {
+          note = 'Варто ще раз повторити лексику з теми роботи та спробувати виконати вправи уважніше.';
+        } else if (pct < 80) {
+          note = 'Хороший результат! Зверніть увагу на пункти, позначені червоним, та спробуйте покращити свій бал.';
+        }
+        document.getElementById('results-note').textContent = note;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor = itemPct >= 80 ? '#10b981' : itemPct >= 50 ? '#0284c7' : '#f59e0b';
+
+          const card = document.createElement('div');
+          card.className = 'breakdown-card';
+          card.innerHTML = `
+            <div class="breakdown-card-name">${b.label}</div>
+            <div class="breakdown-card-stat">
+              <span class="breakdown-card-pts">${b.earned} / ${b.max}</span>
+              <span class="breakdown-card-pct">${itemPct}%</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" style="width:${itemPct}%;background-color:${barColor};"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.add('is-visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAttempt() {
+        Object.keys(selections.ex2).forEach((k) => delete selections.ex2[k]);
+        Object.keys(selections.ex3).forEach((k) => delete selections.ex3[k]);
+        Object.keys(selections.ex4).forEach((k) => delete selections.ex4[k]);
+
+        document.querySelectorAll('input[data-ex1-id]').forEach((inp) => {
+          inp.value = '';
+        });
+
+        document.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.classList.remove('selected', 'is-correct', 'is-incorrect');
+          btn.setAttribute('aria-pressed', 'false');
+        });
+
+        clearAllGrading();
+        activeEx1Input = null;
+        document.getElementById('results-panel').classList.remove('is-visible');
+        updateProgressCounter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =======================================================================
+         4. INITIALIZATION
+      ======================================================================= */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderEx1();
+        renderEx2();
+        renderEx3();
+        renderEx4();
+        updateProgressCounter();
+
+        document.getElementById('check-btn').addEventListener('click', evaluateResults);
+        document.getElementById('reset-btn').addEventListener('click', resetAttempt);
+        document.getElementById('top-reset-btn').addEventListener('click', resetAttempt);
+      });
+    })();
+  </script>
+</body>
+</html>

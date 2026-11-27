@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>internet science h/w-2</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (100% SELF-CONTAINED, ZERO EXTERNAL ASSETS)
+    ========================================================================= */
+    :root {
+      --bg-page: #f3f7f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-lab: #f0f9ff;
+      --bg-warm: #fbf8f1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-lab: #bae6fd;
+      --border-warm: #eadfc8;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #f0f9ff;
+      --accent-border: #bae6fd;
+      --teal-soft: #f0fdfa;
+      --teal-text: #0f766e;
+      --teal-border: #99f6e4;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(15, 23, 42, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & PROGRESS BAR
+    ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #0f766e);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.32rem;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================================
+       BUTTONS, CHIPS & INPUTS
+    ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .hw-input {
+      display: inline-block;
+      min-width: 8rem;
+      max-width: 100%;
+      padding: 0.26rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .hw-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    .hw-input.is-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .hw-input.is-wrong {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* =========================================================================
+       CARDS & EXERCISE LAYOUTS
+    ========================================================================= */
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.75rem;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 7px;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .points-badge {
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--teal-soft);
+      color: var(--teal-text);
+      border: 1px solid var(--teal-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Exercise 1: Passage & A-D Option Cards */
+    .passage-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .passage-heading {
+      margin: 0 0 0.45rem;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .passage-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #1e293b;
+      line-height: 1.82;
+    }
+
+    .inline-gap-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.08rem 0.52rem;
+      margin: 0 0.14rem;
+      border-radius: 8px;
+      background-color: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+
+    .inline-gap-link:hover {
+      background-color: #bae6fd;
+    }
+
+    .inline-gap-link.has-choice {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .inline-gap-link.graded-ok {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .inline-gap-link.graded-err {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .ex1-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .ex1-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .ex1-card {
+      background-color: var(--bg-lab);
+      border: 1px solid var(--border-lab);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .ex1-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .ex1-gap-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .abcd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .abcd-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.52rem 0.68rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .abcd-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .abcd-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.3rem;
+      height: 1.3rem;
+      border-radius: 6px;
+      background-color: #f1f5f9;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .abcd-btn.selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .abcd-btn.selected .abcd-letter {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .abcd-btn.graded-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .abcd-btn.graded-correct .abcd-letter {
+      background-color: #bbf7d0;
+      color: #065f46;
+    }
+
+    .abcd-btn.graded-wrong {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      font-weight: 700;
+    }
+
+    .abcd-btn.graded-wrong .abcd-letter {
+      background-color: #fecaca;
+      color: #991b1b;
+    }
+
+    /* Word Bank & Chips (Exercises 2 & 3) */
+    .wordbank-box {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .wordbank-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #78350f;
+      margin-bottom: 0.55rem;
+    }
+
+    .wordbank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .bank-chip {
+      padding: 0.36rem 0.72rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .bank-chip:hover:not(.chip-used) {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .bank-chip.chip-used {
+      opacity: 0.45;
+      background-color: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .sentence-row {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .comment-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      font-size: 0.95rem;
+      color: #1e293b;
+      line-height: 1.9;
+    }
+
+    .comment-box p {
+      margin: 0;
+    }
+
+    .row-num {
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: 0.35rem;
+    }
+
+    .status-badge {
+      display: none;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .status-badge.show-ok {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.show-err {
+      display: inline-block;
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* =========================================================================
+       BOTTOM POINTS BAR, ACTION BAR & RESULTS PANEL
+    ========================================================================= */
+    .points-summary-strip {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .points-summary-strip strong {
+      color: var(--text-primary);
+    }
+
+    .action-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .action-bar h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .action-bar p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .results-panel {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .results-panel {
+        padding: 2rem;
+      }
+    }
+
+    .results-panel.is-visible {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .results-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.35rem;
+    }
+
+    .results-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .results-note {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .score-cards {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .score-box.green {
+      background-color: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+    }
+
+    .score-box.blue {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .score-box-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-box.green .score-box-label {
+      color: var(--ok-text);
+    }
+
+    .score-box.blue .score-box-label {
+      color: var(--accent-hover);
+    }
+
+    .score-box-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+    }
+
+    .score-box.green .score-box-val {
+      color: #064e3b;
+    }
+
+    .score-box.blue .score-box-val {
+      color: #0c4a6e;
+    }
+
+    .summary-meter {
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .summary-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .summary-meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      border-radius: var(--radius-full);
+      transition: width 0.45s ease;
+    }
+
+    .breakdown-title {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .breakdown-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .breakdown-card-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .breakdown-card-stat {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .breakdown-card-pts {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .breakdown-card-pct {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">W2</span>
+          <div>
+            <h1 class="brand-title">internet science h/w-2</h1>
+            <p class="brand-subtitle">3 інтерактивні вправи • 21 завдання • Максимум: <strong>21 бал</strong></p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="progress-pill">
+            <span>Заповнено:</span>
+            <span id="answered-counter">0 / 21</span>
+          </div>
+          <button type="button" id="top-check-btn" class="btn btn-primary">
+            Перевірити результати
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" aria-hidden="true">
+      <div id="top-progress-bar" class="progress-bar-fill"></div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- =====================================================================
+         EXERCISE 1: The History of WWW (5 points: gaps 6–10)
+    ====================================================================== -->
+    <section aria-labelledby="ex1-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 1 • 5 балів</span>
+          <h2 id="ex1-heading" class="section-title">Вправа 1. The History of WWW (пропуски 6–10)</h2>
+          <p class="section-desc">
+            Прочитайте текст про історію World Wide Web та оберіть правильний варіант (A, B, C або D) для кожного пропуску [6]–[10].
+          </p>
+        </div>
+        <span class="points-badge">5 балів</span>
+      </div>
+
+      <div class="passage-box">
+        <h3 class="passage-heading">The History of WWW</h3>
+        <p class="passage-text">
+          2019 was the 30th anniversary of the World Wide Web, which was <span id="inline-slot-6"></span> by Sir Tim Berners-Lee. It all started in the late 1980s, when Berners-Lee was a computer scientist at CERN, a European particle physics laboratory in Geneva. A huge amount of <span id="inline-slot-7"></span> is collected there from many different sources, and back then there was no easy way for researchers around the world to <span id="inline-slot-8"></span> and analyse it. Berners-Lee set to work on solving this problem. The <span id="inline-slot-9"></span> came when he created a system of saving and sharing information in files which include connections, or "links" between them. Berners-Lee insists that he only built on the work of scientists who came before. For one thing, the <span id="inline-slot-10"></span> already existed, in the form of computers which could be linked together over the Internet. Nevertheless, Berners-Lee's solution to the problem at CERN ended up becoming the WWW.
+        </p>
+      </div>
+
+      <div id="ex1-grid" class="ex1-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 2: Nouns Formed from Verbs (7 points: 7 gaps across 6 sentences)
+    ====================================================================== -->
+    <section aria-labelledby="ex2-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 2 • 7 балів</span>
+          <h2 id="ex2-heading" class="section-title">
+            Вправа 2. Complete the sentences with the correct nouns formed from the verbs in the box
+          </h2>
+          <p class="section-desc">
+            Утворіть потрібні іменники від дієслів у банку та заповніть пропуски. Натисніть на слово в банку, щоб заповнити активне або наступне порожнє поле (повторний клік по заповненому полю або ввід вручну легко змінює відповідь).
+          </p>
+        </div>
+        <span class="points-badge">7 балів</span>
+      </div>
+
+      <div class="wordbank-box">
+        <div class="wordbank-label">Банк дієслів: diagnose, hypothesise, prove, explore, analyse, observe, examine</div>
+        <div id="ex2-wordbank" class="wordbank-chips"></div>
+      </div>
+
+      <div id="ex2-container" class="rows-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 3: Blog / Comment Entry (9 points: gaps 1–9)
+    ====================================================================== -->
+    <section aria-labelledby="ex3-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 3 • 9 балів</span>
+          <h2 id="ex3-heading" class="section-title">
+            Вправа 3. Complete the comment entry using the words in the box
+          </h2>
+          <p class="section-desc">
+            Оберіть слова з банку (натиснувши на них) або впишіть їх безпосередньо в пропуски [1]–[9].
+          </p>
+        </div>
+        <span class="points-badge">9 балів</span>
+      </div>
+
+      <div class="wordbank-box">
+        <div class="wordbank-label">Банк слів: controls, wireless, influence, difference, gadgets, charger, tablet, ready-cooked, cordless</div>
+        <div id="ex3-wordbank" class="wordbank-chips"></div>
+      </div>
+
+      <div id="ex3-container" class="comment-box"></div>
+    </section>
+
+    <!-- Points Distribution Strip -->
+    <div class="points-summary-strip" aria-label="Розподіл балів за вправами">
+      <span>Вправа 1: <strong>5 балів</strong></span>
+      <span>Вправа 2: <strong>7 балів</strong></span>
+      <span>Вправа 3: <strong>9 балів</strong></span>
+      <span>Разом: <strong>21 бал</strong></span>
+    </div>
+
+    <!-- Action Bar (No "Show answers" button) -->
+    <section class="action-bar" aria-label="Керування перевіркою">
+      <div>
+        <h3>Завершили виконання «internet science h/w-2»?</h3>
+        <p>Натисніть «Перевірити результати», щоб побачити загальний бал (з 21), відсоток і розбивку по всіх 3 вправах.</p>
+      </div>
+      <div class="action-buttons">
+        <button type="button" id="reset-btn" class="btn btn-secondary">
+          Скинути спробу
+        </button>
+        <button type="button" id="check-btn" class="btn btn-primary">
+          Перевірити результати
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Summary Panel -->
+    <section id="results-panel" class="results-panel" aria-live="polite">
+      <div class="results-top">
+        <div>
+          <span class="results-kicker">Результати перевірки</span>
+          <h2 class="results-title">Підсумок «internet science h/w-2»</h2>
+          <p id="results-note" class="results-note"></p>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-box green">
+            <div class="score-box-label">Загальний бал</div>
+            <div id="total-score-display" class="score-box-val">0 / 21</div>
+          </div>
+          <div class="score-box blue">
+            <div class="score-box-label">Відсоток</div>
+            <div id="percentage-display" class="score-box-val">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-meter">
+        <div class="summary-meter-head">
+          <span>Загальний відсоток виконання</span>
+          <span id="summary-meter-pct">0%</span>
+        </div>
+        <div class="summary-meter-track">
+          <div id="summary-meter-fill" class="summary-meter-fill"></div>
+        </div>
+      </div>
+
+      <h3 class="breakdown-title">Розбивка по вправах</h3>
+      <div id="breakdown-grid" class="breakdown-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. EXERCISE DATA & ANSWER KEYS (5 + 7 + 9 = 21 POINTS TOTAL)
+      ======================================================================= */
+
+      // Exercise 1: Gaps 6–10 (5 points)
+      const EX1_GAPS = [
+        { num: 6, options: { A: 'discovered', B: 'invented', C: 'proved', D: 'updated' }, answer: 'B' },
+        { num: 7, options: { A: 'data', B: 'proof', C: 'software', D: 'evidence' }, answer: 'A' },
+        { num: 8, options: { A: 'explore', B: 'improve', C: 'access', D: 'attach' }, answer: 'C' },
+        { num: 9, options: { A: 'argument', B: 'breakthrough', C: 'development', D: 'device' }, answer: 'B' },
+        { num: 10, options: { A: 'hard copy', B: 'hard drive', C: 'memory stick', D: 'hardware' }, answer: 'D' }
+      ];
+
+      // Exercise 2: Verb bank & 7 noun gaps across 6 sentences (7 points)
+      const EX2_VERBS = ['diagnose', 'hypothesise', 'prove', 'explore', 'analyse', 'observe', 'examine'];
+      const EX2_ANSWERS = {
+        g1: ['hypothesis'],
+        g2a: ['exploration'],
+        g2b: ['observation'],
+        g3a: ['diagnosis'],
+        g3b: ['examination'],
+        g4: ['hypothesis'],
+        g5: ['proof'],
+        g6: ['analysis']
+      };
+
+      // Exercise 3: Word bank & 9 gaps in comment entry (9 points)
+      const EX3_BANK = [
+        'controls',
+        'wireless',
+        'influence',
+        'difference',
+        'gadgets',
+        'charger',
+        'tablet',
+        'ready-cooked',
+        'cordless'
+      ];
+
+      const EX3_ANSWERS = {
+        c1: ['influence'],
+        c2: ['difference'],
+        c3: ['charger'],
+        c4: ['gadgets'],
+        c5: ['tablet'],
+        c6: ['wireless'],
+        c7: ['controls'],
+        c8: ['cordless'],
+        c9: ['ready-cooked']
+      };
+
+      const TOTAL_POINTS = 21;
+      const ex1Selections = {}; // { [gapNum]: 'A' | 'B' | 'C' | 'D' }
+      let activeBankInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      /* =======================================================================
+         2. EXERCISE 1 RENDERING & INLINE SYNC
+      ======================================================================= */
+      function updateInlineChip(gapNum) {
+        const chip = document.getElementById(`inline-chip-${gapNum}`);
+        if (!chip) return;
+        const gapObj = EX1_GAPS.find((g) => g.num === gapNum);
+        const picked = ex1Selections[gapNum];
+
+        chip.classList.remove('graded-ok', 'graded-err');
+        if (picked && gapObj) {
+          chip.textContent = `[${gapNum}] ${picked}: ${gapObj.options[picked]}`;
+          chip.classList.add('has-choice');
+        } else {
+          chip.textContent = `[${gapNum}] обрати...`;
+          chip.classList.remove('has-choice');
+        }
+      }
+
+      function renderExercise1() {
+        const grid = document.getElementById('ex1-grid');
+        grid.innerHTML = '';
+
+        EX1_GAPS.forEach((gapObj) => {
+          const slot = document.getElementById(`inline-slot-${gapObj.num}`);
+          if (slot) {
+            slot.innerHTML = '';
+            const linkChip = document.createElement('a');
+            linkChip.id = `inline-chip-${gapObj.num}`;
+            linkChip.href = `#ex1-card-${gapObj.num}`;
+            linkChip.className = 'inline-gap-link';
+            linkChip.textContent = `[${gapObj.num}] обрати...`;
+            slot.appendChild(linkChip);
+          }
+
+          const card = document.createElement('div');
+          card.id = `ex1-card-${gapObj.num}`;
+          card.className = 'ex1-card';
+
+          const top = document.createElement('div');
+          top.className = 'ex1-card-top';
+
+          const title = document.createElement('span');
+          title.className = 'ex1-gap-title';
+          title.textContent = `Пропуск [${gapObj.num}]`;
+
+          const statusBadge = document.createElement('span');
+          statusBadge.className = 'status-badge';
+          statusBadge.dataset.ex1Status = String(gapObj.num);
+
+          top.append(title, statusBadge);
+
+          const btnGrid = document.createElement('div');
+          btnGrid.className = 'abcd-grid';
+
+          ['A', 'B', 'C', 'D'].forEach((letter) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'abcd-btn';
+            btn.dataset.gap = String(gapObj.num);
+            btn.dataset.letter = letter;
+            btn.setAttribute('aria-pressed', 'false');
+
+            const lSpan = document.createElement('span');
+            lSpan.className = 'abcd-letter';
+            lSpan.textContent = letter;
+
+            const tSpan = document.createElement('span');
+            tSpan.textContent = gapObj.options[letter];
+
+            btn.append(lSpan, tSpan);
+
+            btn.addEventListener('click', () => {
+              ex1Selections[gapObj.num] = letter;
+
+              btnGrid.querySelectorAll('.abcd-btn').forEach((b) => {
+                const isSelected = b === btn;
+                b.classList.toggle('selected', isSelected);
+                b.classList.remove('graded-correct', 'graded-wrong');
+                b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+              });
+
+              statusBadge.textContent = '';
+              statusBadge.classList.remove('show-ok', 'show-err');
+              updateInlineChip(gapObj.num);
+              updateProgressCounter();
+            });
+
+            btnGrid.appendChild(btn);
+          });
+
+          card.append(top, btnGrid);
+          grid.appendChild(card);
+        });
+      }
+
+      /* =======================================================================
+         3. SHARED TEXT INPUT & WORD BANK HELPERS (EXERCISES 2 & 3)
+      ======================================================================= */
+      function makeGapInput(exCode, gapKey, acceptedArr, widthClass, onInputSync) {
+        const wrap = document.createElement('span');
+        wrap.style.display = 'inline-flex';
+        wrap.style.alignItems = 'center';
+        wrap.style.flexWrap = 'wrap';
+        wrap.style.verticalAlign = 'middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = `hw-input ${widthClass || 'w-36'}`;
+        inp.dataset.ex = exCode;
+        inp.dataset.gapKey = gapKey;
+        inp.dataset.accepted = JSON.stringify(acceptedArr);
+        inp.setAttribute('aria-label', `${exCode} пропуск ${gapKey}`);
+
+        inp.addEventListener('focus', () => {
+          activeBankInput = inp;
+        });
+
+        // Clicking a filled gap while empty or selecting allows quick clearing/reassigning smoothly
+        inp.addEventListener('click', () => {
+          activeBankInput = inp;
+        });
+
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          if (typeof onInputSync === 'function') onInputSync();
+          updateProgressCounter();
+        });
+
+        inp.addEventListener('dblclick', () => {
+          if (inp.value.trim()) {
+            inp.value = '';
+            inp.classList.remove('is-correct', 'is-wrong');
+            const fb = wrap.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            if (typeof onInputSync === 'function') onInputSync();
+            updateProgressCounter();
+          }
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function syncEx3WordBank() {
+        const bank = document.getElementById('ex3-wordbank');
+        const inputs = Array.from(document.querySelectorAll('input[data-ex="ex3"]'));
+        const used = new Set(inputs.map((i) => normalize(i.value)).filter(Boolean));
+        bank.querySelectorAll('.bank-chip').forEach((chip) => {
+          chip.classList.toggle('chip-used', used.has(normalize(chip.dataset.word)));
+        });
+      }
+
+      function renderExercise2() {
+        const bank = document.getElementById('ex2-wordbank');
+        bank.innerHTML = '';
+
+        // Clickable verb bank chips fill active or next empty gap smoothly
+        EX2_VERBS.forEach((verb) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'bank-chip';
+          chip.textContent = verb;
+          chip.dataset.verb = verb;
+
+          chip.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll('input[data-ex="ex2"]'));
+            let target = null;
+
+            if (
+              activeBankInput &&
+              activeBankInput.dataset.ex === 'ex2' &&
+              (document.activeElement === activeBankInput || !activeBankInput.value.trim())
+            ) {
+              target = activeBankInput;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = verb;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement?.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                activeBankInput = nextEmpty;
+              } else {
+                activeBankInput = target;
+              }
+              updateProgressCounter();
+            }
+          });
+
+          bank.appendChild(chip);
+        });
+
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        const g = (key, w) => makeGapInput('ex2', key, EX2_ANSWERS[key], w || 'w-36');
+
+        const s1 = document.createElement('div');
+        s1.className = 'sentence-row';
+        s1.append(
+          Object.assign(document.createElement('span'), { className: 'row-num', textContent: '1.' }),
+          "Scientists usually make a(n) ",
+          g('g1'),
+          " and then test it to see if they're correct or not."
+        );
+
+        const s2 = document.createElement('div');
+        s2.className = 'sentence-row';
+        s2.append(
+          Object.assign(document.createElement('span'), { className: 'row-num', textContent: '2.' }),
+          'My uncle is going to be involved in a(n) ',
+          g('g2a'),
+          ' and then ',
+          g('g2b'),
+          ' of an unknown part of the Amazonian rainforest next year.'
+        );
+
+        const s3 = document.createElement('div');
+        s3.className = 'sentence-row';
+        s3.append(
+          Object.assign(document.createElement('span'), { className: 'row-num', textContent: '3.' }),
+          "The doctors couldn't agree on a(n) ",
+          g('g3a'),
+          " of my cousin's problem and they say he needs further ",
+          g('g3b'),
+          '.'
+        );
+
+        const s4 = document.createElement('div');
+        s4.className = 'sentence-row';
+        s4.append(
+          Object.assign(document.createElement('span'), { className: 'row-num', textContent: '4.' }),
+          'My ',
+          g('g4'),
+          ' is that the more you sleep, the more sleep you need!'
+        );
+
+        const s5 = document.createElement('div');
+        s5.className = 'sentence-row';
+        s5.append(
+          Object.assign(document.createElement('span'), { className: 'row-num', textContent: '5.' }),
+          'So far there is no real ',
+          g('g5'),
+          ' that life ever existed on Mars.'
+        );
+
+        const s6 = document.createElement('div');
+        s6.className = 'sentence-row';
+        s6.append(
+          Object.assign(document.createElement('span'), { className: 'row-num', textContent: '6.' }),
+          'The scientists did a(n) ',
+          g('g6'),
+          ' of the rock and they say it came from a meteorite.'
+        );
+
+        container.append(s1, s2, s3, s4, s5, s6);
+      }
+
+      function renderExercise3() {
+        const bank = document.getElementById('ex3-wordbank');
+        bank.innerHTML = '';
+
+        EX3_BANK.forEach((word) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'bank-chip';
+          chip.textContent = word;
+          chip.dataset.word = word;
+
+          chip.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll('input[data-ex="ex3"]'));
+            let target = null;
+
+            if (
+              activeBankInput &&
+              activeBankInput.dataset.ex === 'ex3' &&
+              (document.activeElement === activeBankInput || !activeBankInput.value.trim())
+            ) {
+              target = activeBankInput;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = word;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement?.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                activeBankInput = nextEmpty;
+              } else {
+                activeBankInput = target;
+              }
+
+              syncEx3WordBank();
+              updateProgressCounter();
+            }
+          });
+
+          bank.appendChild(chip);
+        });
+
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        const g = (key, w) => makeGapInput('ex3', key, EX3_ANSWERS[key], w || 'w-32', syncEx3WordBank);
+
+        const p = document.createElement('p');
+        p.append(
+          "Wow! It's so hard to say which inventions are the most important, isn't it? I suppose there are the major things like computers, radios, TVs and so on because they've had a huge [1] ",
+          g('c1'),
+          " on our lives, but for me it's the little things that make a(n) [2] ",
+          g('c2'),
+          ' You know, like a(n) [3] ',
+          g('c3'),
+          ' for all our [4] ',
+          g('c4'),
+          ' - mobile phones, [5] ',
+          g('c5'),
+          " computers and the rest so that the batteries don't run down! And also other things that we use all the time to make life easier, I don't know where we'd be without technology. How could we live [6] ",
+          g('c6'),
+          ' without remote [7] ',
+          g('c7'),
+          ' or [8] ',
+          g('c8'),
+          ' kettles to heat up water quickly? And then there are [9] ',
+          g('c9', 'w-36'),
+          ' meals - can you call them an invention?'
+        );
+
+        container.appendChild(p);
+      }
+
+      /* =======================================================================
+         4. PROGRESS, GRADING & RESULTS SUMMARY (NO EXPECTED ANSWERS REVEALED)
+      ======================================================================= */
+      function updateProgressCounter() {
+        let filled = Object.keys(ex1Selections).length;
+        document.querySelectorAll('input[type="text"].hw-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        const pct = Math.round((filled / TOTAL_POINTS) * 100);
+        document.getElementById('answered-counter').textContent = `${filled} / ${TOTAL_POINTS}`;
+        document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      }
+
+      function clearAllGrading() {
+        document.querySelectorAll('.abcd-btn').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('input[type="text"].hw-input').forEach((inp) => {
+          inp.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.status-badge').forEach((badge) => {
+          badge.textContent = '';
+          badge.classList.remove('show-ok', 'show-err');
+        });
+        EX1_GAPS.forEach((g) => updateInlineChip(g.num));
+      }
+
+      function setStatusBadge(el, isRight, isEmpty) {
+        if (!el) return;
+        el.classList.remove('show-ok', 'show-err');
+        if (isRight) {
+          el.textContent = '✓ Правильно';
+          el.classList.add('show-ok');
+        } else if (!isEmpty) {
+          el.textContent = '✕ Неправильно';
+          el.classList.add('show-err');
+        } else {
+          el.textContent = 'Не заповнено';
+          el.classList.add('show-err');
+        }
+      }
+
+      function evaluateResults() {
+        clearAllGrading();
+
+        // Exercise 1: 5 points
+        let ex1Score = 0;
+        EX1_GAPS.forEach((g) => {
+          const picked = ex1Selections[g.num] || null;
+          const isRight = picked !== null && picked === g.answer;
+          const statusEl = document.querySelector(`.status-badge[data-ex1-status="${g.num}"]`);
+          const inlineChip = document.getElementById(`inline-chip-${g.num}`);
+
+          if (picked) {
+            const btn = document.querySelector(
+              `.abcd-btn[data-gap="${g.num}"][data-letter="${picked}"]`
+            );
+            if (btn) {
+              btn.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+            }
+          }
+
+          if (inlineChip && picked) {
+            inlineChip.classList.remove('has-choice');
+            inlineChip.classList.add(isRight ? 'graded-ok' : 'graded-err');
+          }
+
+          if (isRight) ex1Score += 1;
+          setStatusBadge(statusEl, isRight, !picked);
+        });
+
+        // Exercise 2: 7 points
+        let ex2Score = 0;
+        document.querySelectorAll('input[data-ex="ex2"]').forEach((inp) => {
+          const accepted = JSON.parse(inp.dataset.accepted || '[]');
+          const raw = inp.value.trim();
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && accepted.some((a) => normalize(a) === norm);
+          const slot = inp.parentElement?.querySelector('.feedback-slot');
+
+          inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex2Score += 1;
+
+          if (slot) {
+            slot.innerHTML = isRight
+              ? '<span style="display:inline-block;margin-left:0.25rem;padding:0.06rem 0.45rem;border-radius:6px;font-size:0.72rem;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;">✓</span>'
+              : '<span style="display:inline-block;margin-left:0.25rem;padding:0.06rem 0.45rem;border-radius:6px;font-size:0.72rem;font-weight:800;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;">✕</span>';
+          }
+        });
+
+        // Exercise 3: 9 points
+        let ex3Score = 0;
+        document.querySelectorAll('input[data-ex="ex3"]').forEach((inp) => {
+          const accepted = JSON.parse(inp.dataset.accepted || '[]');
+          const raw = inp.value.trim();
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && accepted.some((a) => normalize(a) === norm);
+          const slot = inp.parentElement?.querySelector('.feedback-slot');
+
+          inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex3Score += 1;
+
+          if (slot) {
+            slot.innerHTML = isRight
+              ? '<span style="display:inline-block;margin-left:0.25rem;padding:0.06rem 0.45rem;border-radius:6px;font-size:0.72rem;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;">✓</span>'
+              : '<span style="display:inline-block;margin-left:0.25rem;padding:0.06rem 0.45rem;border-radius:6px;font-size:0.72rem;font-weight:800;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;">✕</span>';
+          }
+        });
+
+        const totalEarned = ex1Score + ex2Score + ex3Score;
+        const totalPct = Math.round((totalEarned / TOTAL_POINTS) * 100);
+
+        showResultsPanel(ex1Score, ex2Score, ex3Score, totalEarned, totalPct);
+      }
+
+      function showResultsPanel(ex1Score, ex2Score, ex3Score, totalEarned, totalPct) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${TOTAL_POINTS}`;
+        document.getElementById('percentage-display').textContent = `${totalPct}%`;
+        document.getElementById('summary-meter-pct').textContent = `${totalPct}%`;
+        document.getElementById('summary-meter-fill').style.width = `${totalPct}%`;
+
+        let note = 'Чудовий результат! Ви добре орієнтуєтесь у лексиці науки, технологій та словотворі.';
+        if (totalPct < 50) {
+          note = 'Варто ще раз повторити лексику з теми інтернету та науки, словотвір і спробувати виконати вправи ще раз.';
+        } else if (totalPct < 80) {
+          note = 'Хороший результат! Перегляньте пункти, позначені червоним, та спробуйте покращити свій бал.';
+        }
+        document.getElementById('results-note').textContent = note;
+
+        const breakdown = [
+          { name: 'Вправа 1: The History of WWW', earned: ex1Score, max: 5 },
+          { name: 'Вправа 2: Nouns from Verbs', earned: ex2Score, max: 7 },
+          { name: 'Вправа 3: Comment Entry', earned: ex3Score, max: 9 }
+        ];
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const color = itemPct >= 80 ? '#10b981' : itemPct >= 50 ? '#0284c7' : '#f59e0b';
+
+          const card = document.createElement('div');
+          card.className = 'breakdown-card';
+          card.innerHTML = `
+            <div class="breakdown-card-name">${b.name}</div>
+            <div class="breakdown-card-stat">
+              <span class="breakdown-card-pts">${b.earned} / ${b.max}</span>
+              <span class="breakdown-card-pct">${itemPct}%</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" style="width:${itemPct}%;background-color:${color};"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.add('is-visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAttempt() {
+        Object.keys(ex1Selections).forEach((k) => delete ex1Selections[k]);
+        document.querySelectorAll('.abcd-btn').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+          btn.setAttribute('aria-pressed', 'false');
+        });
+        document.querySelectorAll('input[type="text"].hw-input').forEach((inp) => {
+          inp.value = '';
+        });
+        clearAllGrading();
+        syncEx3WordBank();
+        activeBankInput = null;
+        document.getElementById('results-panel').classList.remove('is-visible');
+        updateProgressCounter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =======================================================================
+         5. INITIALIZATION
+      ======================================================================= */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+        renderExercise3();
+        updateProgressCounter();
+
+        document.getElementById('check-btn').addEventListener('click', evaluateResults);
+        document.getElementById('top-check-btn').addEventListener('click', evaluateResults);
+        document.getElementById('reset-btn').addEventListener('click', resetAttempt);
+      });
+    })();
+  </script>
+</body>
+</html>

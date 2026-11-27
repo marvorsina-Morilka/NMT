@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>education h-w 4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .blank-input {
+      display: inline-block;
+      min-width: 6.5rem;
+      max-width: 100%;
+      padding: 0.2rem 0.6rem;
+      margin: 0 0.2rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .blank-input.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.incorrect {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .wrong-word-highlight {
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      color: #b91c1c;
+      background-color: #fef2f2;
+      padding: 0.05rem 0.3rem;
+      border-radius: 0.35rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-pill.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-pill.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            ✍️
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            education h-w 4
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови • Максимум: <strong class="text-slate-700">29 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 29
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: Rewrite incorrect bold words (8 points)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Each of the words in bold is incorrect. Rewrite them correctly.
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Кожне виділене слово є помилковим. Впишіть правильний варіант у поле поруч із реченням (1–8).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          8 балів
+        </span>
+      </div>
+
+      <div id="ex1-container" class="mt-5 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: Water-damaged Diary (6 points)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Dear Diary — Water-Damaged Text
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Water has damaged part of this text from a diary. Read it and decide what you think each of the original words was. Write the words in the blank spaces.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          6 балів
+        </span>
+      </div>
+
+      <article id="ex2-container" class="mt-5 p-5 sm:p-6 rounded-2xl bg-amber-50/50 border border-amber-200/80 text-slate-800 text-base leading-loose space-y-3">
+        <!-- Populated dynamically via JS -->
+      </article>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3: The Exam — Write one word in each gap (15 points)
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            A. Write one word in each gap — The Exam
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте текст «The Exam» та впишіть по одному відповідному слову у кожен пропуск (1–15).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          15 балів
+        </span>
+      </div>
+
+      <article id="ex3-container" class="mt-5 p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-slate-800 text-base leading-loose space-y-4">
+        <!-- Populated dynamically via JS -->
+      </article>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET CONTROLS
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання вправ?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть кнопку нижче, щоб підрахувати загальний бал, відсоток виконання та розбивку по кожній вправі.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити та підрахувати бали
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «education h-w 4»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 29</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0.0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. DATA & ACCEPTED ANSWERS (Total = 8 + 6 + 15 = 29 points)
+      // =========================================================================
+
+      // Exercise 1: 8 sentences with an incorrect bold word
+      const EX1_ITEMS = [
+        {
+          id: 1,
+          before: 'I’ve always admired our music teacher ',
+          wrongWord: 'from',
+          after: ' being so patient.',
+          accepted: ['for']
+        },
+        {
+          id: 2,
+          before: 'My new school is quite similar ',
+          wrongWord: 'with',
+          after: ' my old one.',
+          accepted: ['to']
+        },
+        {
+          id: 3,
+          before: 'Mr Wilkins congratulated me ',
+          wrongWord: 'for',
+          after: ' passing the exam.',
+          accepted: ['on']
+        },
+        {
+          id: 4,
+          before: 'I’d better go home and study ',
+          wrongWord: 'on',
+          after: ' tomorrow’s test.',
+          accepted: ['for']
+        },
+        {
+          id: 5,
+          before: 'Ian is capable ',
+          wrongWord: 'for',
+          after: ' doing very well this year if he works hard.',
+          accepted: ['of']
+        },
+        {
+          id: 6,
+          before: 'This course is suitable ',
+          wrongWord: 'to',
+          after: ' students who are considering a career in the media.',
+          accepted: ['for']
+        },
+        {
+          id: 7,
+          before: 'If you don’t get into university, you’ll have to settle ',
+          wrongWord: 'with',
+          after: ' art college.',
+          accepted: ['for']
+        },
+        {
+          id: 8,
+          before: 'After six attempts, Bill finally succeeded ',
+          wrongWord: 'with',
+          after: ' passing his driving test.',
+          accepted: ['in']
+        }
+      ];
+
+      // Exercise 2: Dear Diary (6 inline gaps)
+      const EX2_GAPS = {
+        1: ['to'],
+        2: ['about', 'of'],
+        3: ['in'],
+        4: ['to'],
+        5: ['of'],
+        6: ['for']
+      };
+
+      // Exercise 3: The Exam (15 inline gaps)
+      const EX3_GAPS = {
+        1: ['on'],
+        2: ['up'],
+        3: ['for'],
+        4: ['through'],
+        5: ['crossed', 'entered', 'struck'],
+        6: ['of'],
+        7: ['over', 'through'],
+        8: ['made'],
+        9: ['had'],
+        10: ['on', 'upon'],
+        11: ['on'],
+        12: ['in'],
+        13: ['made'],
+        14: ['learnt', 'learned'],
+        15: ['of']
+      };
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. RENDERERS
+      // =========================================================================
+      function createBlankField(exName, itemId, widthClass) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.dataset.ex = exName;
+        inp.dataset.id = String(itemId);
+        inp.className = `blank-input ${widthClass || 'w-28'}`;
+        inp.placeholder = '...';
+        inp.setAttribute('aria-label', `${exName} item ${itemId}`);
+        inp.addEventListener('input', updateFilledCount);
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function renderExercise1() {
+        const container = document.getElementById('ex1-container');
+        container.innerHTML = '';
+
+        EX1_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-wrap items-center gap-y-2';
+
+          const num = document.createElement('strong');
+          num.className = 'text-blue-700 mr-1.5';
+          num.textContent = `${item.id}.`;
+
+          const wrongSpan = document.createElement('strong');
+          wrongSpan.className = 'wrong-word-highlight mx-0.5';
+          wrongSpan.textContent = item.wrongWord;
+
+          const field = createBlankField('ex1', item.id, 'w-24');
+
+          row.append(num, item.before, wrongSpan, item.after, ' ', field);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        const title = document.createElement('div');
+        title.className = 'font-bold text-amber-950 text-lg border-b border-amber-200/80 pb-2';
+        title.textContent = 'Dear Diary';
+
+        const p = document.createElement('p');
+        p.append('Well, my first day at the new school is over. I was able ');
+        p.append(createBlankField('ex2', 1, 'w-20'));
+        p.append(' make a few friends, although I hope I meet more people tomorrow. I met one girl I didn’t like, who just boasted ');
+        p.append(createBlankField('ex2', 2, 'w-24'));
+        p.append(' her exam results and succeeded ');
+        p.append(createBlankField('ex2', 3, 'w-20'));
+        p.append(' annoying everyone. The teacher asked me what I’d been learning at my other school and when I told her she said she failed ');
+        p.append(createBlankField('ex2', 4, 'w-20'));
+        p.append(' see how I would be able to catch up with the others. I’ll show her! I’m just as capable ');
+        p.append(createBlankField('ex2', 5, 'w-20'));
+        p.append(' doing the work as the others. I’m really going to study hard ');
+        p.append(createBlankField('ex2', 6, 'w-20'));
+        p.append(' the test.');
+
+        container.append(title, p);
+      }
+
+      function renderExercise3() {
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        const title = document.createElement('div');
+        title.className = 'font-bold text-teal-950 text-lg border-b border-slate-200 pb-2';
+        title.textContent = 'The Exam';
+
+        const p1 = document.createElement('p');
+        p1.append('It may sound strange, but Ben was looking forward to the English exam. Now, don’t imagine that Ben was a great student. He was always slow to catch ');
+        p1.append(createBlankField('ex3', 1, 'w-24'));
+        p1.append(' in class and couldn’t really keep ');
+        p1.append(createBlankField('ex3', 2, 'w-24'));
+        p1.append(' with the other students. And he hadn’t even studied ');
+        p1.append(createBlankField('ex3', 3, 'w-24'));
+        p1.append(' the exam. The real reason he thought he was going to sail ');
+        p1.append(createBlankField('ex3', 4, 'w-28'));
+        p1.append(' was that he had all the answers!');
+
+        const p2 = document.createElement('p');
+        p2.append('Two days before, he had found a piece of paper with all the questions and answers on it on his teacher’s desk. It suddenly ');
+        p2.append(createBlankField('ex3', 5, 'w-28'));
+        p2.append(' his mind that maybe for once he could pass the exam. ‘What’s the point ');
+        p2.append(createBlankField('ex3', 6, 'w-20'));
+        p2.append(' studying?’ he asked himself. After thinking it ');
+        p2.append(createBlankField('ex3', 7, 'w-24'));
+        p2.append(' for a second, he ');
+        p2.append(createBlankField('ex3', 8, 'w-24'));
+        p2.append(' his mind up. He copied the piece of paper and his teacher ');
+        p2.append(createBlankField('ex3', 9, 'w-24'));
+        p2.append(' no idea what had happened.');
+
+        const p3 = document.createElement('p');
+        p3.append('When the exam started, Ben sat down and turned the question paper over. He looked, and then looked again. It was the wrong paper! It dawned ');
+        p3.append(createBlankField('ex3', 10, 'w-24'));
+        p3.append(' Ben that he had copied the wrong exam paper! His teacher was looking at him, so Ben thought he’d better get ');
+        p3.append(createBlankField('ex3', 11, 'w-24'));
+        p3.append(' with it. He knew he would never succeed ');
+        p3.append(createBlankField('ex3', 12, 'w-24'));
+        p3.append(' passing the exam. Not all of it ');
+        p3.append(createBlankField('ex3', 13, 'w-24'));
+        p3.append(' sense to him, but he did his best.');
+
+        const p4 = document.createElement('p');
+        p4.append('The next day, his teacher gave him his paper back and said ‘Well done, Ben. Much better.’ Ben couldn’t believe it! He had passed with a B! He realised he had ');
+        p4.append(createBlankField('ex3', 14, 'w-28'));
+        p4.append(' an important lesson. With a little work, who knew what he would be capable ');
+        p4.append(createBlankField('ex3', 15, 'w-20'));
+        p4.append('?');
+
+        container.append(title, p1, p2, p3, p4);
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & SUMMARY (NO EXPECTED ANSWERS SHOWN)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.classList.remove('correct', 'incorrect');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function applyStatusBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-pill ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-pill err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-pill err">Порожньо</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1 (8 pts)
+        let ex1Score = 0;
+        EX1_ITEMS.forEach((item) => {
+          const inp = document.querySelector(`input[data-ex="ex1"][data-id="${item.id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && item.accepted.some((ans) => normalize(ans) === norm);
+
+          if (inp) inp.classList.add(isRight ? 'correct' : 'incorrect');
+          if (isRight) ex1Score += 1;
+          applyStatusBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 2. Exercise 2 (6 pts)
+        let ex2Score = 0;
+        Object.entries(EX2_GAPS).forEach(([gapId, acceptedList]) => {
+          const inp = document.querySelector(`input[data-ex="ex2"][data-id="${gapId}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && acceptedList.some((ans) => normalize(ans) === norm);
+
+          if (inp) inp.classList.add(isRight ? 'correct' : 'incorrect');
+          if (isRight) ex2Score += 1;
+          applyStatusBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 3. Exercise 3 (15 pts)
+        let ex3Score = 0;
+        Object.entries(EX3_GAPS).forEach(([gapId, acceptedList]) => {
+          const inp = document.querySelector(`input[data-ex="ex3"][data-id="${gapId}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && acceptedList.some((ans) => normalize(ans) === norm);
+
+          if (inp) inp.classList.add(isRight ? 'correct' : 'incorrect');
+          if (isRight) ex3Score += 1;
+          applyStatusBadge(slot, isRight, raw.length === 0);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: Виправлення слів', earned: ex1Score, max: 8 },
+          { title: 'Вправа 2: Dear Diary', earned: ex2Score, max: 6 },
+          { title: 'Вправа 3: The Exam', earned: ex3Score, max: 15 }
+        ];
+
+        const totalEarned = breakdown.reduce((acc, b) => acc + b.earned, 0);
+        const totalMax = breakdown.reduce((acc, b) => acc + b.max, 0);
+        const overallPct = ((totalEarned / totalMax) * 100).toFixed(1);
+
+        renderResultsPanel(totalEarned, totalMax, overallPct, breakdown);
+      }
+
+      function renderResultsPanel(totalEarned, totalMax, overallPct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${overallPct}%`;
+
+        const numericPct = parseFloat(overallPct);
+        let comment = 'Відмінний результат! Ви добре володієте лексикою та прийменниками.';
+        if (numericPct < 50) {
+          comment = 'Варто ще раз переглянути контекст речень та повторити стійкі вирази.';
+        } else if (numericPct < 80) {
+          comment = 'Хороший результат! Перегляньте позначені червоним поля та спробуйте ще раз.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPctNum = (b.earned / b.max) * 100;
+          const itemPctStr = itemPctNum.toFixed(1);
+          const barColor =
+            itemPctNum >= 80 ? 'bg-emerald-500' : itemPctNum >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPctStr}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPctNum}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        clearFeedback();
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+        renderExercise3();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

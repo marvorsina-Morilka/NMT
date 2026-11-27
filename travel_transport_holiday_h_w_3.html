@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAVEL, TRANSPORT, HOLIDAY h/w-3</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (ZERO EXTERNAL DEPENDENCIES)
+    ========================================================================= */
+    :root {
+      --bg-page: #f3f7f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-warm: #fbf8f1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-warm: #eadfc8;
+      --border-strong: #cbd5e1;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --blue-soft: #eff6ff;
+      --blue-text: #1d4ed8;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & PROGRESS BAR
+    ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.32rem;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================================
+       BUTTONS & INPUTS
+    ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .hw-input {
+      display: inline-block;
+      min-width: 7.5rem;
+      max-width: 100%;
+      padding: 0.26rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .hw-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .hw-input.is-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .hw-input.is-wrong {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* =========================================================================
+       CARDS, WORD BANKS & EXERCISE LAYOUTS
+    ========================================================================= */
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .exercise-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .exercise-card {
+        padding: 1.75rem;
+      }
+    }
+
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .exercise-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue-text);
+      background-color: var(--blue-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 7px;
+      margin-bottom: 0.25rem;
+    }
+
+    .exercise-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .exercise-desc {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .points-badge {
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .wordbank-box {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .wordbank-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #065f46;
+      margin-bottom: 0.55rem;
+    }
+
+    .wordbank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .bank-chip {
+      padding: 0.36rem 0.72rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .bank-chip:hover:not(.chip-used) {
+      border-color: var(--accent);
+      background-color: #ecfdf5;
+      transform: translateY(-1px);
+    }
+
+    .bank-chip.chip-used {
+      opacity: 0.45;
+      background-color: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    /* Exercise 1: Phrasal Verbs */
+    .ex1-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ex1-row {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .ex1-sentence {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .italic-phrase {
+      font-style: italic;
+      font-weight: 700;
+      color: #0f766e;
+      background-color: #f0fdfa;
+      padding: 0.04rem 0.35rem;
+      border-radius: 6px;
+      border-bottom: 1.5px dashed #14b8a6;
+    }
+
+    .ex1-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hint-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.58rem;
+      border-radius: 7px;
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Exercise 2: Find the Extra Word */
+    .story-box {
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .story-title {
+      margin: 0 0 0.25rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .story-sub {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .lines-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .line-item {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 820px) {
+      .line-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    }
+
+    .line-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .line-num {
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: 0.35rem;
+    }
+
+    .word-token {
+      padding: 0.1rem 0.34rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      border: 1px solid transparent;
+    }
+
+    .word-token:hover {
+      background-color: #e2e8f0;
+    }
+
+    .word-token.picked-extra {
+      background-color: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+      font-weight: 700;
+      text-decoration: line-through;
+    }
+
+    .word-token.graded-extra-ok {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 800;
+      text-decoration: line-through;
+    }
+
+    .word-token.graded-extra-err {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      font-weight: 800;
+      text-decoration: line-through;
+    }
+
+    .line-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    /* Exercise 3 & 4 Rows */
+    .rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .row-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.93rem;
+    }
+
+    .row-content {
+      flex: 1 1 320px;
+    }
+
+    .caps-badge {
+      display: inline-block;
+      padding: 0.24rem 0.65rem;
+      border-radius: 8px;
+      background-color: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* =========================================================================
+       ACTION BAR & RESULTS PANEL
+    ========================================================================= */
+    .action-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .action-bar h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .action-bar p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .results-panel {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .results-panel {
+        padding: 2rem;
+      }
+    }
+
+    .results-panel.is-visible {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .results-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.35rem;
+    }
+
+    .results-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .results-note {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .score-cards {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .score-box.green {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .score-box.blue {
+      background-color: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+    }
+
+    .score-box-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-box.green .score-box-label {
+      color: var(--accent-hover);
+    }
+
+    .score-box.blue .score-box-label {
+      color: var(--blue-text);
+    }
+
+    .score-box-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+    }
+
+    .score-box.green .score-box-val {
+      color: #064e3b;
+    }
+
+    .score-box.blue .score-box-val {
+      color: #1e3a8a;
+    }
+
+    .summary-meter {
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .summary-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .summary-meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      border-radius: var(--radius-full);
+      transition: width 0.45s ease;
+    }
+
+    .breakdown-title {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .breakdown-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .breakdown-card-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .breakdown-card-stat {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .breakdown-card-pts {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .breakdown-card-pct {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">T3</span>
+          <div>
+            <h1 class="brand-title">TRAVEL, TRANSPORT, HOLIDAY h/w-3</h1>
+            <p class="brand-subtitle">4 інтерактивні вправи • 38 пунктів • Максимум: <strong>38 балів</strong></p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="progress-pill">
+            <span>Заповнено:</span>
+            <span id="answered-counter">0 / 38</span>
+          </div>
+          <button type="button" id="top-check-btn" class="btn btn-primary">
+            Перевірити результати
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" aria-hidden="true">
+      <div id="top-progress-bar" class="progress-bar-fill"></div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- =====================================================================
+         EXERCISE 1: PHRASAL VERBS (7 points)
+    ====================================================================== -->
+    <section aria-labelledby="ex1-heading" class="exercise-card">
+      <div class="exercise-header">
+        <div>
+          <span class="exercise-kicker">Вправа 1 • Phrasal verbs</span>
+          <h2 id="ex1-heading" class="exercise-title">
+            Замініть виділені курсивом фрази фразовими дієсловами (1–7)
+          </h2>
+          <p class="exercise-desc">
+            Впишіть фразове дієслово у правильній формі та додайте потрібні слова (наприклад, займенники чи прийменники). Можна скористатися швидким банком нижче або ввести відповідь вручну.
+          </p>
+        </div>
+        <span class="points-badge">7 балів</span>
+      </div>
+
+      <div class="wordbank-box">
+        <div class="wordbank-label">Швидкий банк фразових дієслів (натисніть, щоб підставити в активне поле)</div>
+        <div id="ex1-quickbank" class="wordbank-chips"></div>
+      </div>
+
+      <div id="ex1-container" class="ex1-list"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 2: WORD PATTERNS — FIND THE EXTRA WORD (10 points)
+    ====================================================================== -->
+    <section aria-labelledby="ex2-heading" class="exercise-card">
+      <div class="exercise-header">
+        <div>
+          <span class="exercise-kicker">Вправа 2 • Word patterns</span>
+          <h2 id="ex2-heading" class="exercise-title">
+            Знайдіть зайве слово в кожному рядку (1–10)
+          </h2>
+          <p class="exercise-desc">
+            У кожному пронумерованому рядку є <strong>одне зайве слово</strong>, яке потрібно прибрати. Натисніть безпосередньо на слово в тексті або впишіть його в поле праворуч — обидва способи синхронізовані.
+          </p>
+        </div>
+        <span class="points-badge">10 балів</span>
+      </div>
+
+      <div class="story-box">
+        <h3 class="story-title">The cancelled trip</h3>
+        <p class="story-sub">Клікніть по зайвому слову в рядку або введіть його в текстове поле поруч.</p>
+      </div>
+
+      <div id="ex2-container" class="lines-list"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 3: WORD FORMATION (6 points)
+    ====================================================================== -->
+    <section aria-labelledby="ex3-heading" class="exercise-card">
+      <div class="exercise-header">
+        <div>
+          <span class="exercise-kicker">Вправа 3 • Word formation</span>
+          <h2 id="ex3-heading" class="exercise-title">
+            Утворіть потрібну форму слова від слів у ВЕЛИКИХ ЛІТЕРАХ (1–6)
+          </h2>
+          <p class="exercise-desc">
+            Впишіть слово у правильній частині мови та числі так, щоб воно граматично і за змістом підходило до речення.
+          </p>
+        </div>
+        <span class="points-badge">6 балів</span>
+      </div>
+
+      <div id="ex3-container" class="rows-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 4: TRAVEL VOCABULARY (15 points)
+    ====================================================================== -->
+    <section aria-labelledby="ex4-heading" class="exercise-card">
+      <div class="exercise-header">
+        <div>
+          <span class="exercise-kicker">Вправа 4 • Travel Vocabulary</span>
+          <h2 id="ex4-heading" class="exercise-title">
+            Заповніть 15 речень словами з банку (1–15)
+          </h2>
+          <p class="exercise-desc">
+            Оберіть слово з банку слів (натиснувши на нього) або впишіть у пропуск (подвійний клік по полю очищує його).
+          </p>
+        </div>
+        <span class="points-badge">15 балів</span>
+      </div>
+
+      <div class="wordbank-box">
+        <div class="wordbank-label">Банк слів (15 слів)</div>
+        <div id="ex4-wordbank" class="wordbank-chips"></div>
+      </div>
+
+      <div id="ex4-container" class="rows-stack"></div>
+    </section>
+
+    <!-- =====================================================================
+         ACTION BAR (ONLY "Перевірити результати" & "Скинути")
+    ====================================================================== -->
+    <section class="action-bar" aria-label="Керування перевіркою">
+      <div>
+        <h3>Завершили виконання «TRAVEL, TRANSPORT, HOLIDAY h/w-3»?</h3>
+        <p>Натисніть «Перевірити результати», щоб побачити загальний бал (з 38), відсоток і розбивку по всіх 4 вправах.</p>
+      </div>
+      <div class="action-buttons">
+        <button type="button" id="reset-btn" class="btn btn-secondary">
+          Скинути
+        </button>
+        <button type="button" id="check-btn" class="btn btn-primary">
+          Перевірити результати
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         RESULTS SUMMARY PANEL (38 POINTS TOTAL)
+    ====================================================================== -->
+    <section id="results-panel" class="results-panel" aria-live="polite">
+      <div class="results-top">
+        <div>
+          <span class="results-kicker">Результати перевірки</span>
+          <h2 class="results-title">Підсумок «TRAVEL, TRANSPORT, HOLIDAY h/w-3»</h2>
+          <p id="results-note" class="results-note"></p>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-box green">
+            <div class="score-box-label">Загальний бал</div>
+            <div id="total-score-display" class="score-box-val">0 / 38</div>
+          </div>
+          <div class="score-box blue">
+            <div class="score-box-label">Відсоток</div>
+            <div id="percentage-display" class="score-box-val">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-meter">
+        <div class="summary-meter-head">
+          <span>Загальний відсоток виконання</span>
+          <span id="summary-meter-pct">0%</span>
+        </div>
+        <div class="summary-meter-track">
+          <div id="summary-meter-fill" class="summary-meter-fill"></div>
+        </div>
+      </div>
+
+      <h3 class="breakdown-title">Розбивка по вправах</h3>
+      <div id="breakdown-grid" class="breakdown-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. EXERCISE DATA & ANSWER KEYS (7 + 10 + 6 + 15 = 38 POINTS TOTAL)
+      ======================================================================= */
+
+      // Exercise 1: Phrasal verbs (7 points)
+      const EX1_QUICKBANK = [
+        'set off',
+        'checked in',
+        'drop me off',
+        'go back',
+        'head back',
+        'turn back',
+        'takes off',
+        'run over',
+        'knocked over',
+        'keep up with'
+      ];
+
+      const EX1_ITEMS = [
+        {
+          id: 1,
+          before: 'We can ',
+          italic: 'start our journey',
+          after: ' towards the mountains at dawn.',
+          accepted: ['set off']
+        },
+        {
+          id: 2,
+          before: 'Dad fetched the luggage while Mum ',
+          italic: 'registered',
+          after: ' at the hotel.',
+          accepted: ['checked in']
+        },
+        {
+          id: 3,
+          before: 'I asked the taxi driver to ',
+          italic: 'let me get out',
+          after: ' outside the train station.',
+          accepted: ['drop me off']
+        },
+        {
+          id: 4,
+          before: "Oh, no! I've forgotten my passport! We'll have to ",
+          italic: 'go back',
+          after: ' and get it!',
+          accepted: ['go back', 'head back', 'turn back']
+        },
+        {
+          id: 5,
+          before: 'The most exciting moment is when the plane ',
+          italic: 'leaves the ground',
+          after: '.',
+          accepted: ['takes off']
+        },
+        {
+          id: 6,
+          before: "Stop the car! I think we've ",
+          italic: 'hit',
+          after: ' a dog.',
+          accepted: ['run over', 'knocked over']
+        },
+        {
+          id: 7,
+          before: "I don't think a horse can ever ",
+          italic: 'stay at the same speed as',
+          after: ' a car.',
+          accepted: ['keep up with']
+        }
+      ];
+
+      // Exercise 2: Find the extra word in each of 10 lines (10 points)
+      const EX2_LINES = [
+        { lineNum: 1, text: 'Did you know that Sara is afraid of be flying?', extra: 'be' },
+        { lineNum: 2, text: 'We had arranged it with her family to go to France for a few days.', extra: 'it' },
+        { lineNum: 3, text: 'I have always wanted to see Paris and would love to live in there one day.', extra: 'in' },
+        { lineNum: 4, text: 'Well, we got to the airport and Sara appeared being nervous.', extra: 'being' },
+        { lineNum: 5, text: 'I asked her if she was okay and she said she was fine, so we continued on to our way.', extra: 'to' },
+        { lineNum: 6, text: "We went through passport control and I could see so that Sara wasn't keen on going any further.", extra: 'so' },
+        { lineNum: 7, text: "Just then, a voice announced: 'We regret it to inform passengers that Flight 114 to France", extra: 'it' },
+        { lineNum: 8, text: 'is been cancelled. That was our flight! Sarah said she was glad because of she was too frightened', extra: 'been' },
+        { lineNum: 9, text: 'to fly anyway! So, we all went to home. That was the end of that trip!', extra: 'of' },
+        { lineNum: 10, text: 'to fly anyway! So, we all went to home. That was the end of that trip!', extra: 'to' }
+      ];
+
+      // Exercise 3: Word formation (6 points)
+      const EX3_ITEMS = [
+        { id: 1, before: "It's not always easy being a ", after: '.', root: 'TOUR', accepted: ['tourist'] },
+        { id: 2, before: 'You spend half your time making ', after: ' for your holiday', root: 'ARRANGE', accepted: ['arrangements'] },
+        { id: 3, before: 'and the other half worrying about sticking to the ', after: '.', root: 'TIME', accepted: ['timetable'] },
+        { id: 4, before: "I think it's relaxing sometimes to spend a holiday at home. There are no ", after: ' problems,', root: 'CULTURE', accepted: ['cultural'] },
+        { id: 5, before: "you don't need someone to be the ", after: '', root: 'PHOTOGRAPH', accepted: ['photographer'] },
+        { id: 6, before: 'and you know that the local ', after: ' are always friendly!', root: 'INHABIT', accepted: ['inhabitants'] }
+      ];
+
+      // Exercise 4: Travel Vocabulary (15 points)
+      const EX4_BANK = [
+        'map',
+        'landmark',
+        'souvenir',
+        'depart',
+        'arrive',
+        'ticket',
+        'postcard',
+        'information desk',
+        'international',
+        'tourist',
+        'passport',
+        'luggage',
+        'sightsee',
+        'trip',
+        'hotel'
+      ];
+
+      const EX4_ITEMS = [
+        { id: 1, before: "It's usually a great idea to travel with a good ", after: " so you don't get lost.", accepted: ['map'] },
+        { id: 2, before: 'The Eiffel Tower in Paris and the Great Pyramids of Egypt are very famous ', after: 's.', accepted: ['landmark'] },
+        { id: 3, before: 'I always buy lots of ', after: 's when I travel because I like to remember the places I travelled to.', accepted: ['souvenir'] },
+        { id: 4, before: 'What time does our flight leave, or ', after: '?', accepted: ['depart'] },
+        { id: 5, before: 'When will you get there, or ', after: '?', accepted: ['arrive'] },
+        { id: 6, before: 'Where can I buy a train ', after: '?', accepted: ['ticket'] },
+        { id: 7, before: 'Last month, when I was in Chile, I sent my grandmother a ', after: ' of Santiago.', accepted: ['postcard'] },
+        { id: 8, before: "Our flight leaves from Gate 43, but I don't know where Gate 43 is. Let's ask the ", after: '.', accepted: ['information desk'] },
+        { id: 9, before: 'My family and I are flying to Taiwan tomorrow, so we need to go to the ', after: ' airport.', accepted: ['international'] },
+        { id: 10, before: 'Between four and five million ', after: 's visit Tokyo each year.', accepted: ['tourist'] },
+        { id: 11, before: 'The way my face looks changes as I get older, so I need to get a new ', after: ' every ten years.', accepted: ['passport'] },
+        { id: 12, before: "Don't forget to bring everything you need in your ", after: ". We'll be travelling for two weeks.", accepted: ['luggage'] },
+        { id: 13, before: 'Should we travel with a tour group and take our cameras when we ', after: ' around the city?', accepted: ['sightsee'] },
+        { id: 14, before: 'Did you enjoy your ', after: ' to Dubai?', accepted: ['trip'] },
+        { id: 15, before: "After we arrive in Berlin, we'll check-in at a nice ", after: ' and get some rest.', accepted: ['hotel'] }
+      ];
+
+      const TOTAL_POINTS = 38;
+      let lastFocusedInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/[.,!?;:()"]/g, '')
+          .replace(/\s+/g, ' ');
+      }
+
+      /* =======================================================================
+         2. SHARED INPUT & WORD BANK HELPERS
+      ======================================================================= */
+      function createInput(attrs, acceptedArr, widthClass, placeholderText, onChangeCallback) {
+        const wrap = document.createElement('span');
+        wrap.style.display = 'inline-flex';
+        wrap.style.alignItems = 'center';
+        wrap.style.flexWrap = 'wrap';
+        wrap.style.verticalAlign = 'middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = `hw-input ${widthClass || 'w-36'}`;
+        if (placeholderText) inp.placeholder = placeholderText;
+        Object.entries(attrs).forEach(([k, v]) => {
+          inp.dataset[k] = v;
+        });
+        inp.dataset.accepted = JSON.stringify(acceptedArr);
+
+        inp.addEventListener('focus', () => {
+          lastFocusedInput = inp;
+        });
+
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          if (typeof onChangeCallback === 'function') onChangeCallback(inp);
+          updateProgressCounter();
+        });
+
+        inp.addEventListener('dblclick', () => {
+          if (inp.value.trim()) {
+            inp.value = '';
+            inp.classList.remove('is-correct', 'is-wrong');
+            const fb = wrap.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            if (typeof onChangeCallback === 'function') onChangeCallback(inp);
+            updateProgressCounter();
+          }
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function syncEx4WordBank() {
+        const bank = document.getElementById('ex4-wordbank');
+        const inputs = Array.from(document.querySelectorAll('input[data-ex="ex4"]'));
+        const usedSet = new Set(inputs.map((i) => normalize(i.value)).filter(Boolean));
+        bank.querySelectorAll('.bank-chip').forEach((chip) => {
+          chip.classList.toggle('chip-used', usedSet.has(normalize(chip.dataset.word)));
+        });
+      }
+
+      /* =======================================================================
+         3. RENDERERS FOR EXERCISES 1–4
+      ======================================================================= */
+      function renderEx1() {
+        const quickBank = document.getElementById('ex1-quickbank');
+        quickBank.innerHTML = '';
+
+        EX1_QUICKBANK.forEach((phrase) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bank-chip';
+          btn.textContent = phrase;
+
+          btn.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll('input[data-ex="ex1"]'));
+            let target = null;
+            if (lastFocusedInput && lastFocusedInput.dataset.ex === 'ex1' && document.activeElement === lastFocusedInput) {
+              target = lastFocusedInput;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = phrase;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement?.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                lastFocusedInput = nextEmpty;
+              } else {
+                lastFocusedInput = target;
+              }
+              updateProgressCounter();
+            }
+          });
+
+          quickBank.appendChild(btn);
+        });
+
+        const container = document.getElementById('ex1-container');
+        container.innerHTML = '';
+
+        EX1_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'ex1-row';
+          row.dataset.ex1Row = String(item.id);
+
+          const sent = document.createElement('div');
+          sent.className = 'ex1-sentence';
+          sent.innerHTML = `<span class="line-num">${item.id}.</span>${item.before}<span class="italic-phrase">${item.italic}</span>${item.after}<span class="feedback-slot"></span>`;
+
+          const ctrl = document.createElement('div');
+          ctrl.className = 'ex1-controls';
+
+          const hint = document.createElement('span');
+          hint.className = 'hint-badge';
+          hint.textContent = '+ words if needed';
+
+          const inpWrap = createInput(
+            { ex: 'ex1', id: String(item.id) },
+            item.accepted,
+            'w-44',
+            'phrasal verb...'
+          );
+
+          ctrl.append(hint, inpWrap);
+          row.append(sent, ctrl);
+          container.appendChild(row);
+        });
+      }
+
+      function syncLineTokensWithInput(lineNum, inputEl) {
+        const container = document.querySelector(`.line-tokens[data-line-tokens="${lineNum}"]`);
+        if (!container) return;
+        const valNorm = normalize(inputEl.value);
+
+        container.querySelectorAll('.word-token').forEach((tok) => {
+          tok.classList.remove('graded-extra-ok', 'graded-extra-err');
+          const tokNorm = normalize(tok.dataset.word);
+          const isPicked = valNorm.length > 0 && tokNorm === valNorm;
+          tok.classList.toggle('picked-extra', isPicked);
+        });
+      }
+
+      function renderEx2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        EX2_LINES.forEach((lineObj) => {
+          const item = document.createElement('div');
+          item.className = 'line-item';
+          item.dataset.ex2Line = String(lineObj.lineNum);
+
+          const tokensWrap = document.createElement('div');
+          tokensWrap.className = 'line-tokens';
+          tokensWrap.dataset.lineTokens = String(lineObj.lineNum);
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'line-num';
+          numSpan.textContent = `${lineObj.lineNum}.`;
+          tokensWrap.appendChild(numSpan);
+
+          const inputWrap = createInput(
+            { ex: 'ex2', id: String(lineObj.lineNum) },
+            [lineObj.extra],
+            'w-32',
+            'extra word...',
+            (inp) => syncLineTokensWithInput(lineObj.lineNum, inp)
+          );
+          const inputEl = inputWrap.querySelector('input');
+
+          const words = lineObj.text.split(/\s+/);
+          words.forEach((w) => {
+            const span = document.createElement('span');
+            span.className = 'word-token';
+            span.textContent = w;
+            span.dataset.word = w;
+            span.title = 'Натисніть, щоб обрати як зайве слово';
+
+            span.addEventListener('click', () => {
+              const cleanWord = normalize(w);
+              if (!cleanWord) return;
+
+              if (normalize(inputEl.value) === cleanWord) {
+                inputEl.value = '';
+              } else {
+                inputEl.value = cleanWord;
+              }
+
+              inputEl.classList.remove('is-correct', 'is-wrong');
+              const fb = inputWrap.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              syncLineTokensWithInput(lineObj.lineNum, inputEl);
+              updateProgressCounter();
+            });
+
+            tokensWrap.appendChild(span);
+          });
+
+          const lineFb = document.createElement('span');
+          lineFb.className = 'feedback-slot';
+          tokensWrap.appendChild(lineFb);
+
+          const rightBox = document.createElement('div');
+          rightBox.className = 'line-input-wrap';
+          rightBox.appendChild(inputWrap);
+
+          item.append(tokensWrap, rightBox);
+          container.appendChild(item);
+        });
+      }
+
+      function renderEx3() {
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        EX3_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'row-card';
+          row.dataset.ex3Row = String(item.id);
+
+          const content = document.createElement('div');
+          content.className = 'row-content';
+
+          const num = document.createElement('span');
+          num.className = 'line-num';
+          num.textContent = `${item.id}.`;
+
+          const inpWrap = createInput({ ex: 'ex3', id: String(item.id) }, item.accepted, 'w-36', 'word form...');
+          const fb = document.createElement('span');
+          fb.className = 'feedback-slot';
+
+          content.append(num, item.before, inpWrap, item.after, fb);
+
+          const caps = document.createElement('span');
+          caps.className = 'caps-badge';
+          caps.textContent = item.root;
+
+          row.append(content, caps);
+          container.appendChild(row);
+        });
+      }
+
+      function renderEx4() {
+        const bank = document.getElementById('ex4-wordbank');
+        bank.innerHTML = '';
+
+        EX4_BANK.forEach((word) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'bank-chip';
+          chip.textContent = word;
+          chip.dataset.word = word;
+
+          chip.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll('input[data-ex="ex4"]'));
+            let target = null;
+            if (lastFocusedInput && lastFocusedInput.dataset.ex === 'ex4' && document.activeElement === lastFocusedInput) {
+              target = lastFocusedInput;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = word;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement?.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                lastFocusedInput = nextEmpty;
+              } else {
+                lastFocusedInput = target;
+              }
+
+              syncEx4WordBank();
+              updateProgressCounter();
+            }
+          });
+
+          bank.appendChild(chip);
+        });
+
+        const container = document.getElementById('ex4-container');
+        container.innerHTML = '';
+
+        EX4_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'row-card';
+          row.dataset.ex4Row = String(item.id);
+
+          const content = document.createElement('div');
+          content.className = 'row-content';
+
+          const num = document.createElement('span');
+          num.className = 'line-num';
+          num.textContent = `${item.id}.`;
+
+          const inpWrap = createInput(
+            { ex: 'ex4', id: String(item.id) },
+            item.accepted,
+            'w-36',
+            '...',
+            syncEx4WordBank
+          );
+          const fb = document.createElement('span');
+          fb.className = 'feedback-slot';
+
+          content.append(num, item.before, inpWrap, item.after, fb);
+          row.appendChild(content);
+          container.appendChild(row);
+        });
+      }
+
+      /* =======================================================================
+         4. PROGRESS, GRADING & RESULTS PANEL (NO EXPECTED ANSWERS REVEALED)
+      ======================================================================= */
+      function updateProgressCounter() {
+        let filled = 0;
+        document.querySelectorAll('input[type="text"].hw-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        const pct = Math.round((filled / TOTAL_POINTS) * 100);
+        document.getElementById('answered-counter').textContent = `${filled} / ${TOTAL_POINTS}`;
+        document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      }
+
+      function clearAllGrading() {
+        document.querySelectorAll('input[type="text"].hw-input').forEach((inp) => {
+          inp.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.word-token').forEach((tok) => {
+          tok.classList.remove('graded-extra-ok', 'graded-extra-err');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeExerciseInputs(exName, rowSelector, isEx2) {
+        let earned = 0;
+        document.querySelectorAll(`input[data-ex="${exName}"]`).forEach((inp) => {
+          const accepted = JSON.parse(inp.dataset.accepted || '[]');
+          const raw = inp.value.trim();
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && accepted.some((a) => normalize(a) === norm);
+
+          inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) earned += 1;
+
+          const rowEl = inp.closest(rowSelector);
+          const slot = rowEl ? rowEl.querySelector('.feedback-slot') : null;
+          setBadge(slot, isRight, raw.length === 0);
+
+          if (isEx2) {
+            const lineNum = inp.dataset.id;
+            const tokenContainer = document.querySelector(`.line-tokens[data-line-tokens="${lineNum}"]`);
+            if (tokenContainer && norm.length > 0) {
+              tokenContainer.querySelectorAll('.word-token').forEach((tok) => {
+                if (normalize(tok.dataset.word) === norm) {
+                  tok.classList.remove('picked-extra');
+                  tok.classList.add(isRight ? 'graded-extra-ok' : 'graded-extra-err');
+                }
+              });
+            }
+          }
+        });
+        return earned;
+      }
+
+      function evaluateResults() {
+        clearAllGrading();
+
+        const ex1Score = gradeExerciseInputs('ex1', '.ex1-row', false);
+        const ex2Score = gradeExerciseInputs('ex2', '.line-item', true);
+        const ex3Score = gradeExerciseInputs('ex3', '.row-card', false);
+        const ex4Score = gradeExerciseInputs('ex4', '.row-card', false);
+
+        const breakdown = [
+          { name: 'Вправа 1: Phrasal verbs', earned: ex1Score, max: 7 },
+          { name: 'Вправа 2: Extra word', earned: ex2Score, max: 10 },
+          { name: 'Вправа 3: Word formation', earned: ex3Score, max: 6 },
+          { name: 'Вправа 4: Travel vocab', earned: ex4Score, max: 15 }
+        ];
+
+        const totalEarned = ex1Score + ex2Score + ex3Score + ex4Score;
+        const pct = Math.round((totalEarned / TOTAL_POINTS) * 100);
+
+        showResultsPanel(totalEarned, TOTAL_POINTS, pct, breakdown);
+      }
+
+      function showResultsPanel(earned, max, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${earned} / ${max}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('summary-meter-pct').textContent = `${pct}%`;
+        document.getElementById('summary-meter-fill').style.width = `${pct}%`;
+
+        let note = 'Чудовий результат! Ви добре володієте фразовими дієсловами, словотвором та лексикою подорожей.';
+        if (pct < 50) {
+          note = 'Варто ще раз повторити фразові дієслова, словотвір та лексику подорожей і спробувати виконати завдання уважніше.';
+        } else if (pct < 80) {
+          note = 'Хороший результат! Перегляньте пункти, позначені червоним, та спробуйте покращити свій бал.';
+        }
+        document.getElementById('results-note').textContent = note;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const color = itemPct >= 80 ? '#10b981' : itemPct >= 50 ? '#2563eb' : '#f59e0b';
+
+          const card = document.createElement('div');
+          card.className = 'breakdown-card';
+          card.innerHTML = `
+            <div class="breakdown-card-name">${b.name}</div>
+            <div class="breakdown-card-stat">
+              <span class="breakdown-card-pts">${b.earned} / ${b.max}</span>
+              <span class="breakdown-card-pct">${itemPct}%</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" style="width:${itemPct}%;background-color:${color};"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.add('is-visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].hw-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('.word-token').forEach((tok) => {
+          tok.classList.remove('picked-extra', 'graded-extra-ok', 'graded-extra-err');
+        });
+        clearAllGrading();
+        syncEx4WordBank();
+        lastFocusedInput = null;
+        document.getElementById('results-panel').classList.remove('is-visible');
+        updateProgressCounter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =======================================================================
+         5. INITIALIZATION
+      ======================================================================= */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderEx1();
+        renderEx2();
+        renderEx3();
+        renderEx4();
+        updateProgressCounter();
+
+        document.getElementById('check-btn').addEventListener('click', evaluateResults);
+        document.getElementById('top-check-btn').addEventListener('click', evaluateResults);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+      });
+    })();
+  </script>
+</body>
+</html>

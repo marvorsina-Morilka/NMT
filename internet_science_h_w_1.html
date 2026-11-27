@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>internet science h-w-1</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (100% SELF-CONTAINED, ZERO EXTERNAL ASSETS)
+    ========================================================================= */
+    :root {
+      --bg-page: #f3f7f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-lab: #f0f9ff;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-lab: #bae6fd;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #f0f9ff;
+      --accent-border: #bae6fd;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(15, 23, 42, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & PROGRESS BAR
+    ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.32rem;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================================
+       BUTTONS & CARDS
+    ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.75rem;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 7px;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .points-badge {
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       EXERCISE 1: INLINE PASSAGE & GAP OPTION CONTROLS (1–10)
+    ========================================================================= */
+    .passage-panel {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .passage-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .passage-body {
+      margin: 0 0 0.75rem;
+      font-size: 0.95rem;
+      color: #1e293b;
+      line-height: 1.85;
+    }
+
+    .passage-body:last-child {
+      margin-bottom: 0;
+    }
+
+    .inline-gap-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.1rem 0.55rem;
+      margin: 0 0.15rem;
+      border-radius: 8px;
+      background-color: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      vertical-align: baseline;
+      transition: all 0.14s ease;
+    }
+
+    .inline-gap-chip:hover {
+      background-color: #bae6fd;
+    }
+
+    .inline-gap-chip.has-choice {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .inline-gap-chip.graded-ok {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .inline-gap-chip.graded-err {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .gaps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+
+    @media (min-width: 768px) {
+      .gaps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .gap-card {
+      background-color: var(--bg-lab);
+      border: 1px solid var(--border-lab);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .gap-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .gap-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       EXERCISE 2: MULTIPLE CHOICE LIST (1–12)
+    ========================================================================= */
+    .mc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .mc-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .mc-prompt {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mc-num {
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: 0.35rem;
+    }
+
+    .options-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .options-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 6px;
+      background-color: #f1f5f9;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .opt-btn.selected .opt-letter {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Highlight ONLY the user's selected button green or red without revealing expected answer */
+    .opt-btn.graded-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .opt-btn.graded-correct .opt-letter {
+      background-color: #bbf7d0;
+      color: #065f46;
+    }
+
+    .opt-btn.graded-wrong {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      font-weight: 700;
+    }
+
+    .opt-btn.graded-wrong .opt-letter {
+      background-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .status-badge {
+      display: none;
+      margin-left: 0.4rem;
+      padding: 0.08rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .status-badge.show-ok {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.show-err {
+      display: inline-block;
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* =========================================================================
+       ACTION BAR & RESULTS PANEL
+    ========================================================================= */
+    .action-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .action-bar h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .action-bar p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .results-panel {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .results-panel {
+        padding: 2rem;
+      }
+    }
+
+    .results-panel.is-visible {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .results-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.35rem;
+    }
+
+    .results-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .results-note {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .score-cards {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .score-box.blue {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .score-box.green {
+      background-color: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+    }
+
+    .score-box-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-box.blue .score-box-label {
+      color: var(--accent-hover);
+    }
+
+    .score-box.green .score-box-label {
+      color: var(--ok-text);
+    }
+
+    .score-box-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+    }
+
+    .score-box.blue .score-box-val {
+      color: #0c4a6e;
+    }
+
+    .score-box.green .score-box-val {
+      color: #064e3b;
+    }
+
+    .summary-meter {
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .summary-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .summary-meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      border-radius: var(--radius-full);
+      transition: width 0.45s ease;
+    }
+
+    .breakdown-title {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .breakdown-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .breakdown-card-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .breakdown-card-stat {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .breakdown-card-pts {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .breakdown-card-pct {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">IS</span>
+          <div>
+            <h1 class="brand-title">internet science h-w-1</h1>
+            <p class="brand-subtitle">Вправа 1 (10 балів) + Вправа 2 (12 балів) • Максимум: <strong>22 бали</strong></p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="progress-pill">
+            <span>Відповідей:</span>
+            <span id="answered-counter">0 / 22</span>
+          </div>
+          <button type="button" id="top-check-btn" class="btn btn-primary">
+            Перевірити результати
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" aria-hidden="true">
+      <div id="top-progress-bar" class="progress-bar-fill"></div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- =====================================================================
+         EXERCISE 1: Вправа 1. Modern science (10 inline gaps = 10 points)
+    ====================================================================== -->
+    <section aria-labelledby="ex1-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 1 • 10 балів</span>
+          <h2 id="ex1-heading" class="section-title">Вправа 1. Modern science</h2>
+          <p class="section-desc">
+            Оберіть правильний варіант (A, B, C або D) для кожного пропуску [1]–[10] безпосередньо в тексті або в картках вибору нижче.
+          </p>
+        </div>
+        <span class="points-badge">10 балів</span>
+      </div>
+
+      <!-- Passage with inline interactive gap selectors -->
+      <div class="passage-panel">
+        <h3 class="passage-title">Modern science</h3>
+        <p class="passage-body">
+          It seems entirely <span id="inline-gap-1"></span> to us that there are teams of scientists in universities and other institutions around the world, attempting to <span id="inline-gap-2"></span> the way the world works. However, it hasn't always been that <span id="inline-gap-3"></span>. Although the scientific method is now four or five hundred years old, the ancient Greeks, for example, believed that they could work out the <span id="inline-gap-4"></span> of natural events just by the power of thought.
+        </p>
+        <p class="passage-body">
+          During the 17th century, more and more people began to realise that they could <span id="inline-gap-5"></span> their scientific ideas by designing a relevant <span id="inline-gap-6"></span> and seeing what happened. A lot of <span id="inline-gap-7"></span> was made in this way by individual scientists. These men and women often worked alone, carrying out <span id="inline-gap-8"></span> into many different areas of science, and they often received very little <span id="inline-gap-9"></span> for their hard work. At the start of the 20th century, though, it became <span id="inline-gap-10"></span> that science was becoming more complicated and more expensive. The individual scientist disappeared, to be replaced by highly qualified teams of experts. Modern science was born.
+        </p>
+      </div>
+
+      <!-- Option button controls for gaps 1–10 -->
+      <div id="ex1-controls" class="gaps-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 2: Вправа 2. Choose the correct answer (12 MCQs = 12 points)
+    ====================================================================== -->
+    <section aria-labelledby="ex2-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 2 • 12 балів</span>
+          <h2 id="ex2-heading" class="section-title">Вправа 2. Choose the correct answer</h2>
+          <p class="section-desc">
+            Для кожного запитання (1–12) оберіть один правильний варіант відповіді (A, B, C або D).
+          </p>
+        </div>
+        <span class="points-badge">12 балів</span>
+      </div>
+
+      <div id="ex2-container" class="mc-list"></div>
+    </section>
+
+    <!-- =====================================================================
+         SUBMIT & RESET ACTION BAR (NO "SHOW ANSWERS" BUTTON)
+    ====================================================================== -->
+    <section class="action-bar" aria-label="Керування перевіркою">
+      <div>
+        <h3>Завершили виконання «internet science h-w-1»?</h3>
+        <p>Натисніть «Перевірити результати», щоб побачити загальний бал (з 22), відсоток і розбивку по вправах.</p>
+      </div>
+      <div class="action-buttons">
+        <button type="button" id="reset-btn" class="btn btn-secondary">
+          Скинути
+        </button>
+        <button type="button" id="check-btn" class="btn btn-primary">
+          Перевірити результати
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         RESULTS SUMMARY PANEL (22 POINTS TOTAL)
+    ====================================================================== -->
+    <section id="results-panel" class="results-panel" aria-live="polite">
+      <div class="results-top">
+        <div>
+          <span class="results-kicker">Результати перевірки</span>
+          <h2 class="results-title">Підсумок «internet science h-w-1»</h2>
+          <p id="results-note" class="results-note"></p>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-box green">
+            <div class="score-box-label">Загальний бал</div>
+            <div id="total-score-display" class="score-box-val">0 / 22</div>
+          </div>
+          <div class="score-box blue">
+            <div class="score-box-label">Відсоток</div>
+            <div id="percentage-display" class="score-box-val">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-meter">
+        <div class="summary-meter-head">
+          <span>Загальний відсоток виконання</span>
+          <span id="summary-meter-pct">0%</span>
+        </div>
+        <div class="summary-meter-track">
+          <div id="summary-meter-fill" class="summary-meter-fill"></div>
+        </div>
+      </div>
+
+      <h3 class="breakdown-title">Розбивка по вправах</h3>
+      <div id="breakdown-grid" class="breakdown-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. EXERCISE DATA & ANSWER KEYS (10 + 12 = 22 POINTS TOTAL)
+      ======================================================================= */
+
+      // Exercise 1: 10 inline gaps in "Modern science" (10 points)
+      const EX1_GAPS = [
+        { num: 1, options: { A: 'physical', B: 'natural', C: 'typical', D: 'real' }, answer: 'B' },
+        { num: 2, options: { A: 'create', B: 'invent', C: 'construct', D: 'discover' }, answer: 'D' },
+        { num: 3, options: { A: 'route', B: 'method', C: 'way', D: 'technique' }, answer: 'B' },
+        { num: 4, options: { A: 'aims', B: 'reasons', C: 'causes', D: 'impulses' }, answer: 'C' },
+        { num: 5, options: { A: 'calculate', B: 'estimate', C: 'measure', D: 'test' }, answer: 'D' },
+        { num: 6, options: { A: 'experiment', B: 'research', C: 'attempt', D: 'analysis' }, answer: 'A' },
+        { num: 7, options: { A: 'development', B: 'movement', C: 'progress', D: 'evolution' }, answer: 'C' },
+        { num: 8, options: { A: 'research', B: 'experiment', C: 'discovery', D: 'education' }, answer: 'A' },
+        { num: 9, options: { A: 'award', B: 'prize', C: 'gift', D: 'reward' }, answer: 'D' },
+        { num: 10, options: { A: 'clear', B: 'true', C: 'accurate', D: 'actual' }, answer: 'A' }
+      ];
+
+      // Exercise 2: 12 multiple-choice questions (12 points)
+      const EX2_QUESTIONS = [
+        {
+          num: 1,
+          before: "I don't think people should be allowed to perform experiments ",
+          after: ' animals.',
+          options: { A: 'for', B: 'over', C: 'on', D: 'to' },
+          answer: 'C'
+        },
+        {
+          num: 2,
+          before: 'There was an explosion in technology ',
+          after: ' the beginning of the 20th century.',
+          options: { A: 'in', B: 'at', C: 'through', D: 'on' },
+          answer: 'B'
+        },
+        {
+          num: 3,
+          before: "Let's face ",
+          after: ' - we are destroying the environment and we need to do something now.',
+          options: { A: 'truth', B: 'facts', C: 'things', D: 'information' },
+          answer: 'B'
+        },
+        {
+          num: 4,
+          before: 'The distance from the Earth to the Sun is, ',
+          after: ' average, about 149 million kilometres.',
+          options: { A: 'by', B: 'on', C: 'from', D: 'in' },
+          answer: 'B'
+        },
+        {
+          num: 5,
+          before: "It's amazing that creatures survive ",
+          after: ' the bottom of the ocean.',
+          options: { A: 'in', B: 'by', C: 'at', D: 'to' },
+          answer: 'C'
+        },
+        {
+          num: 6,
+          before: 'Fox Talbot ',
+          after: ' the first photograph in 1835.',
+          options: { A: 'gave', B: 'did', C: 'drew', D: 'took' },
+          answer: 'D'
+        },
+        {
+          num: 7,
+          before: 'Researchers have ',
+          after: ' to the conclusion that your personality is affected by your genes.',
+          options: { A: 'come', B: 'got', C: 'reached', D: 'arrived' },
+          answer: 'A'
+        },
+        {
+          num: 8,
+          before: 'Do you mind if I just ',
+          after: ' a quick phone call from here?',
+          options: { A: 'do', B: 'take', C: 'have', D: 'make' },
+          answer: 'D'
+        },
+        {
+          num: 9,
+          before: 'Many lives were saved ',
+          after: ' the introduction of antibiotics.',
+          options: { A: 'into', B: 'at', C: 'with', D: 'in' },
+          answer: 'D'
+        },
+        {
+          num: 10,
+          before: 'The ',
+          after: ' of the nuclear accident is still unknown.',
+          options: { A: 'reason', B: 'cause', C: 'base', D: 'motive' },
+          answer: 'B'
+        },
+        {
+          num: 11,
+          before: 'My father works at the university, doing research ',
+          after: ' weather control.',
+          options: { A: 'on', B: 'to', C: 'of', D: 'from' },
+          answer: 'A'
+        },
+        {
+          num: 12,
+          before: 'The telescope will photograph distant galaxies, ',
+          after: ' an attempt to understand their past.',
+          options: { A: 'on', B: 'for', C: 'with', D: 'in' },
+          answer: 'D'
+        }
+      ];
+
+      const TOTAL_ITEMS = EX1_GAPS.length + EX2_QUESTIONS.length; // 22
+      const ex1Choices = {}; // { [gapNum]: 'A' | 'B' | 'C' | 'D' }
+      const ex2Choices = {}; // { [qNum]: 'A' | 'B' | 'C' | 'D' }
+
+      /* =======================================================================
+         2. RENDERERS FOR EXERCISE 1 (INLINE + CARDS) & EXERCISE 2 (MCQs)
+      ======================================================================= */
+      function updateInlineChipLabel(gapNum) {
+        const chip = document.getElementById(`chip-gap-${gapNum}`);
+        if (!chip) return;
+        const gapObj = EX1_GAPS.find((g) => g.num === gapNum);
+        const picked = ex1Choices[gapNum];
+
+        chip.classList.remove('graded-ok', 'graded-err');
+        if (picked && gapObj) {
+          chip.textContent = `[${gapNum}] ${picked}: ${gapObj.options[picked]}`;
+          chip.classList.add('has-choice');
+        } else {
+          chip.textContent = `[${gapNum}] обрати...`;
+          chip.classList.remove('has-choice');
+        }
+      }
+
+      function clearGradingStyles() {
+        document.querySelectorAll('.opt-btn').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.status-badge').forEach((badge) => {
+          badge.textContent = '';
+          badge.classList.remove('show-ok', 'show-err');
+        });
+        EX1_GAPS.forEach((g) => updateInlineChipLabel(g.num));
+      }
+
+      function updateProgressUI() {
+        const count = Object.keys(ex1Choices).length + Object.keys(ex2Choices).length;
+        const pct = Math.round((count / TOTAL_ITEMS) * 100);
+        document.getElementById('answered-counter').textContent = `${count} / ${TOTAL_ITEMS}`;
+        document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      }
+
+      function createOptionButtons(groupName, itemId, optionsObj, onSelectFn) {
+        const row = document.createElement('div');
+        row.className = 'options-row';
+
+        ['A', 'B', 'C', 'D'].forEach((letter) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.dataset.group = groupName;
+          btn.dataset.itemId = String(itemId);
+          btn.dataset.letter = letter;
+          btn.setAttribute('aria-pressed', 'false');
+
+          const lSpan = document.createElement('span');
+          lSpan.className = 'opt-letter';
+          lSpan.textContent = letter;
+
+          const tSpan = document.createElement('span');
+          tSpan.textContent = optionsObj[letter];
+
+          btn.append(lSpan, tSpan);
+
+          btn.addEventListener('click', () => {
+            row.querySelectorAll('.opt-btn').forEach((sibling) => {
+              const active = sibling === btn;
+              sibling.classList.toggle('selected', active);
+              sibling.classList.remove('graded-correct', 'graded-wrong');
+              sibling.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            onSelectFn(letter);
+          });
+
+          row.appendChild(btn);
+        });
+
+        return row;
+      }
+
+      function renderExercise1() {
+        const controlsContainer = document.getElementById('ex1-controls');
+        controlsContainer.innerHTML = '';
+
+        EX1_GAPS.forEach((gapObj) => {
+          // 1. Place inline interactive anchor chip directly inside the passage
+          const slot = document.getElementById(`inline-gap-${gapObj.num}`);
+          if (slot) {
+            slot.innerHTML = '';
+            const chip = document.createElement('a');
+            chip.id = `chip-gap-${gapObj.num}`;
+            chip.href = `#gap-card-${gapObj.num}`;
+            chip.className = 'inline-gap-chip';
+            chip.textContent = `[${gapObj.num}] обрати...`;
+            slot.appendChild(chip);
+          }
+
+          // 2. Render option button card for gap 1..10
+          const card = document.createElement('div');
+          card.id = `gap-card-${gapObj.num}`;
+          card.className = 'gap-card';
+
+          const head = document.createElement('div');
+          head.className = 'gap-card-head';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'gap-label';
+          lbl.textContent = `Пропуск [${gapObj.num}]`;
+
+          const statusBadge = document.createElement('span');
+          statusBadge.className = 'status-badge';
+          statusBadge.dataset.ex1Status = String(gapObj.num);
+
+          head.append(lbl, statusBadge);
+
+          const optRow = createOptionButtons('ex1', gapObj.num, gapObj.options, (letter) => {
+            ex1Choices[gapObj.num] = letter;
+            statusBadge.textContent = '';
+            statusBadge.classList.remove('show-ok', 'show-err');
+            updateInlineChipLabel(gapObj.num);
+            updateProgressUI();
+          });
+
+          card.append(head, optRow);
+          controlsContainer.appendChild(card);
+        });
+      }
+
+      function renderExercise2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        EX2_QUESTIONS.forEach((qObj) => {
+          const card = document.createElement('div');
+          card.className = 'mc-card';
+
+          const prompt = document.createElement('div');
+          prompt.className = 'mc-prompt';
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'mc-num';
+          numSpan.textContent = `${qObj.num}.`;
+
+          const blankSpan = document.createElement('span');
+          blankSpan.style.fontWeight = '800';
+          blankSpan.style.color = '#0284c7';
+          blankSpan.textContent = ' ............ ';
+
+          const statusBadge = document.createElement('span');
+          statusBadge.className = 'status-badge';
+          statusBadge.dataset.ex2Status = String(qObj.num);
+
+          prompt.append(
+            numSpan,
+            document.createTextNode(qObj.before),
+            blankSpan,
+            document.createTextNode(qObj.after),
+            statusBadge
+          );
+
+          const optRow = createOptionButtons('ex2', qObj.num, qObj.options, (letter) => {
+            ex2Choices[qObj.num] = letter;
+            statusBadge.textContent = '';
+            statusBadge.classList.remove('show-ok', 'show-err');
+            updateProgressUI();
+          });
+
+          card.append(prompt, optRow);
+          container.appendChild(card);
+        });
+      }
+
+      /* =======================================================================
+         3. EVALUATION & SUMMARY PANEL (NO EXPECTED ANSWERS REVEALED)
+      ======================================================================= */
+      function evaluateAll() {
+        clearGradingStyles();
+
+        let ex1Score = 0;
+        EX1_GAPS.forEach((g) => {
+          const picked = ex1Choices[g.num] || null;
+          const isCorrect = picked !== null && picked === g.answer;
+          const statusEl = document.querySelector(`.status-badge[data-ex1-status="${g.num}"]`);
+          const inlineChip = document.getElementById(`chip-gap-${g.num}`);
+
+          if (picked) {
+            const btn = document.querySelector(
+              `.opt-btn[data-group="ex1"][data-item-id="${g.num}"][data-letter="${picked}"]`
+            );
+            if (btn) {
+              btn.classList.add(isCorrect ? 'graded-correct' : 'graded-wrong');
+            }
+          }
+
+          if (inlineChip && picked) {
+            inlineChip.classList.remove('has-choice');
+            inlineChip.classList.add(isCorrect ? 'graded-ok' : 'graded-err');
+          }
+
+          if (isCorrect) {
+            ex1Score += 1;
+            if (statusEl) {
+              statusEl.textContent = '✓ Правильно';
+              statusEl.classList.add('show-ok');
+            }
+          } else if (statusEl) {
+            statusEl.textContent = picked ? '✕ Неправильно' : 'Не вибрано';
+            statusEl.classList.add('show-err');
+          }
+        });
+
+        let ex2Score = 0;
+        EX2_QUESTIONS.forEach((q) => {
+          const picked = ex2Choices[q.num] || null;
+          const isCorrect = picked !== null && picked === q.answer;
+          const statusEl = document.querySelector(`.status-badge[data-ex2-status="${q.num}"]`);
+
+          if (picked) {
+            const btn = document.querySelector(
+              `.opt-btn[data-group="ex2"][data-item-id="${q.num}"][data-letter="${picked}"]`
+            );
+            if (btn) {
+              btn.classList.add(isCorrect ? 'graded-correct' : 'graded-wrong');
+            }
+          }
+
+          if (isCorrect) {
+            ex2Score += 1;
+            if (statusEl) {
+              statusEl.textContent = '✓ Правильно';
+              statusEl.classList.add('show-ok');
+            }
+          } else if (statusEl) {
+            statusEl.textContent = picked ? '✕ Неправильно' : 'Не вибрано';
+            statusEl.classList.add('show-err');
+          }
+        });
+
+        const totalEarned = ex1Score + ex2Score;
+        const totalPct = Math.round((totalEarned / TOTAL_ITEMS) * 100);
+
+        showResultsPanel(ex1Score, ex2Score, totalEarned, totalPct);
+      }
+
+      function showResultsPanel(ex1Score, ex2Score, totalEarned, totalPct) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${TOTAL_ITEMS}`;
+        document.getElementById('percentage-display').textContent = `${totalPct}%`;
+        document.getElementById('summary-meter-pct').textContent = `${totalPct}%`;
+        document.getElementById('summary-meter-fill').style.width = `${totalPct}%`;
+
+        let note = 'Відмінний результат! Ви впевнено володієте лексикою науки та прийменниковими/дієслівними сполученнями.';
+        if (totalPct < 50) {
+          note = 'Варто ще раз переглянути текст про науку та стійкі словосполучення і спробувати виконати завдання уважніше.';
+        } else if (totalPct < 80) {
+          note = 'Хороший результат! Зверніть увагу на пункти, позначені червоним, та спробуйте покращити свій бал.';
+        }
+        document.getElementById('results-note').textContent = note;
+
+        const breakdown = [
+          { label: 'Вправа 1. Modern science', earned: ex1Score, max: 10 },
+          { label: 'Вправа 2. Choose the correct answer', earned: ex2Score, max: 12 }
+        ];
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor = itemPct >= 80 ? '#10b981' : itemPct >= 50 ? '#0284c7' : '#f59e0b';
+
+          const bCard = document.createElement('div');
+          bCard.className = 'breakdown-card';
+          bCard.innerHTML = `
+            <div class="breakdown-card-name">${b.label}</div>
+            <div class="breakdown-card-stat">
+              <span class="breakdown-card-pts">${b.earned}/${b.max}</span>
+              <span class="breakdown-card-pct">${itemPct}%</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" style="width:${itemPct}%;background-color:${barColor};"></div>
+            </div>
+          `;
+          grid.appendChild(bCard);
+        });
+
+        panel.classList.add('is-visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        Object.keys(ex1Choices).forEach((k) => delete ex1Choices[k]);
+        Object.keys(ex2Choices).forEach((k) => delete ex2Choices[k]);
+
+        document.querySelectorAll('.opt-btn').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+          btn.setAttribute('aria-pressed', 'false');
+        });
+
+        clearGradingStyles();
+        document.getElementById('results-panel').classList.remove('is-visible');
+        updateProgressUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =======================================================================
+         4. INITIALIZATION
+      ======================================================================= */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+        updateProgressUI();
+
+        document.getElementById('check-btn').addEventListener('click', evaluateAll);
+        document.getElementById('top-check-btn').addEventListener('click', evaluateAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+      });
+    })();
+  </script>
+</body>
+</html>

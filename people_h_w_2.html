@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>people h/w-2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FBF9F5',
+            surface: '#FFFFFF',
+            ink: '#1C1917',
+            muted: '#57534E',
+            brand: '#0F766E',
+            brandDark: '#115E59',
+            brandSoft: '#CCFBF1',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FBF9F5;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .reading-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.14rem;
+      line-height: 1.9;
+    }
+
+    .gap-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      height: 1.45rem;
+      padding: 0 0.4rem;
+      margin: 0 0.12rem;
+      border-radius: 0.45rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+      vertical-align: baseline;
+    }
+
+    .inline-select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      margin: 0 0.12rem;
+      border-radius: 0.5rem;
+      border: 1.5px solid #D6D3D1;
+      background-color: #FFFFFF;
+      color: #1C1917;
+      transition: all 0.15s ease;
+    }
+
+    .inline-select:focus {
+      outline: none;
+      border-color: #0F766E;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .text-input-field {
+      transition: all 0.15s ease;
+    }
+
+    .text-input-field:focus {
+      outline: none;
+      border-color: #0F766E;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-teal-200 selection:text-teal-950">
+  <!-- Липка верхня панель з навігацією та прогресом -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center font-extrabold text-sm shadow-2xs">
+          HW2
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">people h/w-2</h1>
+          <p class="text-xs text-stone-500">8 інтерактивних вправ з лексики, читання та словосполучень</p>
+        </div>
+      </div>
+
+      <!-- Швидкі посилання на вправи та лічильник відповідей -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Навігація по вправах" class="hidden lg:flex items-center gap-1 text-xs font-medium">
+          <a href="#ex-1" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-900 text-stone-700 transition">1</a>
+          <a href="#ex-2" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-900 text-stone-700 transition">2</a>
+          <a href="#ex-3" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-900 text-stone-700 transition">3</a>
+          <a href="#ex-4" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-900 text-stone-700 transition">4</a>
+          <a href="#ex-5" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-900 text-stone-700 transition">5</a>
+          <a href="#ex-6" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-900 text-stone-700 transition">6</a>
+          <a href="#ex-7" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-900 text-stone-700 transition">7</a>
+          <a href="#ex-8" class="px-2 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-900 text-stone-700 transition">8</a>
+        </nav>
+
+        <div class="px-3.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-900 flex items-center gap-1.5">
+          <span>Заповнено:</span>
+          <span id="answered-counter">0 / 71</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Вступний блок -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">
+            8 вправ • 71 бал максимум
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Виконайте завдання та натисніть «Перевірити» в кінці</h2>
+          <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
+            У текстових полях (вправи 2, 5, 6, 7) та списках вибору (вправи 1, 3, 4, 8) введіть або оберіть відповідні слова/фрази англійською мовою. Після натискання кнопки «Перевірити» з’явиться загальний бал, відсоток точності та детальна розбивка по кожній вправі.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контейнер для рендерингу 8 вправ -->
+    <div id="exercises-container" class="space-y-8"></div>
+
+    <!-- Сповіщення про статус перевірки -->
+    <div id="status-banner" class="hidden rounded-2xl p-4 border text-sm font-medium" role="alert"></div>
+
+    <!-- Панель керування внизу -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-stone-900">Завершили виконання всіх вправ?</h3>
+        <p class="text-sm text-stone-500">Натисніть «Перевірити», щоб підрахувати загальний бал, відсоток та результати по кожній вправі.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="reset-btn"
+          type="button"
+          class="px-4 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          id="check-btn"
+          type="button"
+          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </section>
+
+    <!-- Блок підсумкових результатів -->
+    <section id="results-section" class="hidden bg-white rounded-2xl border-2 border-teal-700/35 p-6 sm:p-8 shadow-md space-y-6" aria-live="polite">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-stone-200 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">
+            Підсумок роботи
+          </span>
+          <h2 class="text-2xl font-extrabold text-stone-900 mt-2">Результати — people h/w-2</h2>
+          <p id="results-summary-note" class="text-sm text-stone-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-5 bg-teal-50/90 border border-teal-200 rounded-2xl px-6 py-4 self-start lg:self-auto">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-stone-900">0 / 71</div>
+          </div>
+          <div class="h-11 w-px bg-teal-200"></div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Відсоток</div>
+            <div id="total-percent-display" class="text-2xl sm:text-3xl font-extrabold text-teal-800">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-stone-900 mb-4">Розбивка по вправах</h3>
+        <div id="exercise-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400">
+    people h/w-2 • Інтерактивний навчальний тренажер
+  </footer>
+
+  <script>
+    /**
+     * Нормалізує текстові відповіді для коректного порівняння (ігнорує зайві пробіли,
+     * апострофи різних типів та регістр).
+     */
+    function normalizeAnswer(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[’`]/g, "'")
+        .replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Екранує HTML-символи при динамічному рендерингу.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Визначення всіх 8 вправ із документа pleople h-w 2.pdf.
+     */
+    const EXERCISES = [
+      {
+        id: 'ex-1',
+        number: 1,
+        title: 'Work-life & Family Vocabulary',
+        instruction: 'Оберіть правильний варіант, щоб доповнити речення (1–5).',
+        kind: 'mc-cards',
+        items: [
+          {
+            num: 1,
+            prompt: 'Parents often find it difficult to maintain a healthy work-life ________.',
+            options: { A: 'balance', B: 'demand', C: 'offspring', D: 'advance' },
+            answer: 'A'
+          },
+          {
+            num: 2,
+            prompt: 'A father who does not go to work but looks after the children is called a ________.',
+            options: { A: 'career-oriented parent', B: 'stay-at-home parent', C: 'part-time worker', D: 'demanding parent' },
+            answer: 'B'
+          },
+          {
+            num: 3,
+            prompt: 'Many families hire a ________ to look after their children while they are at work.',
+            options: { A: 'nanny', B: 'worker', C: 'neighbour', D: 'colleague' },
+            answer: 'A'
+          },
+          {
+            num: 4,
+            prompt: 'If you work fewer hours than normal, you have a ________ job.',
+            options: { A: 'full-time', B: 'career-oriented', C: 'part-time', D: 'stay-at-home' },
+            answer: 'C'
+          },
+          {
+            num: 5,
+            prompt: 'Fathers are now more ________ in bringing up their children than before.',
+            options: { A: 'involved', B: 'advanced', C: 'balanced', D: 'sacrificed' },
+            answer: 'A'
+          }
+        ]
+      },
+      {
+        id: 'ex-2',
+        number: 2,
+        title: 'Personality Adjectives',
+        instruction: 'Доповніть речення прикметниками, що описують риси характеру (використовуйте підказку першої літери).',
+        kind: 'fill-input',
+        items: [
+          {
+            num: 1,
+            before: 'Aunt Jenny always gives us great birthday presents. She\'s very ',
+            after: '.',
+            prefixHint: 'g',
+            answers: ['generous']
+          },
+          {
+            num: 2,
+            before: 'Bill spends hours looking at himself in the mirror. He\'s really ',
+            after: '.',
+            prefixHint: 'v',
+            answers: ['vain']
+          },
+          {
+            num: 3,
+            before: 'Rebecca isn\'t polite. She shouts a lot and never listens to other people. She\'s ',
+            after: '.',
+            prefixHint: 'r',
+            answers: ['rude']
+          },
+          {
+            num: 4,
+            before: 'Neil is really ',
+            after: ' with girls. His face goes red and he can\'t speak.',
+            prefixHint: 's',
+            answers: ['shy']
+          },
+          {
+            num: 5,
+            before: 'Talk to Harry if you have a problem with your homework. He\'s kind and ',
+            after: '.',
+            prefixHint: 'h',
+            answers: ['helpful']
+          },
+          {
+            num: 6,
+            before: 'Simon only thinks of himself. He doesn\'t care about other people. He\'s very ',
+            after: '.',
+            prefixHint: 's',
+            answers: ['selfish']
+          }
+        ]
+      },
+      {
+        id: 'ex-3',
+        number: 3,
+        title: 'Moving to Sydney & Tour Guide Career',
+        instruction: 'Прочитайте текст та оберіть правильний варіант (A–C) для кожного пропуску (1–10).',
+        kind: 'mc-in-text',
+        paragraphs: [
+          'In my home country I had a good <span class="gap-badge">1</span> as a tour guide, but then I moved to Sydney and everything changed. I tried to find the same kind of job, but I didn\'t speak English well and no one <span class="gap-badge">2</span> me a job. Finally, I took a job as a cleaner. The <span class="gap-badge">3</span> wasn\'t very good, but it was something. The work was hard and the kitchens were the worst. People didn\'t do the washing <span class="gap-badge">4</span> or <span class="gap-badge">5</span> anything away, and there was often old food everywhere (the smell was terrible). I didn\'t like working alone and felt lonely and <span class="gap-badge">6</span>. I studied English in my free time and when I was more <span class="gap-badge">7</span>, I <span class="gap-badge">8</span> another interview for a job in the tourist <span class="gap-badge">9</span>. That was five years ago. Now it\'s my <span class="gap-badge">10</span> to train new guides and I love it!'
+        ],
+        items: [
+          { num: 1, options: { A: 'industry', B: 'cry', C: 'career' }, answer: 'C' },
+          { num: 2, options: { A: 'contract', B: 'offered', C: 'locked' }, answer: 'B' },
+          { num: 3, options: { A: 'pay', B: 'career', C: 'vet' }, answer: 'A' },
+          { num: 4, options: { A: 'over', B: 'out', C: 'up' }, answer: 'C' },
+          { num: 5, options: { A: 'shut', B: 'put', C: 'get' }, answer: 'B' },
+          { num: 6, options: { A: 'unhappy', B: 'afraid', C: 'interested' }, answer: 'A' },
+          { num: 7, options: { A: 'afraid', B: 'interested', C: 'confident' }, answer: 'C' },
+          { num: 8, options: { A: 'had', B: 'signed', C: 'did' }, answer: 'A' },
+          { num: 9, options: { A: 'career', B: 'industry', C: 'interview' }, answer: 'B' },
+          { num: 10, options: { A: 'pay', B: 'job', C: 'offer' }, answer: 'B' }
+        ]
+      },
+      {
+        id: 'ex-4',
+        number: 4,
+        title: 'Marek and Alison',
+        instruction: 'Прочитайте текст про Марека та Елісон і оберіть правильний варіант (A–D) для кожного пропуску (1–10).',
+        kind: 'mc-in-text',
+        paragraphs: [
+          'We often invite Marek and Alison <span class="gap-badge">1</span> dinner. They always <span class="gap-badge">2</span> us beautiful gifts. We get <span class="gap-badge">3</span> very well with them. Alison and Jane spend a lot of <span class="gap-badge">4</span> together and Marek <span class="gap-badge">5</span> the same football team as I do. He\'s Polish but he <span class="gap-badge">6</span> English at night school. He speaks English very well. He doesn\'t usually make many <span class="gap-badge">7</span>. But sometimes he can\'t find the <span class="gap-badge">8</span> word and he <span class="gap-badge">9</span> up the two languages. He likes living here. He says it\'s easy to make friends <span class="gap-badge">10</span> people.'
+        ],
+        items: [
+          { num: 1, options: { A: 'at', B: 'in', C: 'to', D: 'out' }, answer: 'C' },
+          { num: 2, options: { A: 'bring', B: 'have', C: 'make', D: 'take' }, answer: 'A' },
+          { num: 3, options: { A: 'down', B: 'in', C: 'on', D: 'up' }, answer: 'C' },
+          { num: 4, options: { A: 'contacts', B: 'feelings', C: 'money', D: 'time' }, answer: 'D' },
+          { num: 5, options: { A: '\'s collecting', B: 'collects', C: '\'s supporting', D: 'supports' }, answer: 'D' },
+          { num: 6, options: { A: '\'s learning', B: 'learns', C: '\'s speaking', D: 'speaks' }, answer: 'A' },
+          { num: 7, options: { A: 'homework', B: 'mistakes', C: 'speeches', D: 'words' }, answer: 'B' },
+          { num: 8, options: { A: 'last', B: 'nice', C: 'normal', D: 'right' }, answer: 'D' },
+          { num: 9, options: { A: 'makes', B: 'mixes', C: 'speaks', D: 'thinks' }, answer: 'B' },
+          { num: 10, options: { A: 'for', B: 'from', C: 'to', D: 'with' }, answer: 'D' }
+        ]
+      },
+      {
+        id: 'ex-5',
+        number: 5,
+        title: 'Replacing Phrases with Family & Relationship Expressions',
+        instruction: 'Замініть виділені фрагменти відповідними словами або виразами зі списку (у потрібній формі).',
+        kind: 'fill-input',
+        wordBank: [
+          'close confidant',
+          'an acquaintance',
+          'ancestor',
+          'next of kin',
+          'run in the family',
+          'be the spitting image of',
+          'take after',
+          'start a family'
+        ],
+        items: [
+          {
+            num: 1,
+            before: 'Little Ryan ',
+            highlight: 'bears a striking resemblance to',
+            after: ' his dad.',
+            answers: ['is the spitting image of', "'s the spitting image of"]
+          },
+          {
+            num: 2,
+            before: 'I hope that in time I can go from being just ',
+            highlight: 'a person you know',
+            after: ' to a very close friend.',
+            answers: ['an acquaintance', 'acquaintance']
+          },
+          {
+            num: 3,
+            before: 'Chloe and Oliver ',
+            highlight: 'settled down and had their first baby',
+            after: ' after they had tied the knot.',
+            answers: ['started a family']
+          },
+          {
+            num: 4,
+            before: 'Lee certainly ',
+            highlight: 'looks and acts like',
+            after: ' his father.',
+            answers: ['takes after']
+          },
+          {
+            num: 5,
+            before: 'Good manners obviously are something that ',
+            highlight: 'all their close relations have',
+            after: '.',
+            answers: ['runs in the family']
+          },
+          {
+            num: 6,
+            before: 'This official document must be signed by ',
+            highlight: 'your closest relative',
+            after: '.',
+            answers: ['your next of kin', 'next of kin']
+          },
+          {
+            num: 7,
+            before: 'I have always looked upon my cousin as ',
+            highlight: 'a person who I can trust my feelings and secrets with',
+            after: '.',
+            answers: ['a close confidant', 'close confidant']
+          },
+          {
+            num: 8,
+            before: 'Mark Twain is apparently ',
+            highlight: 'one of my relatives that lived a long time ago',
+            after: '.',
+            answers: ['an ancestor', 'ancestor']
+          }
+        ]
+      },
+      {
+        id: 'ex-6',
+        number: 6,
+        title: 'Chloe\'s Diary — Family Words',
+        instruction: 'Доповніть уривки з щоденника Хлої словами зі списку.',
+        kind: 'fill-input',
+        wordBank: [
+          'adopted',
+          'divorced',
+          'half-sister',
+          'single mother',
+          'stepfather',
+          'twin',
+          'widow/widower'
+        ],
+        items: [
+          {
+            num: 1,
+            before: 'Ian\'s parents aren\'t together anymore, they\'re ',
+            after: ', but now Ian has a new family.',
+            answers: ['divorced']
+          },
+          {
+            num: 2,
+            before: 'Jude is his ',
+            after: ' (his mum\'s new husband).',
+            answers: ['stepfather']
+          },
+          {
+            num: 3,
+            before: 'Ian\'s mum and Jude have a baby daughter, Kelly. She\'s his ',
+            after: '.',
+            answers: ['half-sister']
+          },
+          {
+            num: 4,
+            before: 'Madge has got an identical ',
+            after: ' sister called Meg.',
+            answers: ['twin']
+          },
+          {
+            num: 5,
+            before: 'Meg is a ',
+            after: ' (her husband\'s dead) and she has two children.',
+            answers: ['widow']
+          },
+          {
+            num: 6,
+            before: 'It\'s not easy being a ',
+            after: ', but Madge helps her a lot.',
+            answers: ['single mother']
+          }
+        ]
+      },
+      {
+        id: 'ex-7',
+        number: 7,
+        title: 'My Family and Friends',
+        instruction: 'Доповніть текст словами зі списку (у списку є одне зайве слово).',
+        kind: 'inline-select-text',
+        wordBank: [
+          'best',
+          'close',
+          'cousins',
+          'divorced',
+          'friendship',
+          'husband',
+          'kids',
+          'niece',
+          'single',
+          'uncles',
+          'widow'
+        ],
+        templateParagraphs: [
+          'I\'ve got three brothers and two sisters. My big sister Kelly is married. Her {{1}} name is Calvin. They\'ve got two lovely little {{2}} — my nephew Paul and my {{3}} Penny. My parents have lots of brothers and sisters and my aunts and {{4}} have lots of children. I\'ve got nineteen {{5}}!',
+          'I\'ve got five or six {{6}} friends, but Mattie is my {{7}} friend. Our {{8}} is very important to me. Mattie\'s dad died, so her mum is a {{9}}. It\'s not easy being a {{10}} mother, but Mattie helps her a lot.'
+        ],
+        items: [
+          { num: 1, choices: ['husband', 'kids', 'niece', 'uncles', 'cousins', 'close', 'best', 'friendship', 'widow', 'single', 'divorced'], answer: 'husband' },
+          { num: 2, choices: ['kids', 'husband', 'niece', 'uncles', 'cousins', 'close', 'best', 'friendship', 'widow', 'single', 'divorced'], answer: 'kids' },
+          { num: 3, choices: ['niece', 'husband', 'kids', 'uncles', 'cousins', 'close', 'best', 'friendship', 'widow', 'single', 'divorced'], answer: 'niece' },
+          { num: 4, choices: ['uncles', 'husband', 'kids', 'niece', 'cousins', 'close', 'best', 'friendship', 'widow', 'single', 'divorced'], answer: 'uncles' },
+          { num: 5, choices: ['cousins', 'husband', 'kids', 'niece', 'uncles', 'close', 'best', 'friendship', 'widow', 'single', 'divorced'], answer: 'cousins' },
+          { num: 6, choices: ['close', 'husband', 'kids', 'niece', 'uncles', 'cousins', 'best', 'friendship', 'widow', 'single', 'divorced'], answer: 'close' },
+          { num: 7, choices: ['best', 'husband', 'kids', 'niece', 'uncles', 'cousins', 'close', 'friendship', 'widow', 'single', 'divorced'], answer: 'best' },
+          { num: 8, choices: ['friendship', 'husband', 'kids', 'niece', 'uncles', 'cousins', 'close', 'best', 'widow', 'single', 'divorced'], answer: 'friendship' },
+          { num: 9, choices: ['widow', 'husband', 'kids', 'niece', 'uncles', 'cousins', 'close', 'best', 'friendship', 'single', 'divorced'], answer: 'widow' },
+          { num: 10, choices: ['single', 'husband', 'kids', 'niece', 'uncles', 'cousins', 'close', 'best', 'friendship', 'widow', 'divorced'], answer: 'single' }
+        ]
+      },
+      {
+        id: 'ex-8',
+        number: 8,
+        title: 'Collocations & Word Combinations (1–15)',
+        instruction: 'З\'єднайте початок виразу (1–15) з правильним завершенням (a–o).',
+        kind: 'matching',
+        rightOptions: {
+          a: 'reunion',
+          b: 'office',
+          c: 'gap',
+          d: 'pension',
+          e: 'with someone',
+          f: 'a shower',
+          g: 'a family',
+          h: 'reception',
+          i: 'of a child',
+          j: 'a meal',
+          k: 'engaged',
+          l: 'a child',
+          m: 'the shopping',
+          n: 'family',
+          o: 'child'
+        },
+        items: [
+          { num: 1, left: 'wedding', answer: 'h' },
+          { num: 2, left: 'get', answer: 'k' },
+          { num: 3, left: 'bring up', answer: 'l' },
+          { num: 4, left: 'extended', answer: 'n' },
+          { num: 5, left: 'generation', answer: 'c' },
+          { num: 6, left: 'family', answer: 'a' },
+          { num: 7, left: 'cohabit', answer: 'e' },
+          { num: 8, left: 'take care', answer: 'i' },
+          { num: 9, left: 'do', answer: 'm' },
+          { num: 10, left: 'retirement', answer: 'd' },
+          { num: 11, left: 'belong to', answer: 'g' },
+          { num: 12, left: 'registry', answer: 'b' },
+          { num: 13, left: 'spoilt', answer: 'o' },
+          { num: 14, left: 'prepare', answer: 'j' },
+          { num: 15, left: 'have', answer: 'f' }
+        ]
+      }
+    ];
+
+    // Стан відповідей користувача та прапорець стану перевірки
+    const userAnswers = {};
+    let isChecked = false;
+
+    function getKey(exId, num) {
+      return `${exId}__${num}`;
+    }
+
+    function getTotalPoints() {
+      return EXERCISES.reduce((sum, ex) => sum + ex.items.length, 0);
+    }
+
+    function updateAnsweredCounter() {
+      const total = getTotalPoints();
+      let count = 0;
+      EXERCISES.forEach((ex) => {
+        ex.items.forEach((item) => {
+          const val = userAnswers[getKey(ex.id, item.num)];
+          if (val && String(val).trim() !== '') {
+            count += 1;
+          }
+        });
+      });
+      const el = document.getElementById('answered-counter');
+      if (el) el.textContent = `${count} / ${total}`;
+    }
+
+    function showBanner(message, type = 'warning') {
+      const banner = document.getElementById('status-banner');
+      if (!banner) return;
+      const palette = {
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        info: 'bg-sky-50 border-sky-200 text-sky-900',
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-900'
+      };
+      banner.className = `rounded-2xl p-4 border text-sm font-medium ${palette[type] || palette.warning}`;
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('status-banner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.textContent = '';
+      }
+    }
+
+    function renderWordBank(words) {
+      if (!words || !words.length) return '';
+      return `
+        <div class="mb-5 p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">Банк слів / виразів:</div>
+          <div class="flex flex-wrap gap-2">
+            ${words
+              .map(
+                (w) => `<span class="px-2.5 py-1 rounded-lg bg-white border border-teal-200/90 text-xs font-semibold text-stone-800">${escapeHtml(w)}</span>`
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExerciseBody(ex) {
+      if (ex.kind === 'mc-cards') {
+        return `
+          <div class="space-y-4">
+            ${ex.items
+              .map((item) => {
+                const key = getKey(ex.id, item.num);
+                const selected = userAnswers[key] || '';
+                return `
+                  <div id="card-${key}" class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 transition">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <p class="text-sm sm:text-base font-medium text-stone-900">
+                        <span class="font-bold text-teal-800 mr-1.5">${item.num}.</span>
+                        ${escapeHtml(item.prompt)}
+                      </p>
+                      <span id="badge-${key}" class="text-xs font-bold hidden shrink-0"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${Object.keys(item.options)
+                        .map((letter) => {
+                          const active = selected === letter;
+                          return `
+                            <button
+                              type="button"
+                              data-key="${key}"
+                              data-letter="${letter}"
+                              class="mc-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 cursor-pointer transition ${
+                                active
+                                  ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-teal-400 hover:bg-teal-50/50'
+                              }"
+                            >
+                              <span class="font-bold">${letter}.</span>
+                              <span>${escapeHtml(item.options[letter])}</span>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'fill-input') {
+        return `
+          ${renderWordBank(ex.wordBank)}
+          <div class="space-y-3.5">
+            ${ex.items
+              .map((item) => {
+                const key = getKey(ex.id, item.num);
+                const val = userAnswers[key] || '';
+                const highlightHtml = item.highlight
+                  ? `<span class="font-semibold underline decoration-amber-500 decoration-2 underline-offset-4 bg-amber-50 px-1 rounded">${escapeHtml(item.highlight)}</span>`
+                  : '';
+                const prefixBadge = item.prefixHint
+                  ? `<span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-stone-200 text-stone-700 mr-1.5">${escapeHtml(item.prefixHint)}...</span>`
+                  : '';
+
+                return `
+                  <div id="row-${key}" class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 flex flex-col gap-2.5 transition">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-teal-800">Пункт ${item.num}</span>
+                      <span id="badge-${key}" class="text-xs font-bold hidden"></span>
+                    </div>
+                    <div class="text-sm sm:text-base text-stone-800 leading-relaxed flex flex-wrap items-center gap-y-2">
+                      <span>${escapeHtml(item.before)}${highlightHtml}${escapeHtml(item.after)}</span>
+                      <span class="inline-flex items-center ml-1">
+                        ${prefixBadge}
+                        <input
+                          id="input-${key}"
+                          type="text"
+                          data-key="${key}"
+                          value="${escapeHtml(val)}"
+                          placeholder="Введіть відповідь..."
+                          class="text-input-field px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-sm font-semibold text-stone-900 w-44 sm:w-56"
+                        />
+                      </span>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'mc-in-text') {
+        const textHtml = ex.paragraphs
+          .map((p) => `<p class="reading-text text-stone-800 mb-4 last:mb-0">${p}</p>`)
+          .join('');
+
+        const cardsHtml = ex.items
+          .map((item) => {
+            const key = getKey(ex.id, item.num);
+            const selected = userAnswers[key] || '';
+            return `
+              <div id="card-${key}" class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-stone-700">Пропуск ${item.num}</span>
+                  <span id="badge-${key}" class="text-xs font-bold hidden"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${Object.keys(item.options)
+                    .map((letter) => {
+                      const active = selected === letter;
+                      return `
+                        <button
+                          type="button"
+                          data-key="${key}"
+                          data-letter="${letter}"
+                          class="mc-btn text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition ${
+                            active
+                              ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+                              : 'bg-white text-stone-800 border-stone-200 hover:border-teal-400 hover:bg-teal-50/50'
+                          }"
+                        >
+                          <span class="font-bold">${letter}.</span>
+                          <span class="truncate">${escapeHtml(item.options[letter])}</span>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6">
+            ${textHtml}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${cardsHtml}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'inline-select-text') {
+        const paragraphsHtml = ex.templateParagraphs
+          .map((para) => {
+            let html = para;
+            ex.items.forEach((item) => {
+              const key = getKey(ex.id, item.num);
+              const current = userAnswers[key] || '';
+              const options = [
+                `<option value="">(${item.num})...</option>`,
+                ...item.choices.map(
+                  (ch) => `<option value="${escapeHtml(ch)}" ${current === ch ? 'selected' : ''}>${item.num}. ${escapeHtml(ch)}</option>`
+                )
+              ].join('');
+              const selectEl = `<select id="sel-${key}" data-key="${key}" aria-label="Пропуск ${item.num}" class="inline-select">${options}</select>`;
+              html = html.replace(`{{${item.num}}}`, selectEl);
+            });
+            return `<p class="reading-text text-stone-800 mb-4 last:mb-0">${html}</p>`;
+          })
+          .join('');
+
+        return `
+          ${renderWordBank(ex.wordBank)}
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6">
+            ${paragraphsHtml}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'matching') {
+        const rightEntries = Object.entries(ex.rightOptions);
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${ex.items
+              .map((item) => {
+                const key = getKey(ex.id, item.num);
+                const selectedLetter = userAnswers[key] || '';
+                return `
+                  <div id="match-${key}" class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5 flex items-center justify-between gap-2 transition">
+                    <div class="text-sm font-semibold text-stone-800">
+                      <span class="text-teal-800 font-bold mr-1">${item.num}.</span>
+                      <span>${escapeHtml(item.left)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <select
+                        id="match-sel-${key}"
+                        data-key="${key}"
+                        aria-label="Пара для ${item.num}. ${item.left}"
+                        class="match-select rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-stone-900"
+                      >
+                        <option value="">a–o...</option>
+                        ${rightEntries
+                          .map(
+                            ([letter, phrase]) =>
+                              `<option value="${letter}" ${selectedLetter === letter ? 'selected' : ''}>${letter}) ${escapeHtml(phrase)}</option>`
+                          )
+                          .join('')}
+                      </select>
+                      <span id="badge-${key}" class="text-xs font-extrabold hidden"></span>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderAll() {
+      const container = document.getElementById('exercises-container');
+      if (!container) return;
+
+      container.innerHTML = EXERCISES.map(
+        (ex) => `
+          <article id="${ex.id}" class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Вправа ${ex.number}</span>
+                <h2 class="text-xl font-bold text-stone-900">${escapeHtml(ex.title)}</h2>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-stone-700">
+                ${ex.items.length} балів
+              </span>
+            </div>
+            <p class="text-sm text-stone-600 mb-5">${escapeHtml(ex.instruction)}</p>
+            ${renderExerciseBody(ex)}
+          </article>
+        `
+      ).join('');
+
+      bindEvents();
+      updateAnsweredCounter();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.mc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isChecked) return;
+          const key = btn.getAttribute('data-key');
+          const letter = btn.getAttribute('data-letter');
+          userAnswers[key] = letter;
+
+          document.querySelectorAll(`.mc-btn[data-key="${key}"]`).forEach((sib) => {
+            const sibLetter = sib.getAttribute('data-letter');
+            const active = sibLetter === letter;
+            sib.className = `mc-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 cursor-pointer transition ${
+              active
+                ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+                : 'bg-white text-stone-800 border-stone-200 hover:border-teal-400 hover:bg-teal-50/50'
+            }`;
+          });
+
+          hideBanner();
+          updateAnsweredCounter();
+        });
+      });
+
+      document.querySelectorAll('.text-input-field').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          if (isChecked) return;
+          const key = inp.getAttribute('data-key');
+          userAnswers[key] = inp.value;
+          hideBanner();
+          updateAnsweredCounter();
+        });
+      });
+
+      document.querySelectorAll('select.inline-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          if (isChecked) return;
+          const key = sel.getAttribute('data-key');
+          userAnswers[key] = sel.value;
+          hideBanner();
+          updateAnsweredCounter();
+        });
+      });
+
+      document.querySelectorAll('select.match-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          if (isChecked) return;
+          const key = sel.getAttribute('data-key');
+          userAnswers[key] = sel.value;
+          hideBanner();
+          updateAnsweredCounter();
+        });
+      });
+    }
+
+    function isItemCorrect(ex, item, rawValue) {
+      const val = String(rawValue || '').trim();
+      if (!val) return false;
+
+      if (ex.kind === 'fill-input') {
+        const normVal = normalizeAnswer(val);
+        return (item.answers || []).some((ans) => normalizeAnswer(ans) === normVal);
+      }
+
+      return normalizeAnswer(val) === normalizeAnswer(item.answer);
+    }
+
+    function checkAll() {
+      try {
+        const totalMax = getTotalPoints();
+        let unanswered = 0;
+
+        EXERCISES.forEach((ex) => {
+          ex.items.forEach((item) => {
+            const v = userAnswers[getKey(ex.id, item.num)];
+            if (!v || String(v).trim() === '') unanswered += 1;
+          });
+        });
+
+        if (unanswered > 0) {
+          showBanner(
+            `Заповнено не всі завдання (залишилось порожніх пунктів: ${unanswered} із ${totalMax}). Нижче показано поточний результат за виконані пункти.`,
+            'warning'
+          );
+        } else {
+          hideBanner();
+        }
+
+        isChecked = true;
+        let grandScore = 0;
+        const breakdown = [];
+
+        EXERCISES.forEach((ex) => {
+          let exScore = 0;
+          const exMax = ex.items.length;
+
+          ex.items.forEach((item) => {
+            const key = getKey(ex.id, item.num);
+            const rawVal = userAnswers[key] || '';
+            const correct = isItemCorrect(ex, item, rawVal);
+            if (correct) exScore += 1;
+
+            if (ex.kind === 'mc-cards' || ex.kind === 'mc-in-text') {
+              const card = document.getElementById(`card-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+              document.querySelectorAll(`.mc-btn[data-key="${key}"]`).forEach((btn) => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:border-teal-400', 'hover:bg-teal-50/50');
+                const letter = btn.getAttribute('data-letter');
+                if (letter === rawVal) {
+                  btn.className = `mc-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold flex items-center gap-2.5 ${
+                    correct
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-rose-600 text-white border-rose-600'
+                  }`;
+                }
+              });
+
+              if (card) {
+                card.classList.remove('bg-stone-50/60', 'border-stone-200');
+                card.classList.add(
+                  correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold shrink-0 ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            } else if (ex.kind === 'fill-input') {
+              const row = document.getElementById(`row-${key}`);
+              const inp = document.getElementById(`input-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              if (inp) {
+                inp.disabled = true;
+                inp.classList.remove('border-stone-300', 'bg-white');
+                inp.classList.add(
+                  correct ? 'border-emerald-600' : 'border-rose-500',
+                  correct ? 'bg-emerald-50' : 'bg-rose-50',
+                  correct ? 'text-emerald-950' : 'text-rose-950'
+                );
+              }
+              if (row) {
+                row.classList.remove('bg-stone-50/60', 'border-stone-200');
+                row.classList.add(
+                  correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            } else if (ex.kind === 'inline-select-text') {
+              const sel = document.getElementById(`sel-${key}`);
+              if (sel) {
+                sel.disabled = true;
+                sel.classList.remove('border-stone-300', 'bg-white');
+                sel.classList.add(
+                  correct ? 'border-emerald-600' : 'border-rose-500',
+                  correct ? 'bg-emerald-50' : 'bg-rose-50',
+                  correct ? 'text-emerald-950' : 'text-rose-950'
+                );
+              }
+            } else if (ex.kind === 'matching') {
+              const box = document.getElementById(`match-${key}`);
+              const sel = document.getElementById(`match-sel-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              if (sel) {
+                sel.disabled = true;
+                sel.classList.remove('border-stone-300', 'bg-white');
+                sel.classList.add(
+                  correct ? 'border-emerald-600' : 'border-rose-500',
+                  correct ? 'bg-emerald-50' : 'bg-rose-50'
+                );
+              }
+              if (box) {
+                box.classList.remove('bg-stone-50/60', 'border-stone-200');
+                box.classList.add(
+                  correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-extrabold ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓' : '✕';
+              }
+            }
+          });
+
+          grandScore += exScore;
+          const pct = exMax > 0 ? Math.round((exScore / exMax) * 100) : 0;
+          breakdown.push({
+            number: ex.number,
+            title: ex.title,
+            score: exScore,
+            max: exMax,
+            percent: pct
+          });
+        });
+
+        const totalPercent = totalMax > 0 ? Math.round((grandScore / totalMax) * 100) : 0;
+
+        const scoreEl = document.getElementById('total-score-display');
+        const percentEl = document.getElementById('total-percent-display');
+        const noteEl = document.getElementById('results-summary-note');
+        const breakdownEl = document.getElementById('exercise-breakdown');
+        const resultsSec = document.getElementById('results-section');
+
+        if (scoreEl) scoreEl.textContent = `${grandScore} / ${totalMax}`;
+        if (percentEl) percentEl.textContent = `${totalPercent}%`;
+
+        if (noteEl) {
+          if (totalPercent >= 90) {
+            noteEl.textContent = 'Відмінний результат! Ви чудово засвоїли лексику та колокації з усіх 8 вправ.';
+          } else if (totalPercent >= 75) {
+            noteEl.textContent = 'Дуже добрий рівень! Перегляньте розбивку по вправах, щоб побачити, де можна покращити результат.';
+          } else if (totalPercent >= 50) {
+            noteEl.textContent = 'Задовільний результат — скористайтеся кнопкою «Скинути», щоб потренуватися ще раз.';
+          } else {
+            noteEl.textContent = 'Варто ще раз опрацювати слова та вирази з вправ і спробувати виконати тест повторно.';
+          }
+        }
+
+        if (breakdownEl) {
+          breakdownEl.innerHTML = breakdown
+            .map(
+              (b) => `
+              <div class="rounded-xl border border-stone-200 bg-stone-50/80 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-teal-800">Вправа ${b.number}</div>
+                  <div class="text-sm font-bold text-stone-900 line-clamp-2 mt-0.5">${escapeHtml(b.title)}</div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between text-sm font-extrabold text-stone-900 mb-1.5">
+                    <span>${b.score} / ${b.max}</span>
+                    <span class="text-xs font-bold text-teal-800">${b.percent}%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden">
+                    <div
+                      class="h-full rounded-full transition-all duration-500 ${
+                        b.percent >= 75 ? 'bg-emerald-600' : b.percent >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+                      }"
+                      style="width: ${b.percent}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        if (resultsSec) {
+          resultsSec.classList.remove('hidden');
+          resultsSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch (err) {
+        console.error(err);
+        showBanner('Виникла помилка під час підрахунку балів. Спробуйте оновити сторінку.', 'warning');
+      }
+    }
+
+    function resetAll() {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      isChecked = false;
+      hideBanner();
+
+      const resultsSec = document.getElementById('results-section');
+      if (resultsSec) resultsSec.classList.add('hidden');
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+
+      const checkBtn = document.getElementById('check-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      if (checkBtn) checkBtn.addEventListener('click', checkAll);
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
+    });
+  </script>
+</body>
+</html>

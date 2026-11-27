@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>education h-w 3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .blank-input {
+      display: inline-block;
+      min-width: 7.5rem;
+      max-width: 100%;
+      padding: 0.2rem 0.6rem;
+      margin: 0 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    .choice-pill input:checked + span {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .choice-pill.graded-correct input:checked + span {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .choice-pill.graded-wrong input:checked + span {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .mcq-option.selected {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .mcq-option.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .mcq-option.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            📚
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            education h-w 3
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови (лексика «Education») • Максимум: <strong class="text-slate-700">37 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 37
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: Complete using the correct form (13 items, 13 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete using the correct form of the words in the box
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Впишіть слова з рамки у правильній формі (1–13). Можна натиснути на слово у банку, щоб підставити його в активне поле.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          13 балів
+        </span>
+      </div>
+
+      <!-- Clickable Word Bank -->
+      <div class="mt-4 p-3.5 rounded-xl bg-blue-50/60 border border-blue-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-blue-900 mb-2">
+          Банк слів
+        </div>
+        <div id="ex1-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <div id="ex1-container" class="mt-5 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: Choose the correct word (10 items, 10 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Choose the correct word
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильне слово з пари у кожному реченні (1–10).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <div id="ex2-container" class="mt-5 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3: Choose the correct answer A, B, C, D (14 items, 14 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Choose the correct answer (A, B, C, D)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть один правильний варіант (A, B, C або D) для кожного запитання (1–14).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          14 балів
+        </span>
+      </div>
+
+      <div id="ex3-container" class="mt-5 space-y-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET CONTROLS
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Готові перевірити «education h-w 3»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити», щоб побачити загальний бал, відсоток виконання та розбивку по кожній вправі.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «education h-w 3»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 37</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. DATA & ANSWER KEYS (Total = 13 + 10 + 14 = 37 points)
+      // =========================================================================
+      const EX1_WORD_BANK = [
+        'prefect', 'pupil', 'student', 'achieve', 'reach', 'teach', 'learn',
+        'primary', 'high', 'secondary', 'results', 'certificate', 'degree'
+      ];
+
+      const EX1_ITEMS = [
+        {
+          id: 1,
+          before: 'In our school, most classes have about 35 ',
+          after: ' in them.',
+          accepted: ['pupils']
+        },
+        {
+          id: 2,
+          before: 'Every year, two new ',
+          after: ' are chosen from the best students in each class.',
+          accepted: ['prefects']
+        },
+        {
+          id: 3,
+          before: 'The university accepts around 2000 new ',
+          after: ' every year.',
+          accepted: ['students']
+        },
+        {
+          id: 4,
+          before: 'When he finally graduated, Victor felt he had ',
+          after: ' everything he set out to do.',
+          accepted: ['achieved']
+        },
+        {
+          id: 5,
+          before: 'The work we’re doing now will make more sense when you ',
+          after: ' the sixth form.',
+          accepted: ['reach']
+        },
+        {
+          id: 6,
+          before: 'Who ',
+          after: ' you how to play the drums like that?',
+          accepted: ['taught']
+        },
+        {
+          id: 7,
+          before: 'I would love to ',
+          after: ' a new language I don’t know anything about, like Swedish.',
+          accepted: ['learn']
+        },
+        {
+          id: 8,
+          before: 'Children in England go to ',
+          after: ' school from the ages of five to eleven.',
+          accepted: ['primary']
+        },
+        {
+          id: 9,
+          before: 'In Britain, grammar schools, public schools and comprehensives are often referred to as ',
+          after: ' schools.',
+          accepted: ['secondary']
+        },
+        {
+          id: 10,
+          before: 'Americans usually refer to their secondary school as a ',
+          after: ' school, and there are often separate junior and senior schools.',
+          accepted: ['high']
+        },
+        {
+          id: 11,
+          before: 'The exam ',
+          after: ' come out today and I’m really nervous. I hope I’ve passed.',
+          accepted: ['results']
+        },
+        {
+          id: 12,
+          before: 'I was so proud when my exam ',
+          after: ' finally arrived in the post.',
+          accepted: ['certificate']
+        },
+        {
+          id: 13,
+          before: 'I would prefer to go to university and do a ',
+          after: ' in astronomy, rather than start work.',
+          accepted: ['degree']
+        }
+      ];
+
+      const EX2_ITEMS = [
+        {
+          id: 1,
+          before: 'I made a few mistakes in the exam and I don’t think I ',
+          after: '.',
+          options: ['passed', 'took'],
+          answer: 'passed'
+        },
+        {
+          id: 2,
+          before: 'It’s not always easy to ',
+          after: ' how intelligent someone is.',
+          options: ['count', 'measure'],
+          answer: 'measure'
+        },
+        {
+          id: 3,
+          before: 'Did you know that our French teacher can ',
+          after: ' four languages?',
+          options: ['speak', 'talk'],
+          answer: 'speak'
+        },
+        {
+          id: 4,
+          before: 'My ',
+          after: ' include a degree and an MA in chemistry.',
+          options: ['qualifications', 'qualities'],
+          answer: 'qualifications'
+        },
+        {
+          id: 5,
+          before: 'Our headteacher had had her hair cut and I didn’t ',
+          after: ' her at first.',
+          options: ['know', 'recognise'],
+          answer: 'recognise'
+        },
+        {
+          id: 6,
+          before: 'In design and technology, we were given the ',
+          after: ' of designing a stadium.',
+          options: ['effort', 'task'],
+          answer: 'task'
+        },
+        {
+          id: 7,
+          before: 'You’ll find plenty of books on the ',
+          after: ' of business studies in the library.',
+          options: ['subject', 'lesson'],
+          answer: 'subject'
+        },
+        {
+          id: 8,
+          before: 'Look at what we did in today’s lesson and we’ll have a quick ',
+          after: ' tomorrow morning.',
+          options: ['exam', 'test'],
+          answer: 'test'
+        },
+        {
+          id: 9,
+          before: 'You have to ',
+          after: ' hard in order to do well at university.',
+          options: ['read', 'study'],
+          answer: 'study'
+        },
+        {
+          id: 10,
+          before: 'Our teacher asked us to choose one of our ',
+          after: ' to be our partner for the next exercise.',
+          options: ['colleagues', 'classmates'],
+          answer: 'classmates'
+        }
+      ];
+
+      const EX3_ITEMS = [
+        {
+          id: 1,
+          prompt: 'If you need to ______ the teacher’s attention, just put your hand up.',
+          options: [
+            { key: 'A', label: 'A. pull' },
+            { key: 'B', label: 'B. attract' },
+            { key: 'C', label: 'C. capture' },
+            { key: 'D', label: 'D. draw' }
+          ],
+          answer: 'D'
+        },
+        {
+          id: 2,
+          prompt: 'Make sure you ______ your homework before you go out.',
+          options: [
+            { key: 'A', label: 'A. make' },
+            { key: 'B', label: 'B. solve' },
+            { key: 'C', label: 'C. write' },
+            { key: 'D', label: 'D. do' }
+          ],
+          answer: 'D'
+        },
+        {
+          id: 3,
+          prompt: 'Could ______ a suggestion? Why not have piano lessons?',
+          options: [
+            { key: 'A', label: 'A. have' },
+            { key: 'B', label: 'B. do' },
+            { key: 'C', label: 'C. make' },
+            { key: 'D', label: 'D. give' }
+          ],
+          answer: 'C'
+        },
+        {
+          id: 4,
+          prompt: 'I really don’t ______ the point of taking the exam when you’re not ready for it.',
+          options: [
+            { key: 'A', label: 'A. take' },
+            { key: 'B', label: 'B. see' },
+            { key: 'C', label: 'C. have' },
+            { key: 'D', label: 'D. mind' }
+          ],
+          answer: 'B'
+        },
+        {
+          id: 5,
+          prompt: 'I’ll meet you at the school gates during the lunch ______.',
+          options: [
+            { key: 'A', label: 'A. break' },
+            { key: 'B', label: 'B. gap' },
+            { key: 'C', label: 'C. interval' },
+            { key: 'D', label: 'D. pause' }
+          ],
+          answer: 'A'
+        },
+        {
+          id: 6,
+          prompt: 'Do you think you could pass that book ______ to me, please?',
+          options: [
+            { key: 'A', label: 'A. under' },
+            { key: 'B', label: 'B. through' },
+            { key: 'C', label: 'C. over' },
+            { key: 'D', label: 'D. round' }
+          ],
+          answer: 'C'
+        },
+        {
+          id: 7,
+          prompt: '______ my opinion, maths shouldn’t be a compulsory subject.',
+          options: [
+            { key: 'A', label: 'A. From' },
+            { key: 'B', label: 'B. To' },
+            { key: 'C', label: 'C. At' },
+            { key: 'D', label: 'D. In' }
+          ],
+          answer: 'D'
+        },
+        {
+          id: 8,
+          prompt: 'Mrs Dawson said that we are ______ our lesson in the library next Monday.',
+          options: [
+            { key: 'A', label: 'A. having' },
+            { key: 'B', label: 'B. making' },
+            { key: 'C', label: 'C. reading' },
+            { key: 'D', label: 'D. going' }
+          ],
+          answer: 'A'
+        },
+        {
+          id: 9,
+          prompt: 'In English yesterday, we had a discussion ______ different cultures.',
+          options: [
+            { key: 'A', label: 'A. around' },
+            { key: 'B', label: 'B. about' },
+            { key: 'C', label: 'C. for' },
+            { key: 'D', label: 'D. from' }
+          ],
+          answer: 'B'
+        },
+        {
+          id: 10,
+          prompt: 'When you ______ the exam tomorrow, try to stay calm and relaxed.',
+          options: [
+            { key: 'A', label: 'A. make' },
+            { key: 'B', label: 'B. write' },
+            { key: 'C', label: 'C. take' },
+            { key: 'D', label: 'D. answer' }
+          ],
+          answer: 'C'
+        },
+        {
+          id: 11,
+          prompt: 'My dad wants me to go to university, but I’m in ______ minds about it.',
+          options: [
+            { key: 'A', label: 'A. my' },
+            { key: 'B', label: 'B. two' },
+            { key: 'C', label: 'C. some' },
+            { key: 'D', label: 'D. different' }
+          ],
+          answer: 'B'
+        },
+        {
+          id: 12,
+          prompt: 'I still have a lot ______ about the English language.',
+          options: [
+            { key: 'A', label: 'A. learning' },
+            { key: 'B', label: 'B. to learn' },
+            { key: 'C', label: 'C. for learning' },
+            { key: 'D', label: 'D. of learning' }
+          ],
+          answer: 'B'
+        },
+        {
+          id: 13,
+          prompt: 'If the examiner can’t ______ sense of your writing, you’ll get a low mark.',
+          options: [
+            { key: 'A', label: 'A. make' },
+            { key: 'B', label: 'B. bring' },
+            { key: 'C', label: 'C. take' },
+            { key: 'D', label: 'D. understand' }
+          ],
+          answer: 'A'
+        },
+        {
+          id: 14,
+          prompt: 'I hadn’t studied, so when the teacher asked me I had ______ idea.',
+          options: [
+            { key: 'A', label: 'A. none' },
+            { key: 'B', label: 'B. no' },
+            { key: 'C', label: 'C. even' },
+            { key: 'D', label: 'D. not' }
+          ],
+          answer: 'B'
+        }
+      ];
+
+      let lastFocusedInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. RENDERERS
+      // =========================================================================
+      function renderExercise1() {
+        const bank = document.getElementById('ex1-wordbank');
+        bank.innerHTML = '';
+
+        EX1_WORD_BANK.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.className = 'word-chip px-3 py-1 rounded-lg bg-white border border-blue-300 text-sm font-medium text-slate-800 shadow-2xs cursor-pointer';
+          btn.addEventListener('click', () => {
+            let target = null;
+            if (lastFocusedInput && lastFocusedInput.dataset.ex === 'ex1') {
+              target = lastFocusedInput;
+            } else {
+              const inputs = Array.from(document.querySelectorAll('input[data-ex="ex1"]'));
+              target = inputs.find((inp) => !inp.value.trim()) || inputs[0];
+            }
+            if (target) {
+              target.value = word;
+              target.focus();
+              lastFocusedInput = target;
+              updateFilledCount();
+            }
+          });
+          bank.appendChild(btn);
+        });
+
+        const container = document.getElementById('ex1-container');
+        container.innerHTML = '';
+
+        EX1_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 leading-relaxed';
+
+          const num = document.createElement('strong');
+          num.className = 'text-blue-700 mr-1.5';
+          num.textContent = `${item.id}.`;
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.dataset.ex = 'ex1';
+          inp.dataset.q = item.id;
+          inp.className = 'blank-input w-36';
+          inp.placeholder = 'word...';
+          inp.addEventListener('focus', () => {
+            lastFocusedInput = inp;
+          });
+          inp.addEventListener('input', updateFilledCount);
+
+          const fb = document.createElement('span');
+          fb.className = 'feedback-slot';
+
+          row.append(num, item.before, inp, item.after, fb);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        EX2_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-wrap items-center gap-y-2';
+          row.dataset.q = item.id;
+
+          const num = document.createElement('strong');
+          num.className = 'text-indigo-700 mr-1.5';
+          num.textContent = `${item.id}.`;
+
+          const pillsWrap = document.createElement('span');
+          pillsWrap.className = 'inline-flex flex-wrap items-center gap-1.5 mx-1 align-middle';
+
+          item.options.forEach((opt) => {
+            const lbl = document.createElement('label');
+            lbl.className = 'choice-pill cursor-pointer select-none';
+            lbl.dataset.q = item.id;
+            lbl.dataset.val = opt;
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `ex2_q${item.id}`;
+            radio.value = opt;
+            radio.className = 'sr-only';
+            radio.addEventListener('change', updateFilledCount);
+
+            const span = document.createElement('span');
+            span.className = 'inline-block px-2.5 py-0.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 hover:border-indigo-400 transition';
+            span.textContent = opt;
+
+            lbl.append(radio, span);
+            pillsWrap.appendChild(lbl);
+          });
+
+          const fb = document.createElement('span');
+          fb.className = 'feedback-slot';
+
+          row.append(num, item.before, pillsWrap, item.after, fb);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise3() {
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        EX3_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-3';
+          card.dataset.q = item.id;
+
+          const topLine = document.createElement('div');
+          topLine.className = 'text-sm sm:text-base font-medium text-slate-800';
+          topLine.innerHTML = `<strong class="text-teal-700 mr-1.5">${item.id}.</strong>${item.prompt}<span class="feedback-slot"></span>`;
+
+          const optsGrid = document.createElement('div');
+          optsGrid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+
+          item.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = item.id;
+            btn.dataset.key = opt.key;
+            btn.textContent = opt.label;
+            btn.className = 'mcq-option px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-teal-500 text-left transition cursor-pointer';
+            btn.addEventListener('click', () => {
+              optsGrid.querySelectorAll('.mcq-option').forEach((b) => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateFilledCount();
+            });
+            optsGrid.appendChild(btn);
+          });
+
+          card.append(topLine, optsGrid);
+          container.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & BREAKDOWN (NO ANSWER KEYS REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        EX2_ITEMS.forEach((item) => {
+          if (document.querySelector(`input[name="ex2_q${item.id}"]:checked`)) filled += 1;
+        });
+
+        EX3_ITEMS.forEach((item) => {
+          if (document.querySelector(`.mcq-option[data-q="${item.id}"].selected`)) filled += 1;
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('.blank-input').forEach((inp) => {
+          inp.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.choice-pill').forEach((pill) => {
+          pill.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.mcq-option').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1 (13 pts)
+        let ex1Score = 0;
+        EX1_ITEMS.forEach((item) => {
+          const inp = document.querySelector(`input[data-ex="ex1"][data-q="${item.id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && item.accepted.some((ans) => normalize(ans) === norm);
+
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex1Score += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 2. Exercise 2 (10 pts)
+        let ex2Score = 0;
+        EX2_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="ex2_q${item.id}"]:checked`);
+          const val = checked ? checked.value : null;
+          const isRight = val === item.answer;
+          const pills = document.querySelectorAll(`.choice-pill[data-q="${item.id}"]`);
+          const row = document.querySelector(`#ex2-container > div[data-q="${item.id}"]`);
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+
+          pills.forEach((pill) => {
+            if (val === pill.dataset.val) {
+              pill.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+            }
+          });
+
+          if (isRight) ex2Score += 1;
+          setBadge(slot, isRight, !val);
+        });
+
+        // 3. Exercise 3 (14 pts)
+        let ex3Score = 0;
+        EX3_ITEMS.forEach((item) => {
+          const selectedBtn = document.querySelector(`.mcq-option[data-q="${item.id}"].selected`);
+          const chosenKey = selectedBtn ? selectedBtn.dataset.key : null;
+          const isRight = chosenKey === item.answer;
+          const card = document.querySelector(`#ex3-container > div[data-q="${item.id}"]`);
+          const slot = card ? card.querySelector('.feedback-slot') : null;
+
+          if (selectedBtn) {
+            selectedBtn.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+
+          if (isRight) ex3Score += 1;
+          setBadge(slot, isRight, !chosenKey);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: Word Box Form', earned: ex1Score, max: 13 },
+          { title: 'Вправа 2: Choose the Word', earned: ex2Score, max: 10 },
+          { title: 'Вправа 3: Multiple Choice (A–D)', earned: ex3Score, max: 14 }
+        ];
+
+        const totalEarned = breakdown.reduce((sum, b) => sum + b.earned, 0);
+        const totalMax = breakdown.reduce((sum, b) => sum + b.max, 0);
+        const percent = Math.round((totalEarned / totalMax) * 100);
+
+        renderResults(totalEarned, totalMax, percent, breakdown);
+      }
+
+      function renderResults(totalEarned, totalMax, percent, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${percent}%`;
+
+        let comment = 'Чудовий результат! Ви добре засвоїли лексику з теми «Education».';
+        if (percent < 50) {
+          comment = 'Варто ще раз повторити слова та вирази і спробувати виконати завдання уважніше.';
+        } else if (percent < 80) {
+          comment = 'Хороший результат! Зверніть увагу на позначені пункти та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('input[type="radio"]').forEach((r) => {
+          r.checked = false;
+        });
+        document.querySelectorAll('.mcq-option').forEach((b) => {
+          b.classList.remove('selected');
+        });
+        clearFeedback();
+        lastFocusedInput = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+        renderExercise3();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

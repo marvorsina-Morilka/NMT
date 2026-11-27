@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>house h-w 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .blank-input {
+      display: inline-block;
+      min-width: 7.5rem;
+      max-width: 100%;
+      padding: 0.2rem 0.6rem;
+      margin: 0 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    .match-select {
+      padding: 0.45rem 0.7rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.6rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .match-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .match-select.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .match-select.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .choice-pill input:checked + span {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .choice-pill.graded-correct input:checked + span {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .choice-pill.graded-wrong input:checked + span {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .odd-btn.selected {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .odd-btn.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .odd-btn.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            🏠
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            house h-w 1
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови (8 вправ) • Максимум: <strong id="max-score-label" class="text-slate-700">75 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / <span id="filled-total">75</span>
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: Estate Agent Conversation (10 items, 10 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Telephone Conversation with an Estate Agent (1–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Доповніть телефонну розмову між Максом і агентом з нерухомості пропущеними словами (1–10).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <div id="ex1-container" class="mt-5 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: Match words with definitions 1–6 (6 items, 6 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Match the Words in the Box with Definitions 1–6
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Зіставте визначення (1–6) з відповідними частинами будинку / кімнатами: <strong>shed, spare room, hall, porch, attic, cellar</strong>.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          6 балів
+        </span>
+      </div>
+
+      <div id="ex2-container" class="mt-5 space-y-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3: Match verbs (Box A) with nouns (Box B) (10 items, 10 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Housework Collocations — Match Verbs (A) with Nouns (B)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            З’єднайте кожне дієслово з колонки A з відповідним іменником із колонки B (10 колокацій).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <div id="ex3-container" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 4: Gender roles in the home (10 items, 10 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex4-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 4
+          </span>
+          <h2 id="ex4-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Gender Roles in the Home (1–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте текст про розподіл домашніх обов’язків та впишіть пропущені слова (1–10).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <article id="ex4-container" class="mt-5 p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-slate-800 text-base leading-loose">
+        <!-- Populated dynamically via JS -->
+      </article>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 5: Complete the text messages (14 items, 14 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex5-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 5
+          </span>
+          <h2 id="ex5-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the Text Messages with Words from the Box (1–14)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Заповніть пропуски в чотирьох текстових повідомленнях словами з рамки.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          14 балів
+        </span>
+      </div>
+
+      <div class="mt-4 p-3.5 rounded-xl bg-purple-50/60 border border-purple-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-purple-900 mb-2">
+          Word bank (клікніть, щоб підставити в активне поле)
+        </div>
+        <div id="ex5-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <div id="ex5-container" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-800 text-sm sm:text-base">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 6: Click ONE word which does NOT complete correctly (7 items, 7 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex6-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 6
+          </span>
+          <h2 id="ex6-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Click ONE Word in Each Sentence Which Does NOT Complete It Correctly (1–7)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            У кожному реченні оберіть ОДНЕ зайве / неправильне за змістом слово.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          7 балів
+        </span>
+      </div>
+
+      <div id="ex6-container" class="mt-5 space-y-3.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 7: Choose the correct adjective (8 items, 8 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex7-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 7
+          </span>
+          <h2 id="ex7-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Choose the Correct Adjective (1–8)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильний прикметник у кожному реченні (1–8).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          8 балів
+        </span>
+      </div>
+
+      <div id="ex7-container" class="mt-5 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 8: Complete with adjectives from the box (7 items, 7 pts)
+    ========================================================== -->
+    <section aria-labelledby="ex8-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 8
+          </span>
+          <h2 id="ex8-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the Sentences with the Correct Adjectives in the Box (1–7)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Заповніть пропуски прикметниками з рамки (1–7).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          7 балів
+        </span>
+      </div>
+
+      <div class="mt-4 p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">
+          Word bank (клікніть, щоб підставити в активне поле)
+        </div>
+        <div id="ex8-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <div id="ex8-container" class="mt-5 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET BAR
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Готові перевірити «house h-w 1»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити», щоб побачити загальний бал, відсоток та детальну розбивку по кожній вправі.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «house h-w 1»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 75</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXERCISE DATA & ACCEPTED ANSWERS (10+6+10+10+14+7+8+7 = 75 points)
+      // =========================================================================
+
+      // Exercise 1: Telephone conversation (10 items)
+      const EX1_GAPS = {
+        1: ['letting'],
+        2: ['unfurnished'],
+        3: ['flatmates', 'friends', 'children', 'kids', 'roommates'],
+        4: ['ground'],
+        5: ['location', 'area', 'neighbourhood', 'neighborhood'],
+        6: ['central'],
+        7: ['rent'],
+        8: ['tenants'],
+        9: ['landlord', 'landlady', 'owner'],
+        10: ['arrange', 'organise', 'organize', 'set up', 'book']
+      };
+
+      // Exercise 2: Match words with definitions 1-6 (6 items)
+      const EX2_WORDS = ['shed', 'spare room', 'hall', 'porch', 'attic', 'cellar'];
+      const EX2_ITEMS = [
+        {
+          id: 1,
+          text: 'We store things there that we don’t need very often. We use a narrow ladder to get up there when we need to.',
+          answer: 'attic'
+        },
+        {
+          id: 2,
+          text: 'My dad likes to keep his wine there because it’s nice and cool.',
+          answer: 'cellar'
+        },
+        {
+          id: 3,
+          text: 'This is outside the entrance to our house so that people don’t get wet at the front door.',
+          answer: 'porch'
+        },
+        {
+          id: 4,
+          text: 'When you come into the house, you hang your coat here.',
+          answer: 'hall'
+        },
+        {
+          id: 5,
+          text: 'Dad has this at the bottom of the garden. He repairs things there.',
+          answer: 'shed'
+        },
+        {
+          id: 6,
+          text: 'Our friends stay there when they come to visit.',
+          answer: 'spare room'
+        }
+      ];
+
+      // Exercise 3: Collocations Box A + Box B (10 items)
+      const EX3_NOUNS = [
+        'the dishwasher',
+        'the carpet',
+        'the gardening',
+        'the beds',
+        'the sheets',
+        'the clothes',
+        'the housework',
+        'the desk',
+        'the lawn',
+        'the floor'
+      ];
+      const EX3_PAIRS = [
+        { id: 1, verb: 'make', answer: 'the beds' },
+        { id: 2, verb: 'do', answer: 'the housework' },
+        { id: 3, verb: 'hoover', answer: 'the carpet' },
+        { id: 4, verb: 'sweep', answer: 'the floor' },
+        { id: 5, verb: 'iron', answer: 'the clothes' },
+        { id: 6, verb: 'do', answer: 'the gardening' },
+        { id: 7, verb: 'mow', answer: 'the lawn' },
+        { id: 8, verb: 'empty', answer: 'the dishwasher' },
+        { id: 9, verb: 'tidy', answer: 'the desk' },
+        { id: 10, verb: 'change', answer: 'the sheets' }
+      ];
+
+      // Exercise 4: Gender roles in the home (10 items)
+      const EX4_GAPS = {
+        1: ['on'],
+        2: ['said', 'admitted', 'claimed', 'stated'],
+        3: ['arguing', 'claiming', 'believing', 'saying'],
+        4: ['others', 'many'],
+        5: ['reject', 'oppose', 'dispute', 'challenge', 'question', 'rejected'],
+        6: ['those'],
+        7: ['putting', 'taking'],
+        8: ['taking', 'putting'],
+        9: ['likes', 'enjoys'],
+        10: ['what']
+      };
+
+      // Exercise 5: Complete the text messages (14 items)
+      const EX5_WORD_BANK = [
+        'view', 'rural', 'ground floor', 'end', 'neighbourhood',
+        'nursing home', 'suburbs', 'close', 'lift', 'edge',
+        'residents', 'studio flat', 'overlooks', 'converted'
+      ];
+      const EX5_GAPS = {
+        1: ['studio flat'],
+        2: ['close'],
+        3: ['suburbs'],
+        4: ['end'],
+        5: ['neighbourhood', 'neighborhood'],
+        6: ['edge'],
+        7: ['converted'],
+        8: ['ground floor'],
+        9: ['view'],
+        10: ['overlooks'],
+        11: ['nursing home'],
+        12: ['lift'],
+        13: ['residents'],
+        14: ['rural']
+      };
+
+      // Exercise 6: Click ONE word which does NOT complete correctly (7 items)
+      const EX6_ITEMS = [
+        {
+          id: 1,
+          prefix: 'There’s a small garden ',
+          suffix: ' my house.',
+          words: ['behind', 'between', 'in front of'],
+          wrongAnswer: 'between'
+        },
+        {
+          id: 2,
+          prefix: 'The Johnsons have a big fireplace in the ',
+          suffix: '.',
+          words: ['study', 'bathroom', 'living room'],
+          wrongAnswer: 'bathroom'
+        },
+        {
+          id: 3,
+          prefix: 'I always have to pay the ',
+          suffix: ' at the beginning of the month.',
+          words: ['flat', 'bills', 'rent'],
+          wrongAnswer: 'flat'
+        },
+        {
+          id: 4,
+          prefix: 'Please ',
+          suffix: ' all the difficult words in a dictionary.',
+          words: ['look up', 'remind', 'find'],
+          wrongAnswer: 'remind'
+        },
+        {
+          id: 5,
+          prefix: 'After breakfast, Maggie put the plates and cups in the ',
+          suffix: '.',
+          words: ['sink', 'dishwasher', 'rug'],
+          wrongAnswer: 'rug'
+        },
+        {
+          id: 6,
+          prefix: 'All the windows were quite small and had no ',
+          suffix: '.',
+          words: ['shutters', 'curtains', 'tenants'],
+          wrongAnswer: 'tenants'
+        },
+        {
+          id: 7,
+          prefix: 'Arnie has promised to ',
+          suffix: ' his room once a week.',
+          words: ['make', 'hoover', 'tidy'],
+          wrongAnswer: 'make'
+        }
+      ];
+
+      // Exercise 7: Choose the correct adjective (8 items)
+      const EX7_ITEMS = [
+        {
+          id: 1,
+          before: 'My new bedroom was ',
+          after: ' and had room for three beds at least!',
+          options: ['spacious', 'eco-friendly'],
+          answer: 'spacious'
+        },
+        {
+          id: 2,
+          before: 'When my sister got married, she and her husband bought a lot of ',
+          after: ' furniture as they didn’t have much money.',
+          options: ['luxury', 'second-hand'],
+          answer: 'second-hand'
+        },
+        {
+          id: 3,
+          before: 'In winter it’s very cold, so we’ve got ',
+          after: ' carpet in all the rooms.',
+          options: ['decorated', 'fitted'],
+          answer: 'fitted'
+        },
+        {
+          id: 4,
+          before: 'Our next-door neighbour has a white cat that loves to sit on the small ',
+          after: ' wall outside our garden.',
+          options: ['brick', 'steel'],
+          answer: 'brick'
+        },
+        {
+          id: 5,
+          before: 'If you rent a(n) ',
+          after: ' flat, you must bring your own furniture.',
+          options: ['busy', 'unfurnished'],
+          answer: 'unfurnished'
+        },
+        {
+          id: 6,
+          before: 'My bedroom is so ',
+          after: ' at the moment. I really need to do some tidying.',
+          options: ['fully equipped', 'cluttered'],
+          answer: 'cluttered'
+        },
+        {
+          id: 7,
+          before: 'Our living room is very ',
+          after: '. It’s small with some comfortable old furniture in it and a lovely open fire.',
+          options: ['homely', 'good-looking'],
+          answer: 'homely'
+        },
+        {
+          id: 8,
+          before: 'My gran’s house has a ',
+          after: ' floor in the kitchen, which is easy to clean but very cold in the winter.',
+          options: ['stone', 'comfortable'],
+          answer: 'stone'
+        }
+      ];
+
+      // Exercise 8: Complete with adjectives from the box (7 items)
+      const EX8_WORD_BANK = [
+        'old-fashioned', 'dusty', 'stuffy', 'well-maintained',
+        'open-plan', 'cramped', 'badly-decorated'
+      ];
+      const EX8_ITEMS = [
+        {
+          id: 1,
+          before: 'It’s ',
+          after: '. The people have looked after it well.',
+          accepted: ['well-maintained']
+        },
+        {
+          id: 2,
+          before: 'It’s been ',
+          after: '. We’ll have to repaint and maybe even re-plaster.',
+          accepted: ['badly-decorated']
+        },
+        {
+          id: 3,
+          before: 'It’s ',
+          after: '. I like that because it makes the place very bright and airy.',
+          accepted: ['open-plan']
+        },
+        {
+          id: 4,
+          before: 'It’s a bit ',
+          after: ' in here. We’ll have to do some cleaning.',
+          accepted: ['dusty']
+        },
+        {
+          id: 5,
+          before: 'The bedroom’s a little ',
+          after: '. You can’t get much furniture in here.',
+          accepted: ['cramped']
+        },
+        {
+          id: 6,
+          before: 'It’s quite ',
+          after: '. Let’s open some windows.',
+          accepted: ['stuffy']
+        },
+        {
+          id: 7,
+          before: 'The decor is a bit ',
+          after: '. It needs modernising.',
+          accepted: ['old-fashioned']
+        }
+      ];
+
+      let lastFocusedInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      function makeInputField(exName, itemId, placeholderText, widthClass) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.dataset.ex = exName;
+        inp.dataset.id = String(itemId);
+        inp.className = `blank-input ${widthClass || 'w-32'}`;
+        inp.placeholder = placeholderText || '...';
+        inp.addEventListener('focus', () => {
+          lastFocusedInput = inp;
+        });
+        inp.addEventListener('input', updateFilledCount);
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      // =========================================================================
+      // 2. RENDERERS FOR ALL 8 EXERCISES
+      // =========================================================================
+      function renderExercise1() {
+        const container = document.getElementById('ex1-container');
+        container.innerHTML = '';
+
+        const lines = [
+          {
+            speaker: 'Woman',
+            parts: ['Good morning. This is the ', makeInputField('ex1', 1, '(1)', 'w-28'), ' agent’s.']
+          },
+          {
+            speaker: 'Max',
+            parts: ['Hello. I’m looking for an ', makeInputField('ex1', 2, '(2)', 'w-32'), ' flat. I’d like to furnish it on my own.']
+          },
+          {
+            speaker: 'Woman',
+            parts: ['That’s fine. How many bedrooms would you like?']
+          },
+          {
+            speaker: 'Max',
+            parts: ['Well, I have two ', makeInputField('ex1', 3, '(3)', 'w-32'), ', so we’d like three bedrooms, please.']
+          },
+          {
+            speaker: 'Woman',
+            parts: ['Would you prefer a ', makeInputField('ex1', 4, '(4)', 'w-28'), '-floor flat?']
+          },
+          {
+            speaker: 'Max',
+            parts: ['We don’t mind what floor it is.']
+          },
+          {
+            speaker: 'Woman',
+            parts: [
+              'Well, I have a nice flat in a quiet ',
+              makeInputField('ex1', 5, '(5)', 'w-32'),
+              ' close to the park. It’s on the first floor. It has a kitchen and ',
+              makeInputField('ex1', 6, '(6)', 'w-28'),
+              ' heating, so it’s nice and warm in winter.'
+            ]
+          },
+          {
+            speaker: 'Max',
+            parts: ['How much is the ', makeInputField('ex1', 7, '(7)', 'w-24'), '?']
+          },
+          {
+            speaker: 'Woman',
+            parts: [
+              'It’s £800 per month. There are ',
+              makeInputField('ex1', 8, '(8)', 'w-28'),
+              ' in the flat at the moment, but they’re leaving at the end of next month.'
+            ]
+          },
+          {
+            speaker: 'Max',
+            parts: ['That sounds good.']
+          },
+          {
+            speaker: 'Woman',
+            parts: [
+              'Right, well, I’ll phone the ',
+              makeInputField('ex1', 9, '(9)', 'w-28'),
+              ' and we’ll ',
+              makeInputField('ex1', 10, '(10)', 'w-28'),
+              ' when you can go and have a look at it.'
+            ]
+          },
+          {
+            speaker: 'Max',
+            parts: ['Thank you very much.']
+          }
+        ];
+
+        lines.forEach((line) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3';
+
+          const badge = document.createElement('span');
+          badge.className =
+            line.speaker === 'Woman'
+              ? 'inline-block w-20 shrink-0 text-xs font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-center'
+              : 'inline-block w-20 shrink-0 text-xs font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-center';
+          badge.textContent = line.speaker;
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'leading-relaxed';
+          line.parts.forEach((p) => textWrap.append(p));
+
+          row.append(badge, textWrap);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        EX2_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          const left = document.createElement('div');
+          left.className = 'text-sm sm:text-base text-slate-800';
+          left.innerHTML = `<strong class="text-indigo-700 mr-1.5">${item.id}.</strong>${item.text}<span class="feedback-slot"></span>`;
+
+          const sel = document.createElement('select');
+          sel.dataset.ex = 'ex2';
+          sel.dataset.id = String(item.id);
+          sel.className = 'match-select shrink-0';
+
+          const def = document.createElement('option');
+          def.value = '';
+          def.textContent = 'Оберіть слово...';
+          sel.appendChild(def);
+
+          EX2_WORDS.forEach((w) => {
+            const opt = document.createElement('option');
+            opt.value = w;
+            opt.textContent = w;
+            sel.appendChild(opt);
+          });
+
+          sel.addEventListener('change', updateFilledCount);
+
+          row.append(left, sel);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise3() {
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        EX3_PAIRS.forEach((pair) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-between gap-2';
+
+          const left = document.createElement('div');
+          left.className = 'text-sm sm:text-base font-semibold text-slate-800';
+          left.innerHTML = `<span class="text-teal-700 mr-1.5">${pair.id}.</span>${pair.verb}<span class="feedback-slot"></span>`;
+
+          const sel = document.createElement('select');
+          sel.dataset.ex = 'ex3';
+          sel.dataset.id = String(pair.id);
+          sel.className = 'match-select';
+
+          const def = document.createElement('option');
+          def.value = '';
+          def.textContent = 'Оберіть...';
+          sel.appendChild(def);
+
+          EX3_NOUNS.forEach((n) => {
+            const opt = document.createElement('option');
+            opt.value = n;
+            opt.textContent = n;
+            sel.appendChild(opt);
+          });
+
+          sel.addEventListener('change', updateFilledCount);
+
+          row.append(left, sel);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise4() {
+        const container = document.getElementById('ex4-container');
+        container.innerHTML = '';
+
+        const p = document.createElement('p');
+        p.append('Are there ‘boy jobs’ and ‘girl jobs’ in the home? Some people seem to think so. During the 2017 election campaign in the United Kingdom, British Prime Minister Theresa May appeared ');
+        p.append(makeInputField('ex4', 1, '(1)', 'w-20'));
+        p.append(' national television with her husband, Philip, and ');
+        p.append(makeInputField('ex4', 2, '(2)', 'w-24'));
+        p.append(' that he did the ‘boy jobs’ and she did the ‘girl jobs’ in their home. This statement got a mixed response. Some people defended the Prime Minister, ');
+        p.append(makeInputField('ex4', 3, '(3)', 'w-28'));
+        p.append(' that a traditional split of who does which jobs makes for a happy marriage. ');
+        p.append(makeInputField('ex4', 4, '(4)', 'w-24'));
+        p.append(' said that ‘heavy’ jobs are more suited to men and lighter jobs to women. But some people ');
+        p.append(makeInputField('ex4', 5, '(5)', 'w-28'));
+        p.append(' the idea that there are male and female roles. In a modern world where men and women both go out to work, there shouldn’t be gender-defined housework roles, argues Alison Smith, a women’s rights campaigner from London. ‘We have moved on from ');
+        p.append(makeInputField('ex4', 6, '(6)', 'w-24'));
+        p.append(' days. Being a woman doesn’t make you a better cook and being a man doesn’t make you better at ');
+        p.append(makeInputField('ex4', 7, '(7)', 'w-24'));
+        p.append(' / ');
+        p.append(makeInputField('ex4', 8, '(8)', 'w-24'));
+        p.append(' the bins out,’ Smith says. ‘People should do the jobs they like, and then the other jobs, the ones no one ');
+        p.append(makeInputField('ex4', 9, '(9)', 'w-24'));
+        p.append(' well, people should do them together. That is ');
+        p.append(makeInputField('ex4', 10, '(10)', 'w-24'));
+        p.append(' makes for a successful, modern marriage.’');
+
+        container.appendChild(p);
+      }
+
+      function attachWordBank(containerId, words, exName) {
+        const bank = document.getElementById(containerId);
+        bank.innerHTML = '';
+
+        words.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.className = 'word-chip px-3 py-1 rounded-lg bg-white border border-slate-300 text-sm font-medium text-slate-800 shadow-2xs cursor-pointer';
+          btn.addEventListener('click', () => {
+            let target = null;
+            if (lastFocusedInput && lastFocusedInput.dataset.ex === exName) {
+              target = lastFocusedInput;
+            } else {
+              const inputs = Array.from(document.querySelectorAll(`input[data-ex="${exName}"]`));
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+            if (target) {
+              target.value = word;
+              target.focus();
+              lastFocusedInput = target;
+              updateFilledCount();
+            }
+          });
+          bank.appendChild(btn);
+        });
+      }
+
+      function renderExercise5() {
+        attachWordBank('ex5-wordbank', EX5_WORD_BANK, 'ex5');
+        const container = document.getElementById('ex5-container');
+        container.innerHTML = '';
+
+        const msg1 = document.createElement('div');
+        msg1.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2';
+        msg1.innerHTML = '<div class="text-xs font-bold uppercase text-purple-700">Message 1</div>';
+        const m1p = document.createElement('p');
+        m1p.append('Just seen a ');
+        m1p.append(makeInputField('ex5', 1, '(1)', 'w-28'));
+        m1p.append(' in town. Can you come over and look at it again with me? Small but cosy! And ');
+        m1p.append(makeInputField('ex5', 2, '(2)', 'w-24'));
+        m1p.append(' to the Old Town.');
+        msg1.appendChild(m1p);
+
+        const msg2 = document.createElement('div');
+        msg2.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2';
+        msg2.innerHTML = '<div class="text-xs font-bold uppercase text-purple-700">Message 2</div>';
+        const m2p = document.createElement('p');
+        m2p.append('Dan’s moved out of the centre of town to the ');
+        m2p.append(makeInputField('ex5', 3, '(3)', 'w-24'));
+        m2p.append('. He’s got an ');
+        m2p.append(makeInputField('ex5', 4, '(4)', 'w-24'));
+        m2p.append(' of a terrace in Keane’s Road. It’s just down from the shops. Looks like a nice ');
+        m2p.append(makeInputField('ex5', 5, '(5)', 'w-32'));
+        m2p.append(' – no vandals or too much noise! Party there on Saturday. Can you come?');
+        msg2.appendChild(m2p);
+
+        const msg3 = document.createElement('div');
+        msg3.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2';
+        msg3.innerHTML = '<div class="text-xs font-bold uppercase text-purple-700">Message 3</div>';
+        const m3p = document.createElement('p');
+        m3p.append('You know that big old country house on the ');
+        m3p.append(makeInputField('ex5', 6, '(6)', 'w-24'));
+        m3p.append(' of Newbury? They’ve ');
+        m3p.append(makeInputField('ex5', 7, '(7)', 'w-28'));
+        m3p.append(' it into flats and I’ve got a ');
+        m3p.append(makeInputField('ex5', 8, '(8)', 'w-28'));
+        m3p.append(' one! The ');
+        m3p.append(makeInputField('ex5', 9, '(9)', 'w-24'));
+        m3p.append(' is brilliant! My flat ');
+        m3p.append(makeInputField('ex5', 10, '(10)', 'w-28'));
+        m3p.append(' the gardens and river. Come round for a visit.');
+        msg3.appendChild(m3p);
+
+        const msg4 = document.createElement('div');
+        msg4.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2';
+        msg4.innerHTML = '<div class="text-xs font-bold uppercase text-purple-700">Message 4</div>';
+        const m4p = document.createElement('p');
+        m4p.append('Gran’s finally moved into a ');
+        m4p.append(makeInputField('ex5', 11, '(11)', 'w-32'));
+        m4p.append('. She needs looking after all the time. But it’s really nice. Her room’s on the second floor but there’s a ');
+        m4p.append(makeInputField('ex5', 12, '(12)', 'w-24'));
+        m4p.append(' for all the ');
+        m4p.append(makeInputField('ex5', 13, '(13)', 'w-28'));
+        m4p.append('. It’s in a ');
+        m4p.append(makeInputField('ex5', 14, '(14)', 'w-24'));
+        m4p.append(' area just outside a small village. Let’s go and visit her tomorrow.');
+        msg4.appendChild(m4p);
+
+        container.append(msg1, msg2, msg3, msg4);
+      }
+
+      function renderExercise6() {
+        const container = document.getElementById('ex6-container');
+        container.innerHTML = '';
+
+        EX6_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          row.dataset.q = String(item.id);
+
+          const sent = document.createElement('div');
+          sent.className = 'text-sm sm:text-base text-slate-800';
+          sent.innerHTML = `<strong class="text-rose-700 mr-1.5">${item.id}.</strong>${item.prefix}<span class="font-bold text-slate-400">[ ... ]</span>${item.suffix}<span class="feedback-slot"></span>`;
+
+          const btnsWrap = document.createElement('div');
+          btnsWrap.className = 'flex flex-wrap gap-2 shrink-0';
+
+          item.words.forEach((w) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(item.id);
+            btn.dataset.word = w;
+            btn.textContent = w;
+            btn.className = 'odd-btn px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-rose-400 transition cursor-pointer';
+            btn.addEventListener('click', () => {
+              btnsWrap.querySelectorAll('.odd-btn').forEach((b) => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateFilledCount();
+            });
+            btnsWrap.appendChild(btn);
+          });
+
+          row.append(sent, btnsWrap);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise7() {
+        const container = document.getElementById('ex7-container');
+        container.innerHTML = '';
+
+        EX7_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-wrap items-center gap-y-2';
+          row.dataset.q = String(item.id);
+
+          const num = document.createElement('strong');
+          num.className = 'text-cyan-700 mr-1.5';
+          num.textContent = `${item.id}.`;
+
+          const pillsWrap = document.createElement('span');
+          pillsWrap.className = 'inline-flex flex-wrap items-center gap-1.5 mx-1 align-middle';
+
+          item.options.forEach((opt) => {
+            const lbl = document.createElement('label');
+            lbl.className = 'choice-pill cursor-pointer select-none';
+            lbl.dataset.q = String(item.id);
+            lbl.dataset.val = opt;
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `ex7_q${item.id}`;
+            radio.value = opt;
+            radio.className = 'sr-only';
+            radio.addEventListener('change', updateFilledCount);
+
+            const span = document.createElement('span');
+            span.className = 'inline-block px-2.5 py-0.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-800 hover:border-cyan-500 transition';
+            span.textContent = opt;
+
+            lbl.append(radio, span);
+            pillsWrap.appendChild(lbl);
+          });
+
+          const fb = document.createElement('span');
+          fb.className = 'feedback-slot';
+
+          row.append(num, item.before, pillsWrap, item.after, fb);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise8() {
+        attachWordBank('ex8-wordbank', EX8_WORD_BANK, 'ex8');
+        const container = document.getElementById('ex8-container');
+        container.innerHTML = '';
+
+        EX8_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 leading-relaxed';
+
+          const num = document.createElement('strong');
+          num.className = 'text-emerald-700 mr-1.5';
+          num.textContent = `${item.id}.`;
+
+          const inp = makeInputField('ex8', item.id, 'adjective...', 'w-36');
+
+          row.append(num, item.before, inp, item.after);
+          container.appendChild(row);
+        });
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & BREAKDOWN (NO ANSWERS REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        document.querySelectorAll('select.match-select').forEach((sel) => {
+          if (sel.value) filled += 1;
+        });
+
+        EX6_ITEMS.forEach((item) => {
+          if (document.querySelector(`.odd-btn[data-q="${item.id}"].selected`)) filled += 1;
+        });
+
+        EX7_ITEMS.forEach((item) => {
+          if (document.querySelector(`input[name="ex7_q${item.id}"]:checked`)) filled += 1;
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('.blank-input, .match-select').forEach((el) => {
+          el.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.choice-pill').forEach((pill) => {
+          pill.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.odd-btn').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1 (10 pts)
+        let ex1Score = 0;
+        Object.entries(EX1_GAPS).forEach(([id, acceptedList]) => {
+          const inp = document.querySelector(`input[data-ex="ex1"][data-id="${id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && acceptedList.some((ans) => normalize(ans) === norm);
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex1Score += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 2. Exercise 2 (6 pts)
+        let ex2Score = 0;
+        EX2_ITEMS.forEach((item) => {
+          const sel = document.querySelector(`select[data-ex="ex2"][data-id="${item.id}"]`);
+          const row = sel ? sel.closest('.flex-col') : null;
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+          const val = sel ? sel.value : '';
+          const isRight = val !== '' && val === item.answer;
+          if (sel) sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex2Score += 1;
+          setBadge(slot, isRight, val === '');
+        });
+
+        // 3. Exercise 3 (10 pts)
+        let ex3Score = 0;
+        EX3_PAIRS.forEach((pair) => {
+          const sel = document.querySelector(`select[data-ex="ex3"][data-id="${pair.id}"]`);
+          const row = sel ? sel.closest('.flex') : null;
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+          const val = sel ? sel.value : '';
+          const isRight = val !== '' && val === pair.answer;
+          if (sel) sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex3Score += 1;
+          setBadge(slot, isRight, val === '');
+        });
+
+        // 4. Exercise 4 (10 pts)
+        let ex4Score = 0;
+        Object.entries(EX4_GAPS).forEach(([id, acceptedList]) => {
+          const inp = document.querySelector(`input[data-ex="ex4"][data-id="${id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && acceptedList.some((ans) => normalize(ans) === norm);
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex4Score += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 5. Exercise 5 (14 pts)
+        let ex5Score = 0;
+        Object.entries(EX5_GAPS).forEach(([id, acceptedList]) => {
+          const inp = document.querySelector(`input[data-ex="ex5"][data-id="${id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && acceptedList.some((ans) => normalize(ans) === norm);
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex5Score += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 6. Exercise 6 (7 pts)
+        let ex6Score = 0;
+        EX6_ITEMS.forEach((item) => {
+          const selBtn = document.querySelector(`.odd-btn[data-q="${item.id}"].selected`);
+          const chosen = selBtn ? selBtn.dataset.word : null;
+          const isRight = chosen === item.wrongAnswer;
+          const row = document.querySelector(`#ex6-container > div[data-q="${item.id}"]`);
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+          if (selBtn) {
+            selBtn.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+          if (isRight) ex6Score += 1;
+          setBadge(slot, isRight, !chosen);
+        });
+
+        // 7. Exercise 7 (8 pts)
+        let ex7Score = 0;
+        EX7_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="ex7_q${item.id}"]:checked`);
+          const val = checked ? checked.value : null;
+          const isRight = val === item.answer;
+          const pills = document.querySelectorAll(`.choice-pill[data-q="${item.id}"]`);
+          const row = document.querySelector(`#ex7-container > div[data-q="${item.id}"]`);
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+          pills.forEach((pill) => {
+            if (val === pill.dataset.val) {
+              pill.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+            }
+          });
+          if (isRight) ex7Score += 1;
+          setBadge(slot, isRight, !val);
+        });
+
+        // 8. Exercise 8 (7 pts)
+        let ex8Score = 0;
+        EX8_ITEMS.forEach((item) => {
+          const inp = document.querySelector(`input[data-ex="ex8"][data-id="${item.id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && item.accepted.some((ans) => normalize(ans) === norm);
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'incorrect'.replace('incorrect', 'is-wrong'));
+          if (isRight) ex8Score += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: Estate Agent', earned: ex1Score, max: 10 },
+          { title: 'Вправа 2: Definitions (1–6)', earned: ex2Score, max: 6 },
+          { title: 'Вправа 3: Collocations (A–B)', earned: ex3Score, max: 10 },
+          { title: 'Вправа 4: Gender Roles', earned: ex4Score, max: 10 },
+          { title: 'Вправа 5: Text Messages', earned: ex5Score, max: 14 },
+          { title: 'Вправа 6: Odd Word Out', earned: ex6Score, max: 7 },
+          { title: 'Вправа 7: Adjectives Choice', earned: ex7Score, max: 8 },
+          { title: 'Вправа 8: Adjectives Box', earned: ex8Score, max: 7 }
+        ];
+
+        const totalEarned = breakdown.reduce((s, b) => s + b.earned, 0);
+        const totalMax = breakdown.reduce((s, b) => s + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        showResults(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function showResults(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+
+        let comment = 'Чудовий результат! Ви чудово опрацювали лексику на тему «House & Home».';
+        if (pct < 50) {
+          comment = 'Варто ще раз переглянути слова та вирази вправи і спробувати виконати завдання уважніше.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Перегляньте позначені фрагменти та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('select.match-select').forEach((sel) => {
+          sel.value = '';
+        });
+        document.querySelectorAll('input[type="radio"]').forEach((r) => {
+          r.checked = false;
+        });
+        document.querySelectorAll('.odd-btn').forEach((b) => {
+          b.classList.remove('selected');
+        });
+        clearFeedback();
+        lastFocusedInput = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+        renderExercise3();
+        renderExercise4();
+        renderExercise5();
+        renderExercise6();
+        renderExercise7();
+        renderExercise8();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>education h-w 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .blank-input {
+      display: inline-block;
+      min-width: 7.5rem;
+      max-width: 100%;
+      padding: 0.2rem 0.6rem;
+      margin: 0 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    .choice-pill input:checked + span {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .choice-pill.graded-correct input:checked + span,
+    .choice-pill.graded-correct span {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .choice-pill.graded-wrong input:checked + span {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .mcq-option.selected {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .mcq-option.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .mcq-option.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            🎓
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            education h-w 1
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови • Максимум: <strong id="max-score-label" class="text-slate-700">55 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / <span id="filled-total">55</span>
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: Busy tonight chat (13 items)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Busy tonight — Оберіть правильне слово в діалозі
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть один із двох запропонованих варіантів у кожному пункті (1–13).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          13 балів
+        </span>
+      </div>
+
+      <div id="ex1-container" class="mt-6 space-y-5 text-slate-800 text-base">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: Head teacher's MEMO (10 items)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Head teacher’s MEMO — Attendance and discipline
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильний варіант у кожному фрагменті службової записки (1–10).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-600 space-y-1">
+        <div><strong class="text-slate-800">From:</strong> Head teacher’s office</div>
+        <div><strong class="text-slate-800">To:</strong> All teaching staff</div>
+        <div><strong class="text-slate-800">Subject:</strong> attendance and discipline</div>
+        <div><strong class="text-slate-800">Date:</strong> 15th March 2014</div>
+      </div>
+
+      <div id="ex2-container" class="mt-5 text-slate-800 text-base leading-relaxed">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3: A nightmare day blog entry (12 gaps)
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            A nightmare day — Заповніть пропуски у щоденнику
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Впишіть пропущені слова (1–12) або скористайтеся підказками з банку слів.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          12 балів
+        </span>
+      </div>
+
+      <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          Підказки зі шкільної лексики (клікніть, щоб підставити в активне поле)
+        </div>
+        <div id="ex3-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="ex3-container" class="mt-5 text-slate-800 text-base leading-loose">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 4: Word bank gap-fill (15 blanks across 8 items)
+    ========================================================== -->
+    <section aria-labelledby="ex4-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 4
+          </span>
+          <h2 id="ex4-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Word Bank Gap-Fill — Заповніть пропуски словами з рамки
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Використайте слова з банку в потрібній формі (15 пропусків у 8 реченнях).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          15 балів
+        </span>
+      </div>
+
+      <div class="mt-4 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">
+          Word bank
+        </div>
+        <div id="ex4-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="ex4-container" class="mt-5 space-y-4 text-slate-800 text-base">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 5: Preparing for the Future (Items 6–10, 5 points)
+    ========================================================== -->
+    <section aria-labelledby="ex5-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 5
+          </span>
+          <h2 id="ex5-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Preparing for the Future — Multiple Choice (6–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте текст та оберіть правильний варіант (A, B, C або D) для кожного пропуску (6–10).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          5 балів
+        </span>
+      </div>
+
+      <article class="mt-5 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+        <p>
+          It’s the end of the school year and the exam period is on the way. Undoubtedly, exams
+          <strong class="text-purple-700">(6)</strong> __________ pressure on both students and parents alike. Most parents would like to see their children succeed academically and end up settled in a rewarding job that leaves them
+          <strong class="text-purple-700">(7)</strong> __________ well off. However, child psychologists stress that, while students should aim high, they should also have a(n)
+          <strong class="text-purple-700">(8)</strong> __________ of other options so that they have better chances of succeeding.
+        </p>
+        <p>
+          On the whole, there are many practical things that parents can do that may prove invaluable to their children. Apart from being people their children can turn to, parents can plan a reasonable schedule that both they and their children
+          <strong class="text-purple-700">(9)</strong> __________ on. According to psychologists’
+          <strong class="text-purple-700">(10)</strong> __________, this schedule should include three proper meals a day, some exercise and no more than eight hours of studying. Finally, before each exam, parents need to reassure their children that everything will be fine, whatever the result.
+        </p>
+      </article>
+
+      <div id="ex5-container" class="mt-5 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET BAR
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання вправ?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити», щоб підрахувати загальний бал, відсоток та побачити розбивку по кожній вправі.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «education h-w 1»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 55</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXERCISE DATA & ANSWER KEYS (Total = 13 + 10 + 12 + 15 + 5 = 55 pts)
+      // =========================================================================
+
+      // Exercise 1: Busy tonight chat (13 items)
+      const EX1_ITEMS = [
+        { id: 1, options: ['revising', 'memorising'], answer: 'revising' },
+        { id: 2, options: ['pass', 'take'], answer: 'take' },
+        { id: 3, options: ['coursework', 'course studies'], answer: 'coursework' },
+        { id: 4, options: ['gets', 'goes'], answer: 'goes' },
+        { id: 5, options: ['grade', 'letter'], answer: 'grade' },
+        { id: 6, options: ['year', 'week'], answer: 'week' },
+        { id: 7, options: ['stuff', 'cram'], answer: 'cram' },
+        { id: 8, options: ['cheated', 'copied'], answer: 'copied' },
+        { id: 9, options: ['kept', 'caught'], answer: 'caught' },
+        { id: 10, options: ['mock', 'false'], answer: 'mock' },
+        { id: 11, options: ['memorising', 'repeating'], answer: 'memorising' },
+        { id: 12, options: ['pass', 'succeed'], answer: 'pass' },
+        { id: 13, options: ['before', 'past'], answer: 'past' }
+      ];
+
+      // Exercise 2: Head teacher's MEMO (10 items)
+      const EX2_ITEMS = [
+        { id: 1, options: ['losing', 'cutting'], answer: 'cutting' },
+        { id: 2, options: ['times', 'periods'], answer: 'periods' },
+        { id: 3, options: ['attendance', 'arrivals'], answer: 'attendance' },
+        { id: 4, options: ['writing', 'taking'], answer: 'taking' },
+        { id: 5, options: ['regularity', 'punctuality'], answer: 'punctuality' },
+        { id: 6, options: ['detention', 'confinement'], answer: 'detention' },
+        { id: 7, options: ['raised', 'touched'], answer: 'raised' },
+        { id: 8, options: ['own-', 'self-discipline'], answer: 'self-discipline' },
+        { id: 9, options: ['forging', 'creating'], answer: 'forging' },
+        { id: 10, options: ['time', 'periods'], answer: 'time' }
+      ];
+
+      // Exercise 3: A nightmare day blog entry (12 gaps)
+      const EX3_WORD_BANK = [
+        'timetable', 'schedule', 'bell', 'away', 'absent',
+        'homework', 'essay', 'project', 'test', 'dictation',
+        'packed', 'hour', 'kit', 'sick', 'concentrate', 'focus', 'term'
+      ];
+
+      const EX3_GAPS = {
+        1: ['timetable', 'schedule'],
+        2: ['bell'],
+        3: ['away', 'absent'],
+        4: ['homework', 'work', 'project', 'assignment'],
+        5: ['homework', 'essay', 'project', 'work'],
+        6: ['test', 'dictation', 'quiz', 'spelling test'],
+        7: ['packed'],
+        8: ['hour', 'break', 'time'],
+        9: ['kit'],
+        10: ['sick'],
+        11: ['concentrate', 'focus'],
+        12: ['term']
+      };
+
+      // Exercise 4: Word bank gap-fill (15 blanks across 8 items)
+      const EX4_WORD_BANK = [
+        'play', 'give (x2)', 'suspend', 'make', 'do', 'check',
+        'work (x2)', 'hand', 'catch', 'take', 'report', 'write', 'miss'
+      ];
+
+      const EX4_SENTENCES = [
+        {
+          id: 1,
+          segments: [
+            'Remember to ',
+            { blankId: '4_1', accepted: ['check'] },
+            ' your work before you ',
+            { blankId: '4_2', accepted: ['hand'] },
+            ' it in.'
+          ]
+        },
+        {
+          id: 2,
+          segments: [
+            'When you’re ',
+            { blankId: '4_3', accepted: ['working'] },
+            ' on a project, you should ',
+            { blankId: '4_4', accepted: ['do'] },
+            ' some research online.'
+          ]
+        },
+        {
+          id: 3,
+          segments: [
+            'You’ll ',
+            { blankId: '4_5', accepted: ['give'] },
+            ' a talk on new technology, then I’d like you to ',
+            { blankId: '4_6', accepted: ['write'] },
+            ' a paragraph about it.'
+          ]
+        },
+        {
+          id: 4,
+          segments: [
+            'If you ',
+            { blankId: '4_7', accepted: ['miss'] },
+            ' a lot of lessons, you’ll be ',
+            { blankId: '4_8', accepted: ['reported'] },
+            ' to the head teacher.'
+          ]
+        },
+        {
+          id: 5,
+          segments: [
+            'Remember to ',
+            { blankId: '4_9', accepted: ['take'] },
+            ' notes in the lecture because you’ll have to ',
+            { blankId: '4_10', accepted: ['give'] },
+            ' a presentation to the class next week.'
+          ]
+        },
+        {
+          id: 6,
+          segments: [
+            'You won’t ',
+            { blankId: '4_11', accepted: ['make'] },
+            ' so many mistakes if you ',
+            { blankId: '4_12', accepted: ['work'] },
+            ' in pairs.'
+          ]
+        },
+        {
+          id: 7,
+          segments: [
+            'If I ',
+            { blankId: '4_13', accepted: ['catch'] },
+            ' anyone bullying, the person responsible will be ',
+            { blankId: '4_14', accepted: ['suspended'] },
+            '.'
+          ]
+        },
+        {
+          id: 8,
+          segments: [
+            'My dad says he ',
+            { blankId: '4_15', accepted: ['played'] },
+            ' truant a lot when he was young, but now he regrets it!'
+          ]
+        }
+      ];
+
+      // Exercise 5: Preparing for the Future (items 6–10, 5 points)
+      const EX5_ITEMS = [
+        {
+          id: 6,
+          prompt: '6. Undoubtedly, exams ______ pressure on both students and parents alike.',
+          options: [
+            { key: 'A', label: 'A. force' },
+            { key: 'B', label: 'B. set' },
+            { key: 'C', label: 'C. bring' },
+            { key: 'D', label: 'D. put' }
+          ],
+          answer: 'D'
+        },
+        {
+          id: 7,
+          prompt: '7. ...settled in a rewarding job that leaves them ______ well off.',
+          options: [
+            { key: 'A', label: 'A. richly' },
+            { key: 'B', label: 'B. professionally' },
+            { key: 'C', label: 'C. financially' },
+            { key: 'D', label: 'D. valuably' }
+          ],
+          answer: 'C'
+        },
+        {
+          id: 8,
+          prompt: '8. ...they should also have a(n) ______ of other options so that they have better chances of succeeding.',
+          options: [
+            { key: 'A', label: 'A. amount' },
+            { key: 'B', label: 'B. sum' },
+            { key: 'C', label: 'C. variety' },
+            { key: 'D', label: 'D. selection' }
+          ],
+          answer: 'C'
+        },
+        {
+          id: 9,
+          prompt: '9. ...parents can plan a reasonable schedule that both they and their children ______ on.',
+          options: [
+            { key: 'A', label: 'A. agree' },
+            { key: 'B', label: 'B. accept' },
+            { key: 'C', label: 'C. approve' },
+            { key: 'D', label: 'D. confirm' }
+          ],
+          answer: 'A'
+        },
+        {
+          id: 10,
+          prompt: '10. According to psychologists’ ______, this schedule should include three proper meals a day...',
+          options: [
+            { key: 'A', label: 'A. clues' },
+            { key: 'B', label: 'B. advice' },
+            { key: 'C', label: 'C. announcements' },
+            { key: 'D', label: 'D. information' }
+          ],
+          answer: 'B'
+        }
+      ];
+
+      let lastFocusedInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. RENDERERS
+      // =========================================================================
+      function createInlineChoiceGroup(groupName, qId, options) {
+        const wrapper = document.createElement('span');
+        wrapper.className = 'inline-flex flex-wrap items-center gap-1.5 mx-0.5 align-middle';
+        wrapper.dataset.group = groupName;
+        wrapper.dataset.q = qId;
+
+        options.forEach((opt) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'choice-pill cursor-pointer select-none';
+          lbl.dataset.group = groupName;
+          lbl.dataset.q = qId;
+          lbl.dataset.val = opt;
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `${groupName}_${qId}`;
+          radio.value = opt;
+          radio.className = 'sr-only';
+          radio.addEventListener('change', updateFilledCount);
+
+          const span = document.createElement('span');
+          span.className = 'inline-block px-2.5 py-0.5 rounded-lg border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 hover:border-blue-400 transition';
+          span.textContent = opt;
+
+          lbl.appendChild(radio);
+          lbl.appendChild(span);
+          wrapper.appendChild(lbl);
+        });
+
+        const badge = document.createElement('span');
+        badge.className = 'feedback-slot';
+        wrapper.appendChild(badge);
+
+        return wrapper;
+      }
+
+      function renderExercise1() {
+        const container = document.getElementById('ex1-container');
+        container.innerHTML = '';
+
+        const p1 = document.createElement('p');
+        p1.className = 'p-4 rounded-xl bg-blue-50/50 border border-blue-100 leading-loose';
+        p1.append('Hi Eva - sorry I can’t come round tonight but I’m ');
+        p1.append(createInlineChoiceGroup('ex1', 1, EX1_ITEMS[0].options));
+        p1.append(' for a maths test tomorrow. We have to ');
+        p1.append(createInlineChoiceGroup('ex1', 2, EX1_ITEMS[1].options));
+        p1.append(' a test every Tuesday! It’s all part of our ');
+        p1.append(createInlineChoiceGroup('ex1', 3, EX1_ITEMS[2].options));
+        p1.append(' and it ');
+        p1.append(createInlineChoiceGroup('ex1', 4, EX1_ITEMS[3].options));
+        p1.append(' towards our final ');
+        p1.append(createInlineChoiceGroup('ex1', 5, EX1_ITEMS[4].options));
+        p1.append('. I much prefer end-of-term ');
+        p1.append(createInlineChoiceGroup('ex1', 6, EX1_ITEMS[5].options));
+        p1.append(' exams. It’s easier to ');
+        p1.append(createInlineChoiceGroup('ex1', 7, EX1_ITEMS[6].options));
+        p1.append(' for the last few days. Can you imagine that in last week’s test Marco ');
+        p1.append(createInlineChoiceGroup('ex1', 8, EX1_ITEMS[7].options));
+        p1.append(' my answers and got ');
+        p1.append(createInlineChoiceGroup('ex1', 9, EX1_ITEMS[8].options));
+        p1.append(' by the teacher!');
+
+        const p2 = document.createElement('p');
+        p2.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/80 leading-loose';
+        p2.append('Naughty Marco! That’s OK. I’ve got my ');
+        p2.append(createInlineChoiceGroup('ex1', 10, EX1_ITEMS[9].options));
+        p2.append(' exams next week, so I’m busy ');
+        p2.append(createInlineChoiceGroup('ex1', 11, EX1_ITEMS[10].options));
+        p2.append(' loads of information for those. I hope I ');
+        p2.append(createInlineChoiceGroup('ex1', 12, EX1_ITEMS[11].options));
+        p2.append(' them. We did some ');
+        p2.append(createInlineChoiceGroup('ex1', 13, EX1_ITEMS[12].options));
+        p2.append(' papers in class last week and I did terribly. Not long before the real thing now. That will be you next year! Good luck in your test - see you at the weekend!');
+
+        container.appendChild(p1);
+        container.appendChild(p2);
+      }
+
+      function renderExercise2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        const p = document.createElement('p');
+        p.append('There have been some problems at school recently. A number of students have been ');
+        p.append(createInlineChoiceGroup('ex2', 1, EX2_ITEMS[0].options));
+        p.append(' classes and have been seen in the town centre during school time. As you know, this is not even permitted during free ');
+        p.append(createInlineChoiceGroup('ex2', 2, EX2_ITEMS[1].options));
+        p.append('. Regular ');
+        p.append(createInlineChoiceGroup('ex2', 3, EX2_ITEMS[2].options));
+        p.append(' is vital for a student’s progress, therefore you are reminded of the importance of ');
+        p.append(createInlineChoiceGroup('ex2', 4, EX2_ITEMS[3].options));
+        p.append(' the register regularly. This not only identifies absentees but flags up general ');
+        p.append(createInlineChoiceGroup('ex2', 5, EX2_ITEMS[4].options));
+        p.append(' issues. Students who are continually late will be put in ');
+        p.append(createInlineChoiceGroup('ex2', 6, EX2_ITEMS[5].options));
+        p.append('. Such problems should also be ');
+        p.append(createInlineChoiceGroup('ex2', 7, EX2_ITEMS[6].options));
+        p.append(' in any tutorials you have with your students as it is important for our students to develop ');
+        p.append(createInlineChoiceGroup('ex2', 8, EX2_ITEMS[7].options));
+        p.append(' at this stage. Please remind them that the first lesson of the day is compulsory and not optional. Another issue we need to be aware of is that students are increasingly ');
+        p.append(createInlineChoiceGroup('ex2', 9, EX2_ITEMS[8].options));
+        p.append(' sick notes to get out of sports activities or to be allowed to take ');
+        p.append(createInlineChoiceGroup('ex2', 10, EX2_ITEMS[9].options));
+        p.append(' off school or fake doctor’s appointments. Please be vigilant.');
+
+        container.appendChild(p);
+      }
+
+      function renderWordBank(containerId, words, exName) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        words.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.className = 'word-chip px-3 py-1 rounded-lg bg-white border border-slate-300 text-sm font-medium text-slate-800 shadow-2xs cursor-pointer';
+          btn.addEventListener('click', () => {
+            // Strip count annotation like "(x2)" when inserting into an input
+            const cleanWord = word.replace(/\s*\(x\d+\)$/i, '');
+            let target = null;
+            if (lastFocusedInput && lastFocusedInput.dataset.ex === exName) {
+              target = lastFocusedInput;
+            } else {
+              const inputs = Array.from(document.querySelectorAll(`input[data-ex="${exName}"]`));
+              target = inputs.find((inp) => !inp.value.trim()) || inputs[0];
+            }
+            if (target) {
+              target.value = cleanWord;
+              target.focus();
+              lastFocusedInput = target;
+              updateFilledCount();
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function makeBlankSpan(exName, blankId, placeholderText) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.dataset.ex = exName;
+        inp.dataset.blank = blankId;
+        inp.className = 'blank-input w-32';
+        inp.placeholder = placeholderText || 'word...';
+        inp.addEventListener('focus', () => {
+          lastFocusedInput = inp;
+        });
+        inp.addEventListener('input', updateFilledCount);
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.appendChild(inp);
+        wrap.appendChild(fb);
+        return wrap;
+      }
+
+      function renderExercise3() {
+        renderWordBank('ex3-wordbank', EX3_WORD_BANK, 'ex3');
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        const p = document.createElement('p');
+        p.append('A nightmare day today. I hate Monday’s ');
+        p.append(makeBlankSpan('ex3', '1', '(1)'));
+        p.append(' – too many double lessons. I was nearly late again and managed to get to class just as the ');
+        p.append(makeBlankSpan('ex3', '2', '(2)'));
+        p.append(' rang. Mind you, Miss Briars was ');
+        p.append(makeBlankSpan('ex3', '3', '(3)'));
+        p.append(' today, so no one noticed. I had left my ');
+        p.append(makeBlankSpan('ex3', '4', '(4)'));
+        p.append(' at home, so I couldn’t give in my ');
+        p.append(makeBlankSpan('ex3', '5', '(5)'));
+        p.append('. We had an English ');
+        p.append(makeBlankSpan('ex3', '6', '(6)'));
+        p.append(' this morning and I had a mistake in every word! The day got worse. I didn’t have a ');
+        p.append(makeBlankSpan('ex3', '7', '(7)'));
+        p.append(' lunch, so I had to share Terry’s and then I had to spend the whole of the lunch ');
+        p.append(makeBlankSpan('ex3', '8', '(8)'));
+        p.append(' listening to her talking about her boyfriend, Matt. In the afternoon I realised I’d forgotten my PE ');
+        p.append(makeBlankSpan('ex3', '9', '(9)'));
+        p.append(' again! So, I had to write a fake ');
+        p.append(makeBlankSpan('ex3', '10', '(10)'));
+        p.append(' note from my mum to say I was ill and couldn’t do PE. I just can’t ');
+        p.append(makeBlankSpan('ex3', '11', '(11)'));
+        p.append(' in class, either, these days. I think it’s because I’m thinking about our holiday. I shall be so happy when it’s the end of t__m ');
+        p.append(makeBlankSpan('ex3', '12', '(12)'));
+        p.append('!');
+
+        container.appendChild(p);
+      }
+
+      function renderExercise4() {
+        renderWordBank('ex4-wordbank', EX4_WORD_BANK, 'ex4');
+        const container = document.getElementById('ex4-container');
+        container.innerHTML = '';
+
+        EX4_SENTENCES.forEach((sent) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 leading-loose';
+
+          const num = document.createElement('strong');
+          num.className = 'text-amber-700 mr-1.5';
+          num.textContent = `${sent.id}.`;
+          row.appendChild(num);
+
+          sent.segments.forEach((seg) => {
+            if (typeof seg === 'string') {
+              row.append(seg);
+            } else {
+              row.append(makeBlankSpan('ex4', seg.blankId, 'word...'));
+            }
+          });
+
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise5() {
+        const container = document.getElementById('ex5-container');
+        container.innerHTML = '';
+
+        EX5_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-3';
+          card.dataset.q = item.id;
+
+          const topLine = document.createElement('div');
+          topLine.className = 'text-sm sm:text-base font-medium text-slate-800';
+          topLine.innerHTML = `${item.prompt}<span class="feedback-slot"></span>`;
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+
+          item.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = item.id;
+            btn.dataset.key = opt.key;
+            btn.textContent = opt.label;
+            btn.className = 'mcq-option px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-purple-500 text-left transition cursor-pointer';
+            btn.addEventListener('click', () => {
+              optsWrap.querySelectorAll('.mcq-option').forEach((b) => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateFilledCount();
+            });
+            optsWrap.appendChild(btn);
+          });
+
+          card.appendChild(topLine);
+          card.appendChild(optsWrap);
+          container.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 3. COUNTING, GRADING & BREAKDOWN (NO "SHOW ANSWERS" REVEAL)
+      // =========================================================================
+      function getTotalQuestionsCount() {
+        const ex3Count = Object.keys(EX3_GAPS).length;
+        const ex4Count = EX4_SENTENCES.reduce(
+          (sum, s) => sum + s.segments.filter((seg) => typeof seg === 'object').length,
+          0
+        );
+        return EX1_ITEMS.length + EX2_ITEMS.length + ex3Count + ex4Count + EX5_ITEMS.length;
+      }
+
+      function updateFilledCount() {
+        let filled = 0;
+
+        EX1_ITEMS.forEach((item) => {
+          if (document.querySelector(`input[name="ex1_${item.id}"]:checked`)) filled += 1;
+        });
+
+        EX2_ITEMS.forEach((item) => {
+          if (document.querySelector(`input[name="ex2_${item.id}"]:checked`)) filled += 1;
+        });
+
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        EX5_ITEMS.forEach((item) => {
+          if (document.querySelector(`.mcq-option[data-q="${item.id}"].selected`)) filled += 1;
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('.blank-input').forEach((inp) => {
+          inp.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.choice-pill').forEach((pill) => {
+          pill.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.mcq-option').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setFeedbackBadge(slot, isCorrect, isEmpty) {
+        if (!slot) return;
+        if (isCorrect) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1 (13 pts)
+        let ex1Score = 0;
+        EX1_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="ex1_${item.id}"]:checked`);
+          const val = checked ? checked.value : null;
+          const isRight = val === item.answer;
+          const pills = document.querySelectorAll(`.choice-pill[data-group="ex1"][data-q="${item.id}"]`);
+          const groupEl = document.querySelector(`span[data-group="ex1"][data-q="${item.id}"]`);
+          const slot = groupEl ? groupEl.querySelector('.feedback-slot') : null;
+
+          pills.forEach((pill) => {
+            if (val === pill.dataset.val) {
+              pill.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+            }
+          });
+
+          if (isRight) ex1Score += 1;
+          setFeedbackBadge(slot, isRight, !val);
+        });
+
+        // 2. Exercise 2 (10 pts)
+        let ex2Score = 0;
+        EX2_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="ex2_${item.id}"]:checked`);
+          const val = checked ? checked.value : null;
+          const isRight = val === item.answer;
+          const pills = document.querySelectorAll(`.choice-pill[data-group="ex2"][data-q="${item.id}"]`);
+          const groupEl = document.querySelector(`span[data-group="ex2"][data-q="${item.id}"]`);
+          const slot = groupEl ? groupEl.querySelector('.feedback-slot') : null;
+
+          pills.forEach((pill) => {
+            if (val === pill.dataset.val) {
+              pill.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+            }
+          });
+
+          if (isRight) ex2Score += 1;
+          setFeedbackBadge(slot, isRight, !val);
+        });
+
+        // 3. Exercise 3 (12 pts)
+        let ex3Score = 0;
+        Object.entries(EX3_GAPS).forEach(([blankId, acceptedList]) => {
+          const inp = document.querySelector(`input[data-ex="ex3"][data-blank="${blankId}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && acceptedList.some((ans) => normalize(ans) === norm);
+
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex3Score += 1;
+          setFeedbackBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 4. Exercise 4 (15 pts)
+        let ex4Score = 0;
+        EX4_SENTENCES.forEach((sent) => {
+          sent.segments.forEach((seg) => {
+            if (typeof seg === 'object') {
+              const inp = document.querySelector(`input[data-ex="ex4"][data-blank="${seg.blankId}"]`);
+              const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+              const raw = inp ? inp.value.trim() : '';
+              const norm = normalize(raw);
+              const isRight = norm.length > 0 && seg.accepted.some((ans) => normalize(ans) === norm);
+
+              if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+              if (isRight) ex4Score += 1;
+              setFeedbackBadge(slot, isRight, raw.length === 0);
+            }
+          });
+        });
+
+        // 5. Exercise 5 (5 pts)
+        let ex5Score = 0;
+        EX5_ITEMS.forEach((item) => {
+          const selectedBtn = document.querySelector(`.mcq-option[data-q="${item.id}"].selected`);
+          const chosenKey = selectedBtn ? selectedBtn.dataset.key : null;
+          const isRight = chosenKey === item.answer;
+          const card = document.querySelector(`#ex5-container > div[data-q="${item.id}"]`);
+          const slot = card ? card.querySelector('.feedback-slot') : null;
+
+          if (selectedBtn) {
+            selectedBtn.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+
+          if (isRight) ex5Score += 1;
+          setFeedbackBadge(slot, isRight, !chosenKey);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: Busy tonight', earned: ex1Score, max: EX1_ITEMS.length },
+          { title: 'Вправа 2: Head teacher’s MEMO', earned: ex2Score, max: EX2_ITEMS.length },
+          { title: 'Вправа 3: A nightmare day', earned: ex3Score, max: Object.keys(EX3_GAPS).length },
+          { title: 'Вправа 4: Word Bank Gap-Fill', earned: ex4Score, max: 15 },
+          { title: 'Вправа 5: Preparing for the Future', earned: ex5Score, max: EX5_ITEMS.length }
+        ];
+
+        const totalEarned = breakdown.reduce((s, b) => s + b.earned, 0);
+        const totalMax = breakdown.reduce((s, b) => s + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        showResults(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function showResults(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+
+        let comment = 'Відмінна робота! Усі вправи виконано на високому рівні.';
+        if (pct < 50) {
+          comment = 'Варто ще раз переглянути лексику у вправах та спробувати виправити помилки.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Перегляньте позначені фрагменти та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('input[type="radio"]').forEach((r) => {
+          r.checked = false;
+        });
+        document.querySelectorAll('.mcq-option').forEach((b) => {
+          b.classList.remove('selected');
+        });
+        clearFeedback();
+        lastFocusedInput = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+        renderExercise3();
+        renderExercise4();
+        renderExercise5();
+
+        const totalCount = getTotalQuestionsCount();
+        document.getElementById('max-score-label').textContent = `${totalCount} балів`;
+        document.getElementById('filled-total').textContent = totalCount;
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

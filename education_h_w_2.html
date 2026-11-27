@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>education h-w 2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .blank-input {
+      display: inline-block;
+      min-width: 7.2rem;
+      max-width: 100%;
+      padding: 0.2rem 0.6rem;
+      margin: 0 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+
+    .blank-input.prep-input {
+      min-width: 5.5rem;
+      text-align: center;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    .choice-pill input:checked + span {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .choice-pill.graded-correct input:checked + span {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .choice-pill.graded-wrong input:checked + span {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .match-select {
+      padding: 0.45rem 0.7rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.6rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .match-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .match-select.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .match-select.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            📘
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            education h-w 2
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови • Максимум: <strong class="text-slate-700">47 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 47
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити та підрахувати бали
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: Homeschooling — Choose A, B, or C (15 items)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Homeschooling — Choose A, B, or C
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте текст про домашнє навчання та оберіть правильний варіант A, B або C для кожного пропуску (1–15).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          15 балів
+        </span>
+      </div>
+
+      <div id="ex1-container" class="mt-6 space-y-5 text-slate-800 text-base leading-loose">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: Prepositions (10 items)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Prepositions — Complete the sentences
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Доповніть речення прийменниками: <strong>about, for, with, at, of, in</strong>. Можна вписати вручну або натиснути на прийменник.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <div class="mt-4 p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-2">
+          Прийменники (клікніть, щоб підставити в активне поле)
+        </div>
+        <div id="ex2-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="ex2-container" class="mt-5 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3: Words Easily Confused (11 items across 3 banks)
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Words Easily Confused
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Заповніть пропуски словами з відповідних груп у потрібній формі (1–11).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          11 балів
+        </span>
+      </div>
+
+      <div id="ex3-container" class="mt-6 space-y-6 text-slate-800 text-base">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 4: Match 1–5 with a–e (5 items)
+    ========================================================== -->
+    <section aria-labelledby="ex4-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 4
+          </span>
+          <h2 id="ex4-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Match 1–5 with a–e
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            З’єднайте колонки слів (1–5) з відповідним завершенням колокації (a–e).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          5 балів
+        </span>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div id="ex4-rows" class="lg:col-span-2 space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <aside class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5">
+            Варіанти (a–e)
+          </div>
+          <ul class="text-sm text-slate-800 space-y-1.5 font-medium">
+            <li><strong class="text-amber-800">a.</strong> education</li>
+            <li><strong class="text-amber-800">b.</strong> school</li>
+            <li><strong class="text-amber-800">c.</strong> classes</li>
+            <li><strong class="text-amber-800">d.</strong> an exam</li>
+            <li><strong class="text-amber-800">e.</strong> activities</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 5: Match schools 1–6 with definitions a–f (6 items)
+    ========================================================== -->
+    <section aria-labelledby="ex5-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 5
+          </span>
+          <h2 id="ex5-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Match schools with definitions
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Зіставте назви закладів освіти (1–6) з їхніми визначеннями (a–f).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          6 балів
+        </span>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div id="ex5-rows" class="lg:col-span-2 space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <aside class="p-4 rounded-xl bg-purple-50/70 border border-purple-200/80 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-purple-900 mb-1.5">
+            Визначення (a–f)
+          </div>
+          <ul class="text-sm text-slate-800 space-y-2">
+            <li><strong class="text-purple-800">a.</strong> a way of learning in which students study on their own through print correspondence or online</li>
+            <li><strong class="text-purple-800">b.</strong> a place of learning where students study for degrees and where research is done</li>
+            <li><strong class="text-purple-800">c.</strong> a school which provides pupils with free education, paid for by the government</li>
+            <li><strong class="text-purple-800">d.</strong> a school for children aged two to five</li>
+            <li><strong class="text-purple-800">e.</strong> a school which offers vocational education in technical subjects</li>
+            <li><strong class="text-purple-800">f.</strong> a school where students study and live</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET CONTROLS
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Готові перевірити «education h-w 2»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть кнопку нижче, щоб побачити загальний бал, відсоток та розбивку по кожній вправі.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити та підрахувати бали
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «education h-w 2»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 47</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXERCISE DATA & ANSWER KEYS (Total = 15 + 10 + 11 + 5 + 6 = 47 pts)
+      // =========================================================================
+
+      // Exercise 1: Homeschooling (15 items)
+      const EX1_GAPS = {
+        1: { options: ['A. teaching', 'B. learning', 'C. primary'], answer: 'C' },
+        2: { options: ['A. lesson', 'B. education', 'C. institutions'], answer: 'B' },
+        3: { options: ['A. methods', 'B. enrolments', 'C. e-learning'], answer: 'A' },
+        4: { options: ['A. one-to-one', 'B. interpersonal', 'C. one-person'], answer: 'A' },
+        5: { options: ['A. brainstorming', 'B. progress', 'C. concentration'], answer: 'C' },
+        6: { options: ['A. demanding', 'B. curious', 'C. understanding'], answer: 'B' },
+        7: { options: ['A. straight', 'B. natural', 'C. gifted'], answer: 'B' },
+        8: { options: ['A. difficulties', 'B. skills', 'C. requirements'], answer: 'A' },
+        9: { options: ['A. code', 'B. assembly', 'C. timetable'], answer: 'C' },
+        10: { options: ['A. competent', 'B. fair', 'C. demanding'], answer: 'C' },
+        11: { options: ['A. ambitious', 'B. motivated', 'C. fair'], answer: 'B' },
+        12: { options: ['A. lifelong', 'B. vocational', 'C. all-round'], answer: 'C' },
+        13: { options: ['A. postgraduate', 'B. special', 'C. private'], answer: 'C' },
+        14: { options: ['A. extracurricular', 'B. vocational', 'C. first-rate'], answer: 'A' },
+        15: { options: ['A. physical', 'B. interpersonal', 'C. verbal'], answer: 'B' }
+      };
+
+      // Exercise 2: Prepositions (10 items)
+      const EX2_PREPS_BANK = ['about', 'for', 'with', 'at', 'of', 'in'];
+      const EX2_ITEMS = [
+        { id: 1, before: 'Harry is excellent ', after: ' maths.', answer: 'at' },
+        { id: 2, before: 'I’m very fond ', after: ' my neighbour Madge.', answer: 'of' },
+        { id: 3, before: 'Tina is anxious ', after: ' her exams.', answer: 'about' },
+        { id: 4, before: 'Mary is proficient ', after: ' English.', answer: 'in' },
+        { id: 5, before: 'I’m hopeless ', after: ' French.', answer: 'at' },
+        { id: 6, before: 'They are both qualified ', after: ' the job, but James has more experience.', answer: 'for' },
+        { id: 7, before: 'I can’t stay; I’m late ', after: ' my guitar lesson.', answer: 'for' },
+        { id: 8, before: 'I’m worried ', after: ' Henry; he’s not usually this late.', answer: 'about' },
+        { id: 9, before: 'Gertrude is always patient ', after: ' her children.', answer: 'with' },
+        { id: 10, before: 'The children get bored easily ', after: ' their new toys.', answer: 'with' }
+      ];
+
+      // Exercise 3: Words Easily Confused (11 items across 3 banks)
+      const EX3_GROUPS = [
+        {
+          bankLabel: 'Bank A: resit, revise, research',
+          words: ['resit', 'revise', 'research'],
+          items: [
+            { id: 1, before: 'I can’t go out tonight, I’m ', after: ' for my exams.', accepted: ['revising'] },
+            { id: 2, before: 'I failed my physics exam, and now I have to ', after: ' the exam next summer.', accepted: ['resit'] },
+            { id: 3, before: 'We have to ', after: ' the topic before we write about it, so we’ll spend the afternoon in the library.', accepted: ['research'] }
+          ]
+        },
+        {
+          bankLabel: 'Bank B: assignment, attendance, absence, assessment',
+          words: ['assignment', 'attendance', 'absence', 'assessment'],
+          items: [
+            { id: 4, before: '', after: ' of a student’s progress is achieved through a combination of exams, essays and teachers’ reports.', accepted: ['assessment'] },
+            { id: 5, before: 'Lauren’s ', after: ' at school has been very poor lately. She has already missed four days this term.', accepted: ['attendance'] },
+            { id: 6, before: 'Jeremy’s continued ', after: ' from school has been worrying his teachers.', accepted: ['absence'] },
+            { id: 7, before: 'The ', after: ' have to be handed in by the end of the week.', accepted: ['assignments'] }
+          ]
+        },
+        {
+          bankLabel: 'Bank C: cheat, compete, concentrate, cram',
+          words: ['cheat', 'compete', 'concentrate', 'cram'],
+          items: [
+            { id: 8, before: 'I ', after: ' all night for the test and almost didn’t wake up in the morning.', accepted: ['crammed'] },
+            { id: 9, before: 'I’m too tired to ', after: '. I’ll finish writing the essay tomorrow.', accepted: ['concentrate'] },
+            { id: 10, before: 'Lily is ', after: ' in the poetry contest tomorrow.', accepted: ['competing'] },
+            { id: 11, before: 'Abigail has to go and see the head teacher because she was caught ', after: ' in an exam.', accepted: ['cheating'] }
+          ]
+        }
+      ];
+
+      // Exercise 4: Match 1–5 with a–e (5 items)
+      const EX4_ITEMS = [
+        { id: 1, left: 'prepare for, cheat in, retake, cram for', answer: 'd' },
+        { id: 2, left: 'extra, optional', answer: 'e' },
+        { id: 3, left: 'vocational, evening, high, public, secondary', answer: 'b' },
+        { id: 4, left: 'attend, evening, optional', answer: 'c' },
+        { id: 5, left: 'vocational, compulsory, public, primary, secondary, higher', answer: 'a' }
+      ];
+      const EX4_CHOICES = [
+        { val: 'a', label: 'a. education' },
+        { val: 'b', label: 'b. school' },
+        { val: 'c', label: 'c. classes' },
+        { val: 'd', label: 'd. an exam' },
+        { val: 'e', label: 'e. activities' }
+      ];
+
+      // Exercise 5: Match schools 1–6 with definitions a–f (6 items)
+      const EX5_ITEMS = [
+        { id: 1, left: 'boarding school', answer: 'f' },
+        { id: 2, left: 'distance learning', answer: 'a' },
+        { id: 3, left: 'Institute of Technology', answer: 'e' },
+        { id: 4, left: 'state school', answer: 'c' },
+        { id: 5, left: 'university', answer: 'b' },
+        { id: 6, left: 'nursery school', answer: 'd' }
+      ];
+      const EX5_CHOICES = [
+        { val: 'a', label: 'a. ...study on their own through print correspondence or online' },
+        { val: 'b', label: 'b. ...study for degrees and where research is done' },
+        { val: 'c', label: 'c. ...free education, paid for by the government' },
+        { val: 'd', label: 'd. ...children aged two to five' },
+        { val: 'e', label: 'e. ...vocational education in technical subjects' },
+        { val: 'f', label: 'f. ...where students study and live' }
+      ];
+
+      let lastFocusedInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. RENDERERS
+      // =========================================================================
+      function makeEx1Gap(gapNum) {
+        const spec = EX1_GAPS[gapNum];
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex flex-wrap items-center gap-1 mx-0.5 align-middle';
+        wrap.dataset.q = gapNum;
+
+        const badgeNum = document.createElement('strong');
+        badgeNum.className = 'text-blue-700 text-sm';
+        badgeNum.textContent = `(${gapNum})`;
+        wrap.appendChild(badgeNum);
+
+        spec.options.forEach((optText) => {
+          const letter = optText.trim().charAt(0).toUpperCase();
+          const lbl = document.createElement('label');
+          lbl.className = 'choice-pill cursor-pointer select-none';
+          lbl.dataset.q = gapNum;
+          lbl.dataset.letter = letter;
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `ex1_q${gapNum}`;
+          radio.value = letter;
+          radio.className = 'sr-only';
+          radio.addEventListener('change', updateFilledCount);
+
+          const span = document.createElement('span');
+          span.className = 'inline-block px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-xs sm:text-sm font-medium text-slate-800 hover:border-blue-400 transition';
+          span.textContent = optText;
+
+          lbl.appendChild(radio);
+          lbl.appendChild(span);
+          wrap.appendChild(lbl);
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+        wrap.appendChild(fb);
+
+        return wrap;
+      }
+
+      function renderExercise1() {
+        const container = document.getElementById('ex1-container');
+        container.innerHTML = '';
+
+        const p1 = document.createElement('p');
+        p1.append('Some parents choose to teach their children at home, instead of sending them to the local ');
+        p1.append(makeEx1Gap(1));
+        p1.append(' or secondary school. This practice is called homeschooling. There are many different reasons why parents choose this alternative to conventional schooling, ranging from quality of ');
+        p1.append(makeEx1Gap(2));
+        p1.append(' and the distance they live from the school, to problems with school bullies.');
+
+        const p2 = document.createElement('p');
+        p2.append('Homeschooling has many advantages. One of the benefits is that parents can search for and use the most modern teaching ');
+        p2.append(makeEx1Gap(3));
+        p2.append(' and up-to-date material. Another advantage is that a parent is able to give their child ');
+        p2.append(makeEx1Gap(4));
+        p2.append(' tutoring. This means the child gets full attention and the parent will know when the child’s ');
+        p2.append(makeEx1Gap(5));
+        p2.append(' is wavering. If a child is ');
+        p2.append(makeEx1Gap(6));
+        p2.append(' about something, parents can address questions immediately. Also, if a child is a ');
+        p2.append(makeEx1Gap(7));
+        p2.append(' talent at something, it will be obvious immediately, whereas this might get lost in a big class. Likewise, it will be easier to understand and support a child who might have any learning ');
+        p2.append(makeEx1Gap(8));
+        p2.append(' differences. Finally, children don’t have to follow a school ');
+        p2.append(makeEx1Gap(9));
+        p2.append('. Instead, parents can create a weekly schedule that fits their needs and suits the child.');
+
+        const p3 = document.createElement('p');
+        p3.append('There are, of course, challenges to teaching at home and some disadvantages. It will obviously be ');
+        p3.append(makeEx1Gap(10));
+        p3.append(' for the parents, who have to be very organised and also ');
+        p3.append(makeEx1Gap(11));
+        p3.append(' enough to be able to continue if things get difficult. Some parents might not have the necessary abilities to provide a(n) ');
+        p3.append(makeEx1Gap(12));
+        p3.append(' education, so they will have to pay for ');
+        p3.append(makeEx1Gap(13));
+        p3.append(' lessons and ');
+        p3.append(makeEx1Gap(14));
+        p3.append(' activities, which could be expensive. The other main drawback is that children will not have the experience of learning in a group, a setting which teaches children ');
+        p3.append(makeEx1Gap(15));
+        p3.append(' skills for later in life, such as cooperating in a working environment.');
+
+        container.appendChild(p1);
+        container.appendChild(p2);
+        container.appendChild(p3);
+      }
+
+      function renderExercise2() {
+        const bank = document.getElementById('ex2-wordbank');
+        bank.innerHTML = '';
+
+        EX2_PREPS_BANK.forEach((prep) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = prep;
+          btn.className = 'word-chip px-3.5 py-1 rounded-lg bg-white border border-indigo-300 text-sm font-semibold text-indigo-900 shadow-2xs cursor-pointer';
+          btn.addEventListener('click', () => {
+            let target = null;
+            if (lastFocusedInput && lastFocusedInput.dataset.ex === 'ex2') {
+              target = lastFocusedInput;
+            } else {
+              const inputs = Array.from(document.querySelectorAll('input[data-ex="ex2"]'));
+              target = inputs.find((inp) => !inp.value.trim()) || inputs[0];
+            }
+            if (target) {
+              target.value = prep;
+              target.focus();
+              lastFocusedInput = target;
+              updateFilledCount();
+            }
+          });
+          bank.appendChild(btn);
+        });
+
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        EX2_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-wrap items-center';
+
+          const num = document.createElement('strong');
+          num.className = 'text-indigo-700 mr-1.5';
+          num.textContent = `${item.id}.`;
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.dataset.ex = 'ex2';
+          inp.dataset.q = item.id;
+          inp.className = 'blank-input prep-input';
+          inp.placeholder = '...';
+          inp.addEventListener('focus', () => {
+            lastFocusedInput = inp;
+          });
+          inp.addEventListener('input', updateFilledCount);
+
+          const fb = document.createElement('span');
+          fb.className = 'feedback-slot';
+
+          row.append(num, item.before, inp, item.after, fb);
+          container.appendChild(row);
+        });
+      }
+
+      function renderExercise3() {
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        EX3_GROUPS.forEach((grp, gIdx) => {
+          const box = document.createElement('div');
+          box.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-4';
+
+          const bankBar = document.createElement('div');
+          bankBar.className = 'flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80';
+
+          const title = document.createElement('div');
+          title.className = 'text-xs font-bold uppercase tracking-wider text-teal-800';
+          title.textContent = grp.bankLabel;
+
+          const chips = document.createElement('div');
+          chips.className = 'flex flex-wrap gap-1.5';
+
+          grp.words.forEach((w) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = w;
+            btn.className = 'word-chip px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-800 cursor-pointer';
+            btn.addEventListener('click', () => {
+              let target = null;
+              if (lastFocusedInput && lastFocusedInput.dataset.groupIdx === String(gIdx)) {
+                target = lastFocusedInput;
+              } else {
+                const groupInputs = Array.from(document.querySelectorAll(`input[data-ex="ex3"][data-group-idx="${gIdx}"]`));
+                target = groupInputs.find((i) => !i.value.trim()) || groupInputs[0];
+              }
+              if (target) {
+                target.value = w;
+                target.focus();
+                lastFocusedInput = target;
+                updateFilledCount();
+              }
+            });
+            chips.appendChild(btn);
+          });
+
+          bankBar.append(title, chips);
+          box.appendChild(bankBar);
+
+          grp.items.forEach((item) => {
+            const line = document.createElement('p');
+            line.className = 'leading-relaxed';
+
+            const num = document.createElement('strong');
+            num.className = 'text-teal-700 mr-1.5';
+            num.textContent = `${item.id}.`;
+
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.dataset.ex = 'ex3';
+            inp.dataset.groupIdx = String(gIdx);
+            inp.dataset.q = item.id;
+            inp.className = 'blank-input w-36';
+            inp.placeholder = 'word...';
+            inp.addEventListener('focus', () => {
+              lastFocusedInput = inp;
+            });
+            inp.addEventListener('input', updateFilledCount);
+
+            const fb = document.createElement('span');
+            fb.className = 'feedback-slot';
+
+            line.append(num, item.before, inp, item.after, fb);
+            box.appendChild(line);
+          });
+
+          container.appendChild(box);
+        });
+      }
+
+      function renderMatchingRows(containerId, items, choices, exPrefix) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+
+        items.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          const leftWrap = document.createElement('div');
+          leftWrap.className = 'text-sm sm:text-base text-slate-800 font-medium';
+          leftWrap.innerHTML = `<strong class="text-slate-900 mr-1.5">${item.id}.</strong>${item.left}<span class="feedback-slot"></span>`;
+
+          const select = document.createElement('select');
+          select.dataset.ex = exPrefix;
+          select.dataset.q = item.id;
+          select.className = 'match-select shrink-0';
+
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = 'Оберіть...';
+          select.appendChild(defOpt);
+
+          choices.forEach((c) => {
+            const o = document.createElement('option');
+            o.value = c.val;
+            o.textContent = c.label;
+            select.appendChild(o);
+          });
+
+          select.addEventListener('change', updateFilledCount);
+
+          row.append(leftWrap, select);
+          container.appendChild(row);
+        });
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & BREAKDOWN (NO ANSWER KEY TEXT REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+
+        Object.keys(EX1_GAPS).forEach((qNum) => {
+          if (document.querySelector(`input[name="ex1_q${qNum}"]:checked`)) filled += 1;
+        });
+
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        document.querySelectorAll('select.match-select').forEach((sel) => {
+          if (sel.value) filled += 1;
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('.blank-input, .match-select').forEach((el) => {
+          el.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.choice-pill').forEach((pill) => {
+          pill.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1 (15 pts)
+        let ex1Score = 0;
+        Object.entries(EX1_GAPS).forEach(([qNum, spec]) => {
+          const checked = document.querySelector(`input[name="ex1_q${qNum}"]:checked`);
+          const chosen = checked ? checked.value : null;
+          const isRight = chosen === spec.answer;
+          const pills = document.querySelectorAll(`.choice-pill[data-q="${qNum}"]`);
+          const wrap = document.querySelector(`span[data-q="${qNum}"]`);
+          const slot = wrap ? wrap.querySelector('.feedback-slot') : null;
+
+          pills.forEach((pill) => {
+            if (chosen === pill.dataset.letter) {
+              pill.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+            }
+          });
+
+          if (isRight) ex1Score += 1;
+          setBadge(slot, isRight, !chosen);
+        });
+
+        // 2. Exercise 2 (10 pts)
+        let ex2Score = 0;
+        EX2_ITEMS.forEach((item) => {
+          const inp = document.querySelector(`input[data-ex="ex2"][data-q="${item.id}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const isRight = raw.length > 0 && normalize(raw) === normalize(item.answer);
+
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex2Score += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 3. Exercise 3 (11 pts)
+        let ex3Score = 0;
+        EX3_GROUPS.forEach((grp) => {
+          grp.items.forEach((item) => {
+            const inp = document.querySelector(`input[data-ex="ex3"][data-q="${item.id}"]`);
+            const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+            const raw = inp ? inp.value.trim() : '';
+            const norm = normalize(raw);
+            const isRight = norm.length > 0 && item.accepted.some((ans) => normalize(ans) === norm);
+
+            if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+            if (isRight) ex3Score += 1;
+            setBadge(slot, isRight, raw.length === 0);
+          });
+        });
+
+        // 4. Exercise 4 (5 pts)
+        let ex4Score = 0;
+        EX4_ITEMS.forEach((item) => {
+          const sel = document.querySelector(`select[data-ex="ex4"][data-q="${item.id}"]`);
+          const slot = sel ? sel.parentElement.querySelector('.feedback-slot') : null;
+          const chosen = sel ? sel.value : '';
+          const isRight = chosen !== '' && chosen === item.answer;
+
+          if (sel) sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex4Score += 1;
+          setBadge(slot, isRight, chosen === '');
+        });
+
+        // 5. Exercise 5 (6 pts)
+        let ex5Score = 0;
+        EX5_ITEMS.forEach((item) => {
+          const sel = document.querySelector(`select[data-ex="ex5"][data-q="${item.id}"]`);
+          const slot = sel ? sel.parentElement.querySelector('.feedback-slot') : null;
+          const chosen = sel ? sel.value : '';
+          const isRight = chosen !== '' && chosen === item.answer;
+
+          if (sel) sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex5Score += 1;
+          setBadge(slot, isRight, chosen === '');
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: Homeschooling (A/B/C)', earned: ex1Score, max: 15 },
+          { title: 'Вправа 2: Prepositions', earned: ex2Score, max: 10 },
+          { title: 'Вправа 3: Words Easily Confused', earned: ex3Score, max: 11 },
+          { title: 'Вправа 4: Match 1–5 with a–e', earned: ex4Score, max: 5 },
+          { title: 'Вправа 5: Schools & Definitions', earned: ex5Score, max: 6 }
+        ];
+
+        const totalEarned = breakdown.reduce((sum, b) => sum + b.earned, 0);
+        const totalMax = breakdown.reduce((sum, b) => sum + b.max, 0);
+        const percent = Math.round((totalEarned / totalMax) * 100);
+
+        renderSummary(totalEarned, totalMax, percent, breakdown);
+      }
+
+      function renderSummary(totalEarned, totalMax, percent, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${percent}%`;
+
+        let comment = 'Чудовий результат! Ви добре впоралися з усіма вправами.';
+        if (percent < 50) {
+          comment = 'Варто ще раз уважно прочитати текст та повторити лексику й прийменники.';
+        } else if (percent < 80) {
+          comment = 'Хороший результат! Перевірте позначені червоним пункти та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((item) => {
+          const itemPct = Math.round((item.earned / item.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${item.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${item.earned} / ${item.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('input[type="radio"]').forEach((r) => {
+          r.checked = false;
+        });
+        document.querySelectorAll('select.match-select').forEach((sel) => {
+          sel.value = '';
+        });
+        clearFeedback();
+        lastFocusedInput = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+        renderExercise3();
+        renderMatchingRows('ex4-rows', EX4_ITEMS, EX4_CHOICES, 'ex4');
+        renderMatchingRows('ex5-rows', EX5_ITEMS, EX5_CHOICES, 'ex5');
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

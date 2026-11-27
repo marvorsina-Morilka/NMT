@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cinema h/w-1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #2563eb;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .person-btn {
+      transition: all 0.15s ease;
+    }
+
+    .person-btn.selected {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .person-btn.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .person-btn.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .mcq-option {
+      transition: all 0.15s ease;
+    }
+
+    .mcq-option.selected {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .mcq-option.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .mcq-option.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            🎬
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            cinema h/w-1
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з читання та аналізу текстів • Максимум: <strong class="text-slate-700">22 бали</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 22
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-10">
+    <!-- =========================================================
+         EXERCISE 1: FILM REVIEWS (14 items, 14 points)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1 • Multiple Matching
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            FILM REVIEWS — Which person... (1–14)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте чотири рецензії на фільми (A–D) та оберіть відповідного автора (A, B, C або D) для кожного запитання 1–14. Деякі варіанти можуть обиратися кілька разів.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          14 балів
+        </span>
+      </div>
+
+      <!-- Full Reading Texts A–D -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+          Тексти рецензій (A–D)
+        </h3>
+        <div id="ex1-reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Questions 1–14 -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+          Запитання 1–14
+        </h3>
+        <div id="ex1-questions-list" class="space-y-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: FILM CRITIC (8 MCQs, 8 points)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2 • Reading Comprehension (A–D)
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            FILM CRITIC — Mark Adams on "The Front Page" (1–8)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте статтю Марка Адамса та оберіть правильний варіант відповіді (A, B, C або D) для кожного з 8 запитань.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          8 балів
+        </span>
+      </div>
+
+      <!-- Full Article Passage -->
+      <article id="ex2-article" class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-slate-800 text-sm sm:text-base leading-relaxed space-y-3.5">
+        <!-- Populated dynamically via JS -->
+      </article>
+
+      <!-- Multiple Choice Questions 1–8 -->
+      <div id="ex2-questions-list" class="space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET BAR
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання «cinema h/w-1»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити результати», щоб побачити загальний бал, відсоток виконання та розбивку по вправах.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «cinema h/w-1»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 22</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <span>Загальний прогрес</span>
+          <span id="overall-progress-label">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown by Exercise -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. READING PASSAGES & ANSWER KEYS (14 + 8 = 22 points total)
+      // =========================================================================
+
+      const EX1_REVIEWS = [
+        {
+          code: 'A',
+          author: 'Ivan',
+          film: "Miller's Crossing",
+          paragraphs: [
+            "Every scene in Miller's Crossing is essential so that all the pieces fall into place in the last shot. But there's actually one very brief earlier scene that off-handedly sets up the entire picture. It seems like a throwaway, a chance encounter, but so much information is packed into this brief exchange that the mind boggles in retrospect. Don't blink or you'll miss it! In this perversely funny, moving and intelligent masterwork, everyone has his or her secret reasons for what they do. But the wisdom of Miller's Crossing is that it understands that the human heart sometimes keeps those reasons a mystery not only from others, but occasionally from itself as well.",
+            "One of the characters, Bernie, has blatantly chosen to violate the rules. Therefore, according to the gangster's code, Bernie deserves to die. However, for personal reasons, permission for this to go ahead is not granted. And that's when the gangsters' warped but precariously maintained moral/ethical structure begins to collapse. Miller's Crossing is an indelible film about betrayal and self-destruction – and perhaps the first great movie of the '90s."
+          ]
+        },
+        {
+          code: 'B',
+          author: 'Gloria',
+          film: 'Pretty Woman',
+          paragraphs: [
+            "Pretty Woman sells itself as a contemporary Hollywood fairy tale – and the fairy tale aspect of the picture almost works, thanks to a few snappy one-liners and Garry Marshall's sitcom-style direction, which tries – but in the end finally fails to bleach out the movie's darker implications about America's culture of greed. In this heavily processed and polished Disney product, it's not clear what has actually made the unconvincing difference in the characters' lives: love or money. Finally, all the movie really says is that nothing else matters as long as you look like you live in Beverly Hills, then people will respect you and it won't matter how you get your money, just as long as you spend lots of it.",
+            "Of course, it is beyond the scope, or intention, of the movie to sharpen this into an ironic or satirical point. The bleak notion is just there on the screen, acknowledged and reinforced, but never questioned."
+          ]
+        },
+        {
+          code: 'C',
+          author: 'Bill',
+          film: 'Avatar',
+          paragraphs: [
+            "To begin with, yes, this is the epic visual masterpiece that you've all been waiting for and it succeeds in everything it tries to do, visually at least. The overall look is stunning beyond belief, the special effects are impeccable. In allowing everything to be part of a greater whole, Director James Cameron truly created a world of his own. To both the actors' and director's credit, the performances also came through extremely well. It's amazing how much of the actors' emotions you could see through their Avatar characters. Cameron got me to shed a tear and sit on the edge of my seat, but the film isn't flawless, not by a long shot.",
+            "This brings me to one of the things I really didn't like about the movie; the plot. A white man comes in, learns the ways of a more primitive people, then destroys their world, has a change of heart, and comes back and uses their own ignorance and belief system to make himself a hero. Although this is an old story that we've seen many times before and I can't blame Cameron for coming up with it, is this really a message we want to be spreading, and more so, promoting? What about taking responsibility for yourself?"
+          ]
+        },
+        {
+          code: 'D',
+          author: 'Kim',
+          film: 'Citizen Kane',
+          paragraphs: [
+            "A tarnished NO TRESPASSING sign is the first thing we see in Orson Welles' Citizen Kane, an opening sequence that's still as electrifying as any in the history of movies. The thrills of Welles' breathtakingly exciting debut film, from 1941, are many. For one thing, there's the exhilaration of watching the cocky 25-year-old director genius explore the possibilities of the medium, playing with the properties of film as if he'd been doing it all his life. Kane is as stunning and sophisticated as any movie ever made, yet it moves at a pace that can keep the MTV generation riveted to the screen.",
+            "Then there's the thrill of watching the exuberant young actors, among the finest ever to work in front of a movie camera, having the time of their lives. Their fresh performances still bristle with spontaneity and an edge that few contemporary actors can match. And, behind that NO TRESPASSING sign, there's the thrill of the forbidden. For Citizen Kane takes us behind that barrier, erected to keep out the public, for an intimate look at a great and powerful man who got everything he ever wanted ... and then lost it."
+          ]
+        }
+      ];
+
+      const EX1_QUESTIONS = [
+        { id: 1, text: "wrote about a director's first work?", answer: 'D' },
+        { id: 2, text: "wrote about a biographical film?", answer: 'D' },
+        { id: 3, text: "disliked almost everything about the film?", answer: 'B' },
+        { id: 4, text: "says you must keep alert?", answer: 'A' },
+        { id: 5, text: "refers to the film as a product of commercialism?", answer: 'B' },
+        { id: 6, text: "praises the actors' skills?", answer: 'D' },
+        { id: 7, text: "indicates exactly when the film had its first release?", answer: 'D' },
+        { id: 8, text: "had mixed feelings about the film?", answer: 'C' },
+        { id: 9, text: "commented on the amazing special effects?", answer: 'C' },
+        { id: 10, text: "says that the film is not able to make a point?", answer: 'B' },
+        { id: 11, text: "thinks the film has an irresponsible story line?", answer: 'C' },
+        { id: 12, text: "says the movie can appeal to different generations?", answer: 'D' },
+        { id: 13, text: "thinks that secrets are part of the subject matter?", answer: 'A' },
+        { id: 14, text: "says the film in some way resembles television?", answer: 'B' }
+      ];
+
+      const EX2_ARTICLE_PARAGRAPHS = [
+        'Mark Adams looks back over the last ten years from his work as a film critic for a newspaper called "The Front Page".',
+        'Writing articles about films for The Front Page was my first proper job. Before then I had done bits of reviewing – novels for other newspapers, films for a magazine and anything I was asked to do for the radio. That was how I met Tom Seaton, the first arts editor of The Front Page, who had also written for radio and television. He hired me, but Tom was not primarily a journalist, or he would certainly have been more careful in choosing his staff.',
+        "At first, his idea was that a team of critics should take care of the art forms that didn't require specialized knowledge: books, TV, theater, film and radio. There would be a weekly lunch at which we would make our choices from the artistic material that Tom had decided we should cover, though there would also be guests to make the atmosphere sociable.",
+        "It all felt like a bit of a dream at that time: a new newspaper, and I was one of the team. It seemed so unlikely that a paper could be introduced into a crowded market. It seemed just as likely that a millionaire wanted to help me personally, and was pretending to employ me. Such was my lack of self-confidence. In fact, the first time I saw someone reading the newspaper on the London Underground, then turning to a page on which one of my reviews appeared, I didn't know where to look.",
+        "Tom's original scheme for a team of critics for the arts never took off. It was a good idea, but we didn't get together as planned and so everything was done by phone. It turned out, too, that the general public out there preferred to associate a reviewer with a single subject area, and so I chose film. Without Tom's initial push, though, we would hardly have come up with the present arrangement, by which I write an extended weekly piece, usually on one film.",
+        'The luxury of this way of working suits me well. I wouldn\'t have been interested in the more standard film critic\'s role, which involves considering every film that comes out. That\'s a routine that would make me stale in no time at all. I would soon be sinking into my seat on a Monday morning with the sigh, "What insulting rubbish must I sit through now?" – a style of sigh that can often be heard in screening rooms around the world.',
+        'The space I am given allows me to broaden my argument or forces me, in an uninteresting week, to make something out of nothing. But what is my role in the public area? I assume that people choose what films to go to on the basis of the stars, the publicity or the director. There is also such a thing as loyalty to "type" or its opposite. It can only rarely happen that someone who hates westerns buys a ticket for one after reading a review, or a love story addict avoids a romantic film because of what the papers say.',
+        'So if a film review isn\'t really a consumer guide, what is it? I certainly don\'t feel I have a responsibility to be "right" about a movie. Nor do I think there should be a certain number of "great" and "bad" films each year. All I have to do is put forward an argument. I\'m not a judge, and nor would I want to be.'
+      ];
+
+      const EX2_QUESTIONS = [
+        {
+          id: 1,
+          question: 'What do we learn about Tom Seaton in the first paragraph?',
+          options: [
+            { key: 'A', text: 'He encouraged Mark to become a writer.' },
+            { key: 'B', text: 'He has worked in various areas of the media.' },
+            { key: 'C', text: 'He met Mark when working for television.' },
+            { key: 'D', text: 'He prefers to employ people that he knows.' }
+          ],
+          answer: 'B'
+        },
+        {
+          id: 2,
+          question: 'The weekly lunches were planned in order to',
+          options: [
+            { key: 'A', text: 'help the writers get to know each other.' },
+            { key: 'B', text: 'provide an informal information session.' },
+            { key: 'C', text: 'distribute the work that had to be done.' },
+            { key: 'D', text: 'entertain important visitors from the arts.' }
+          ],
+          answer: 'C'
+        },
+        {
+          id: 3,
+          question: 'When Mark first started working for The Front Page, he',
+          options: [
+            { key: 'A', text: 'doubted the paper would succeed.' },
+            { key: 'B', text: 'was embarrassed at being recognized.' },
+            { key: 'C', text: 'felt it needed some improvement.' },
+            { key: 'D', text: 'was surprised to be earning so much.' }
+          ],
+          answer: 'A'
+        },
+        {
+          id: 4,
+          question: 'What does Mark mean when he says that Tom\'s scheme "never took off"?',
+          options: [
+            { key: 'A', text: 'It was unpopular.' },
+            { key: 'B', text: 'It wasted too much time.' },
+            { key: 'C', text: "It wasn't planned properly." },
+            { key: 'D', text: "It wasn't put into practice." }
+          ],
+          answer: 'D'
+        },
+        {
+          id: 5,
+          question: 'In the end, the organization of the team was influenced by',
+          options: [
+            { key: 'A', text: "readers' opinions." },
+            { key: 'B', text: 'the availability of writers.' },
+            { key: 'C', text: 'pressure of time.' },
+            { key: 'D', text: 'the popularity of subjects.' }
+          ],
+          answer: 'A'
+        },
+        {
+          id: 6,
+          question: 'Why does Mark refer to his way of working as a "luxury"?',
+          options: [
+            { key: 'A', text: 'He can please more readers.' },
+            { key: 'B', text: 'He is able to make choices.' },
+            { key: 'C', text: 'His working hours are flexible.' },
+            { key: 'D', text: 'He is able to see a lot of films.' }
+          ],
+          answer: 'B'
+        },
+        {
+          id: 7,
+          question: "In Mark's opinion, his articles",
+          options: [
+            { key: 'A', text: 'are seldom read by filmgoers.' },
+            { key: 'B', text: 'are ignored by stars and film directors.' },
+            { key: 'C', text: 'have little effect on public viewing habits.' },
+            { key: 'D', text: 'are more persuasive than people realize.' }
+          ],
+          answer: 'C'
+        },
+        {
+          id: 8,
+          question: 'Which of the following best describes what Mark says about his work?',
+          options: [
+            { key: 'A', text: 'His success varies from year to year.' },
+            { key: 'B', text: 'He prefers to write about films he likes.' },
+            { key: 'C', text: 'He can freely express his opinion.' },
+            { key: 'D', text: 'He writes according to accepted rules.' }
+          ],
+          answer: 'C'
+        }
+      ];
+
+      // =========================================================================
+      // 2. RENDERERS
+      // =========================================================================
+      function renderExercise1() {
+        const reviewsGrid = document.getElementById('ex1-reviews-grid');
+        reviewsGrid.innerHTML = '';
+
+        EX1_REVIEWS.forEach((rev) => {
+          const card = document.createElement('article');
+          card.className = 'p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2.5';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80';
+          header.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-extrabold">
+                ${rev.code}
+              </span>
+              <span class="font-bold text-slate-900 text-sm sm:text-base">${rev.author}</span>
+            </div>
+            <span class="text-xs font-semibold italic text-slate-600">${rev.film}</span>
+          `;
+
+          card.appendChild(header);
+          rev.paragraphs.forEach((txt) => {
+            const p = document.createElement('p');
+            p.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed';
+            p.textContent = txt;
+            card.appendChild(p);
+          });
+
+          reviewsGrid.appendChild(card);
+        });
+
+        const qList = document.getElementById('ex1-questions-list');
+        qList.innerHTML = '';
+
+        EX1_QUESTIONS.forEach((q) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          row.dataset.ex1Q = String(q.id);
+
+          const left = document.createElement('div');
+          left.className = 'text-sm sm:text-base text-slate-800';
+          left.innerHTML = `<strong class="text-blue-700 mr-1.5">${q.id}.</strong>Which person ${q.text}<span class="feedback-slot"></span>`;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'flex items-center gap-1.5 shrink-0';
+
+          ['A', 'B', 'C', 'D'].forEach((letter) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(q.id);
+            btn.dataset.val = letter;
+            btn.textContent = letter;
+            btn.setAttribute('aria-label', `Question ${q.id}, option ${letter}`);
+            btn.className = 'person-btn w-10 h-10 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:border-blue-500 cursor-pointer';
+
+            btn.addEventListener('click', () => {
+              btnGroup.querySelectorAll('.person-btn').forEach((b) => {
+                b.classList.remove('selected', 'graded-correct', 'graded-wrong');
+              });
+              btn.classList.add('selected');
+              const fb = row.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            btnGroup.appendChild(btn);
+          });
+
+          row.append(left, btnGroup);
+          qList.appendChild(row);
+        });
+      }
+
+      function renderExercise2() {
+        const articleEl = document.getElementById('ex2-article');
+        articleEl.innerHTML = '';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'font-extrabold text-slate-900 text-base sm:text-lg pb-2 border-b border-slate-200';
+        titleEl.textContent = 'FILM CRITIC';
+        articleEl.appendChild(titleEl);
+
+        EX2_ARTICLE_PARAGRAPHS.forEach((para) => {
+          const p = document.createElement('p');
+          p.textContent = para;
+          articleEl.appendChild(p);
+        });
+
+        const qList = document.getElementById('ex2-questions-list');
+        qList.innerHTML = '';
+
+        EX2_QUESTIONS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50/85 border border-slate-200/80 space-y-3';
+          card.dataset.ex2Q = String(item.id);
+
+          const qHead = document.createElement('div');
+          qHead.className = 'text-sm sm:text-base font-semibold text-slate-900';
+          qHead.innerHTML = `<span class="text-indigo-700 mr-1.5">${item.id}.</span>${item.question}<span class="feedback-slot"></span>`;
+
+          const optsGrid = document.createElement('div');
+          optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+          item.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(item.id);
+            btn.dataset.key = opt.key;
+            btn.innerHTML = `<strong class="mr-1.5">${opt.key}</strong>${opt.text}`;
+            btn.className = 'mcq-option px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 hover:border-blue-500 text-left cursor-pointer';
+
+            btn.addEventListener('click', () => {
+              optsGrid.querySelectorAll('.mcq-option').forEach((b) => {
+                b.classList.remove('selected', 'graded-correct', 'graded-wrong');
+              });
+              btn.classList.add('selected');
+              const fb = card.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            optsGrid.appendChild(btn);
+          });
+
+          card.append(qHead, optsGrid);
+          qList.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & SUMMARY (NO EXPECTED ANSWERS REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+
+        EX1_QUESTIONS.forEach((q) => {
+          if (document.querySelector(`.person-btn[data-q="${q.id}"].selected`)) {
+            filled += 1;
+          }
+        });
+
+        EX2_QUESTIONS.forEach((q) => {
+          if (document.querySelector(`.mcq-option[data-q="${q.id}"].selected`)) {
+            filled += 1;
+          }
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('.person-btn, .mcq-option').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setStatusBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не обрано</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1: FILM REVIEWS (14 points)
+        let ex1Score = 0;
+        EX1_QUESTIONS.forEach((q) => {
+          const selectedBtn = document.querySelector(`.person-btn[data-q="${q.id}"].selected`);
+          const chosen = selectedBtn ? selectedBtn.dataset.val : null;
+          const isRight = chosen === q.answer;
+          const row = document.querySelector(`#ex1-questions-list > div[data-ex1-q="${q.id}"]`);
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+
+          if (selectedBtn) {
+            selectedBtn.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+
+          if (isRight) ex1Score += 1;
+          setStatusBadge(slot, isRight, !chosen);
+        });
+
+        // 2. Exercise 2: FILM CRITIC (8 points)
+        let ex2Score = 0;
+        EX2_QUESTIONS.forEach((item) => {
+          const selectedBtn = document.querySelector(`.mcq-option[data-q="${item.id}"].selected`);
+          const chosenKey = selectedBtn ? selectedBtn.dataset.key : null;
+          const isRight = chosenKey === item.answer;
+          const card = document.querySelector(`#ex2-questions-list > div[data-ex2-q="${item.id}"]`);
+          const slot = card ? card.querySelector('.feedback-slot') : null;
+
+          if (selectedBtn) {
+            selectedBtn.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+
+          if (isRight) ex2Score += 1;
+          setStatusBadge(slot, isRight, !chosenKey);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: FILM REVIEWS', earned: ex1Score, max: 14 },
+          { title: 'Вправа 2: FILM CRITIC', earned: ex2Score, max: 8 }
+        ];
+
+        const totalEarned = breakdown.reduce((sum, b) => sum + b.earned, 0);
+        const totalMax = breakdown.reduce((sum, b) => sum + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        showResultsPanel(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function showResultsPanel(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('overall-progress-label').textContent = `${pct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+        let comment = 'Відмінний результат! Ви уважно проаналізували обидва тексти про кіно.';
+        if (pct < 50) {
+          comment = 'Варто ще раз уважно перечитати тексти та перевірити ключові деталі у кожному запитанні.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Перегляньте позначені червоним відповіді та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('.person-btn, .mcq-option').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+        });
+        clearFeedback();
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTERNET, SCIENCE, TECHNOLOGY h-w 2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #2563eb;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.7;
+    }
+
+    .blank-input {
+      display: inline-block;
+      min-width: 7.5rem;
+      max-width: 100%;
+      padding: 0.2rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.15s ease;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .www-select {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .www-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .www-select.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .www-select.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(.chip-used) {
+      transform: translateY(-1px);
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    .word-chip.chip-used {
+      opacity: 0.42;
+      background-color: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            🌐
+          </span>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            INTERNET, SCIENCE, TECHNOLOGY h-w 2
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови • Максимум: <strong class="text-slate-700">21 бал</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 21
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: The History of WWW (5 gaps, 5 points)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1 • Reading &amp; Vocabulary
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            The History of WWW (6–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте текст про виникнення World Wide Web та оберіть правильний варіант (A, B, C або D) для кожного пропуску (6–10).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          5 балів
+        </span>
+      </div>
+
+      <article id="ex1-text" class="mt-5 p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-slate-800 text-base leading-loose space-y-4">
+        <!-- Populated dynamically via JS -->
+      </article>
+
+      <div id="ex1-options-grid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: Nouns from Verbs (7 blanks across items 1–6, 7 points)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2 • Word Formation
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the sentences with the correct nouns formed from the verbs in the box (1–6)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Дієслова для словотвору: <strong>diagnose, hypothesise, prove, explore, analyse, observe, examine</strong>. Впишіть відповідні іменники (7 пропусків = 7 балів).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          7 балів
+        </span>
+      </div>
+
+      <div id="ex2-container" class="mt-5 space-y-3.5 text-slate-800 text-base">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3: Inventions & Gadgets (9 gaps, 9 points)
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3 • Inventions &amp; Gadgets
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the entry with the words in the box (1–9)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Натисніть на слово в банку, щоб підставити його в активне поле, або впишіть вручну (9 пропусків = 9 балів).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          9 балів
+        </span>
+      </div>
+
+      <!-- Clickable Word Bank Chips -->
+      <div class="mt-5 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2.5">
+          Банк слів (Word bank)
+        </div>
+        <div id="ex3-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Text with 9 Gaps -->
+      <article id="ex3-text" class="mt-6 p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-slate-800 text-base leading-loose">
+        <!-- Populated dynamically via JS -->
+      </article>
+    </section>
+
+    <!-- =========================================================
+         ACTION BUTTONS (NO "SHOW ANSWERS" BUTTON)
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання «INTERNET, SCIENCE, TECHNOLOGY h-w 2»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити результати», щоб побачити загальний бал, відсоток виконання та розбивку по вправах.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «INTERNET, SCIENCE, TECHNOLOGY h-w 2»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 21</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Visual Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <span>Загальний прогрес</span>
+          <span id="overall-progress-label">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown by Exercise -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXERCISE DATA & ANSWER KEYS (5 + 7 + 9 = 21 points total)
+      // =========================================================================
+
+      // Exercise 1: The History of WWW (5 gaps, 5 points)
+      const EX1_GAPS = [
+        {
+          id: 6,
+          options: [
+            { key: 'A', word: 'discovered' },
+            { key: 'B', word: 'invented' },
+            { key: 'C', word: 'proved' },
+            { key: 'D', word: 'updated' }
+          ],
+          correct: 'B'
+        },
+        {
+          id: 7,
+          options: [
+            { key: 'A', word: 'data' },
+            { key: 'B', word: 'proof' },
+            { key: 'C', word: 'software' },
+            { key: 'D', word: 'evidence' }
+          ],
+          correct: 'A'
+        },
+        {
+          id: 8,
+          options: [
+            { key: 'A', word: 'explore' },
+            { key: 'B', word: 'improve' },
+            { key: 'C', word: 'access' },
+            { key: 'D', word: 'attach' }
+          ],
+          correct: 'C'
+        },
+        {
+          id: 9,
+          options: [
+            { key: 'A', word: 'argument' },
+            { key: 'B', word: 'breakthrough' },
+            { key: 'C', word: 'development' },
+            { key: 'D', word: 'device' }
+          ],
+          correct: 'B'
+        },
+        {
+          id: 10,
+          options: [
+            { key: 'A', word: 'hard copy' },
+            { key: 'B', word: 'hard drive' },
+            { key: 'C', word: 'memory stick' },
+            { key: 'D', word: 'hardware' }
+          ],
+          correct: 'D'
+        }
+      ];
+
+      // Exercise 2: Nouns from Verbs (7 blanks across items 1–6 = 7 points)
+      const EX2_BLANKS = {
+        '2_1a': ['hypothesis', 'hypotheses'],
+        '2_2a': ['exploration'],
+        '2_3a': ['diagnosis'],
+        '2_3b': ['examination'],
+        '2_4a': ['theory', 'observation'],
+        '2_5a': ['proof'],
+        '2_6a': ['analysis']
+      };
+
+      // Exercise 3: Inventions & Gadgets (9 gaps = 9 points)
+      const EX3_WORD_BANK = [
+        'controls',
+        'wireless',
+        'influence',
+        'difference',
+        'gadgets',
+        'charger',
+        'tablet',
+        'ready-cooked',
+        'cordless'
+      ];
+
+      const EX3_GAPS = {
+        1: 'influence',
+        2: 'difference',
+        3: 'charger',
+        4: 'tablet',
+        5: 'gadgets',
+        6: 'wireless',
+        7: 'controls',
+        8: 'cordless',
+        9: 'ready-cooked'
+      };
+
+      let lastFocusedEx3Input = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. RENDERERS
+      // =========================================================================
+      function createWwwSelect(gapId) {
+        const gapObj = EX1_GAPS.find((g) => g.id === gapId);
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const sel = document.createElement('select');
+        sel.dataset.ex = 'ex1';
+        sel.dataset.id = String(gapId);
+        sel.className = 'www-select';
+        sel.setAttribute('aria-label', `Gap ${gapId}`);
+
+        const defOpt = document.createElement('option');
+        defOpt.value = '';
+        defOpt.textContent = `(${gapId})`;
+        sel.appendChild(defOpt);
+
+        if (gapObj) {
+          gapObj.options.forEach((o) => {
+            const opt = document.createElement('option');
+            opt.value = o.key;
+            opt.textContent = `${o.key}. ${o.word}`;
+            sel.appendChild(opt);
+          });
+        }
+
+        sel.addEventListener('change', () => {
+          sel.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          updateFilledCount();
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(sel, fb);
+        return wrap;
+      }
+
+      function renderExercise1() {
+        const textContainer = document.getElementById('ex1-text');
+        textContainer.innerHTML = '';
+
+        const title = document.createElement('div');
+        title.className = 'font-bold text-slate-900 text-lg border-b border-slate-200 pb-2';
+        title.textContent = 'The History of WWW';
+
+        const p1 = document.createElement('p');
+        p1.append('2019 was the 30th anniversary of the World Wide Web, which was ');
+        p1.append(createWwwSelect(6));
+        p1.append(' by Sir Tim Berners-Lee. It all started in the late 1980s, when Berners-Lee was a computer scientist at CERN, a European particle physics laboratory in Geneva. A huge amount of ');
+        p1.append(createWwwSelect(7));
+        p1.append(' is collected there from many different sources, and back then there was no easy way for researchers around the world to ');
+        p1.append(createWwwSelect(8));
+        p1.append(' and analyse it.');
+
+        const p2 = document.createElement('p');
+        p2.append('Berners-Lee set to work on solving this problem. The ');
+        p2.append(createWwwSelect(9));
+        p2.append(' came when he created a system of saving and sharing information in files which include connections, or “links” between them.');
+
+        const p3 = document.createElement('p');
+        p3.append('Berners-Lee insists that he only built on the work of scientists who came before. For one thing, the ');
+        p3.append(createWwwSelect(10));
+        p3.append(' already existed, in the form of computers which could be linked together over the Internet. Nevertheless, Berners-Lee’s solution to the problem at CERN ended up becoming the WWW.');
+
+        textContainer.append(title, p1, p2, p3);
+
+        const grid = document.getElementById('ex1-options-grid');
+        grid.innerHTML = '';
+
+        EX1_GAPS.forEach((gap) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs';
+          const lines = gap.options
+            .map((o) => `<div class="py-0.5 text-slate-700"><strong class="text-slate-900">${o.key}.</strong> ${o.word}</div>`)
+            .join('');
+          card.innerHTML = `<div class="font-bold text-blue-700 mb-1">Пропуск ${gap.id}</div>${lines}`;
+          grid.appendChild(card);
+        });
+      }
+
+      function createEx2Input(blankKey, placeholderText) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.dataset.ex = 'ex2';
+        inp.dataset.blank = blankKey;
+        inp.className = 'blank-input w-36';
+        inp.placeholder = placeholderText || 'noun...';
+        inp.setAttribute('aria-label', `Exercise 2 blank ${blankKey}`);
+
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          updateFilledCount();
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function renderExercise2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        const rows = [
+          {
+            num: '1.',
+            parts: ['Scientists usually make a(n) ', createEx2Input('2_1a', 'noun...'), ' and then test it to see if they’re correct or not.']
+          },
+          {
+            num: '2.',
+            parts: ['My uncle is going to be involved in a(n) ', createEx2Input('2_2a', 'noun...'), ' of an unknown part of the Amazonian rainforest next year.']
+          },
+          {
+            num: '3.',
+            parts: [
+              'The doctors couldn’t agree on a(n) ',
+              createEx2Input('2_3a', 'noun 1...'),
+              ' of my cousin’s problem and they say he needs further ',
+              createEx2Input('2_3b', 'noun 2...'),
+              '.'
+            ]
+          },
+          {
+            num: '4.',
+            parts: ['My ', createEx2Input('2_4a', 'noun...'), ' is that the more you sleep, the more sleep you need!']
+          },
+          {
+            num: '5.',
+            parts: ['So far there is no real ', createEx2Input('2_5a', 'noun...'), ' that life ever existed on Mars.']
+          },
+          {
+            num: '6.',
+            parts: ['The scientists did a(n) ', createEx2Input('2_6a', 'noun...'), ' of the rock and they say it came from a meteorite.']
+          }
+        ];
+
+        rows.forEach((r) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 leading-relaxed';
+
+          const strong = document.createElement('strong');
+          strong.className = 'text-indigo-700 mr-1.5';
+          strong.textContent = r.num;
+
+          row.appendChild(strong);
+          r.parts.forEach((p) => row.append(p));
+          container.appendChild(row);
+        });
+      }
+
+      function syncEx3WordBank() {
+        const inputs = Array.from(document.querySelectorAll('input[data-ex="ex3"]'));
+        const usedSet = new Set(inputs.map((i) => normalize(i.value)).filter(Boolean));
+
+        document.querySelectorAll('#ex3-wordbank .word-chip').forEach((chip) => {
+          const wordNorm = normalize(chip.dataset.word);
+          if (usedSet.has(wordNorm)) {
+            chip.classList.add('chip-used');
+          } else {
+            chip.classList.remove('chip-used');
+          }
+        });
+      }
+
+      function createEx3Input(gapNum) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.dataset.ex = 'ex3';
+        inp.dataset.id = String(gapNum);
+        inp.className = 'blank-input w-32';
+        inp.placeholder = `(${gapNum})`;
+        inp.setAttribute('aria-label', `Exercise 3 gap ${gapNum}`);
+
+        inp.addEventListener('focus', () => {
+          lastFocusedEx3Input = inp;
+        });
+
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          syncEx3WordBank();
+          updateFilledCount();
+        });
+
+        inp.addEventListener('dblclick', () => {
+          if (inp.value.trim()) {
+            inp.value = '';
+            inp.classList.remove('is-correct', 'is-wrong');
+            const fb = wrap.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            syncEx3WordBank();
+            updateFilledCount();
+          }
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function renderExercise3() {
+        const bank = document.getElementById('ex3-wordbank');
+        bank.innerHTML = '';
+
+        EX3_WORD_BANK.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.dataset.word = word;
+          btn.className = 'word-chip px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-sm font-medium text-slate-800 shadow-2xs cursor-pointer';
+
+          btn.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll('input[data-ex="ex3"]'));
+            let target = null;
+
+            if (lastFocusedEx3Input && document.activeElement === lastFocusedEx3Input) {
+              target = lastFocusedEx3Input;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = word;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                lastFocusedEx3Input = nextEmpty;
+              } else {
+                lastFocusedEx3Input = target;
+              }
+
+              syncEx3WordBank();
+              updateFilledCount();
+            }
+          });
+
+          bank.appendChild(btn);
+        });
+
+        const container = document.getElementById('ex3-text');
+        container.innerHTML = '';
+
+        const p = document.createElement('p');
+        p.append('Wow! It’s so hard to say which inventions are the most important, isn’t it? I suppose there are the major things like computers, radios, TVs and so on because they’ve had a huge ');
+        p.append(createEx3Input(1));
+        p.append(' on our lives, but for me it’s the little things that make a(n) ');
+        p.append(createEx3Input(2));
+        p.append('. You know, like a(n) ');
+        p.append(createEx3Input(3));
+        p.append(' for all our – mobile phones, ');
+        p.append(createEx3Input(4));
+        p.append(' computers and the rest so that the batteries don’t run down! And also other things that we use all the time to make life easier, such as clever kitchen ');
+        p.append(createEx3Input(5));
+        p.append(' – I don’t know where we’d be without ');
+        p.append(createEx3Input(6));
+        p.append(' technology. How could we live without remote ');
+        p.append(createEx3Input(7));
+        p.append(' or ');
+        p.append(createEx3Input(8));
+        p.append(' kettles to heat up water quickly? And then there are ');
+        p.append(createEx3Input(9));
+        p.append(' meals – can you call them an invention?');
+
+        container.appendChild(p);
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & SUMMARY (NO ANSWER KEYS REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+
+        document.querySelectorAll('select.www-select').forEach((sel) => {
+          if (sel.value) filled += 1;
+        });
+
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('select.www-select, input[type="text"].blank-input').forEach((el) => {
+          el.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1 (5 points)
+        let ex1Score = 0;
+        EX1_GAPS.forEach((gap) => {
+          const sel = document.querySelector(`select[data-ex="ex1"][data-id="${gap.id}"]`);
+          const slot = sel ? sel.parentElement.querySelector('.feedback-slot') : null;
+          const val = sel ? sel.value : '';
+          const isRight = val !== '' && val === gap.correct;
+
+          if (sel) sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex1Score += 1;
+          setBadge(slot, isRight, val === '');
+        });
+
+        // 2. Exercise 2 (7 points)
+        let ex2Score = 0;
+        Object.entries(EX2_BLANKS).forEach(([blankKey, acceptedList]) => {
+          const inp = document.querySelector(`input[data-ex="ex2"][data-blank="${blankKey}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && acceptedList.some((ans) => normalize(ans) === norm);
+
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex2Score += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 3. Exercise 3 (9 points)
+        let ex3Score = 0;
+        Object.entries(EX3_GAPS).forEach(([gapId, expectedWord]) => {
+          const inp = document.querySelector(`input[data-ex="ex3"][data-id="${gapId}"]`);
+          const slot = inp ? inp.parentElement.querySelector('.feedback-slot') : null;
+          const raw = inp ? inp.value.trim() : '';
+          const isRight = raw.length > 0 && normalize(raw) === normalize(expectedWord);
+
+          if (inp) inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex3Score += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: The History of WWW', earned: ex1Score, max: 5 },
+          { title: 'Вправа 2: Nouns from Verbs', earned: ex2Score, max: 7 },
+          { title: 'Вправа 3: Inventions & Gadgets', earned: ex3Score, max: 9 }
+        ];
+
+        const totalEarned = breakdown.reduce((sum, b) => sum + b.earned, 0);
+        const totalMax = breakdown.reduce((sum, b) => sum + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        showResultsPanel(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function showResultsPanel(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('overall-progress-label').textContent = `${pct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+        let comment = 'Відмінний результат! Ви чудово володієте лексикою та словотвором.';
+        if (pct < 50) {
+          comment = 'Варто ще раз повторити словотворення іменників та лексику з теми технологій.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Зверніть увагу на пункти, позначені червоним, та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('select.www-select').forEach((sel) => {
+          sel.value = '';
+        });
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        clearFeedback();
+        syncEx3WordBank();
+        lastFocusedEx3Input = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+        renderExercise3();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

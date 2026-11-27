@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>people h/w-3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF7F2',
+            surface: '#FFFFFF',
+            ink: '#1E1B18',
+            muted: '#665E55',
+            accent: '#B45309',
+            accentSoft: '#FEF3C7',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E1B18;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .reading-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.9;
+    }
+
+    .blank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.5rem;
+      padding: 0 0.4rem;
+      margin: 0 0.15rem;
+      border-radius: 0.45rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      vertical-align: baseline;
+    }
+
+    .inline-select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      margin: 0 0.15rem;
+      border-radius: 0.5rem;
+      border: 1.5px solid #D6CFC7;
+      background-color: #FFFDF9;
+      color: #1E1B18;
+      transition: all 0.15s ease;
+    }
+
+    .inline-select:focus {
+      outline: none;
+      border-color: #B45309;
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.15);
+    }
+
+    .option-pill {
+      transition: all 0.15s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-amber-950">
+  <!-- Верхня панель навігації та прогресу -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-700 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+          HW3
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-stone-900">people h/w-3</h1>
+          <p class="text-xs text-stone-500">Інтерактивні вправи з читання та лексики/граматики</p>
+        </div>
+      </div>
+
+      <!-- Швидка навігація по вправах та лічильник заповнення -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Навігація по вправах" class="hidden md:flex items-center gap-1.5 text-xs font-medium">
+          <a href="#ex-1" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-stone-700 transition">Вправа 1</a>
+          <a href="#ex-2" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-stone-700 transition">Вправа 2</a>
+          <a href="#ex-3" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-stone-700 transition">Вправа 3</a>
+          <a href="#ex-4" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 text-stone-700 transition">Вправа 4</a>
+        </nav>
+
+        <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200/90 text-xs font-semibold text-amber-900 flex items-center gap-1.5">
+          <span>Заповнено:</span>
+          <span id="answered-counter">0 / 30</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <!-- Вступна картка -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full mb-2">
+            4 вправи • 30 завдань
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Виконайте всі вправи та натисніть «Перевірити» внизу</h2>
+          <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+            У вправі 2 частина варіантів у сканованому документі обрізана або частково пошкоджена — оберіть найбільш доречне за змістом і граматикою слово зі списку. Після перевірки ви побачите загальний бал, відсоток та детальну розбивку по кожній вправі.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контейнер для рендерингу всіх вправ -->
+    <div id="exercises-container" class="space-y-10"></div>
+
+    <!-- Сповіщення про незаповнені поля або помилки -->
+    <div id="status-banner" class="hidden rounded-2xl p-4 border text-sm font-medium" role="alert"></div>
+
+    <!-- Блок кнопки перевірки в кінці -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-stone-900">Готові підбити підсумки?</h3>
+        <p class="text-sm text-stone-500">Натисніть кнопку праворуч, щоб підрахувати бали та переглянути результати по кожній вправі.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="reset-btn"
+          type="button"
+          class="hidden px-4 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Спробувати ще раз
+        </button>
+        <button
+          id="check-btn"
+          type="button"
+          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </section>
+
+    <!-- Підсумковий блок результатів (з’являється після натискання кнопки «Перевірити») -->
+    <section id="results-section" class="hidden bg-white rounded-2xl border-2 border-amber-600/40 p-6 sm:p-8 shadow-md space-y-6" aria-live="polite">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+            Підсумок роботи
+          </span>
+          <h2 class="text-2xl font-bold text-stone-900 mt-2">Результати перевірки — people h/w-3</h2>
+          <p id="results-comment" class="text-sm text-stone-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4 bg-amber-50/80 border border-amber-200 rounded-2xl px-5 py-4">
+          <div>
+            <div class="text-xs font-medium text-stone-500 uppercase">Загальний бал</div>
+            <div id="total-score-text" class="text-2xl sm:text-3xl font-extrabold text-stone-900">0 / 30</div>
+          </div>
+          <div class="h-10 w-px bg-amber-200"></div>
+          <div>
+            <div class="text-xs font-medium text-stone-500 uppercase">Точність</div>
+            <div id="total-percent-text" class="text-2xl sm:text-3xl font-extrabold text-amber-800">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Розбивка по вправах -->
+      <div>
+        <h3 class="text-base font-bold text-stone-900 mb-3.5">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400">
+    people h/w-3 • Інтерактивний навчальний тренажер
+  </footer>
+
+  <script>
+    /**
+     * Дані всіх чотирьох вправ на основі документа pleople h-w 3.pdf.
+     * Кожне завдання містить унікальний id, текст/питання, варіанти відповіді та правильний ключ.
+     */
+    const EXERCISES = [
+      {
+        id: 'ex-1',
+        number: 1,
+        title: 'A very angry man',
+        instruction: 'Прочитайте текст та оберіть правильний варіант (A–D) для кожного пропуску (1–10).',
+        type: 'mc-in-text',
+        paragraphs: [
+          'A 56-year-old man entered a polling station on Monday, <span class="blank-badge">1</span> a ballot box and ran out. Then he put the box on the street, <span class="blank-badge">2</span> over it in his van and drove away. Police arrested him a few minutes later, but did not confirm whether he was the <span class="blank-badge">3</span> man who threw a ballot box in the river on election day in 2000. On that <span class="blank-badge">4</span> the man was released without being charged.',
+          'Monday\'s incident occurred as people in the Nova Scotia town of New Glasgow were <span class="blank-badge">5</span> up to vote in Monday\'s national election. \'The box was as <span class="blank-badge">6</span> as a pancake,\' said Dana Doiron, a spokesperson for Elections Canada. Despite the <span class="blank-badge">7</span>, local election officials managed to reconstruct the box and no ballots were lost.',
+          'New Glasgow police chief Lorne Smith said the man would be <span class="blank-badge">8</span> with theft and damage to property. When asked by a police officer why he had done it, the man said he was trying to <span class="blank-badge">9</span> justice for his community. Lorne Smith told Reuters, \'We believe it was ongoing <span class="blank-badge">10</span> with the federal government that brought about such a reaction,\' declining to give further details.'
+        ],
+        questions: [
+          { num: 1, options: { A: 'caught', B: 'held', C: 'grabbed', D: 'gained' }, answer: 'C' },
+          { num: 2, options: { A: 'ran', B: 'broke', C: 'jumped', D: 'fell' }, answer: 'A' },
+          { num: 3, options: { A: 'exact', B: 'similar', C: 'same', D: 'different' }, answer: 'C' },
+          { num: 4, options: { A: 'occasion', B: 'circumstance', C: 'situation', D: 'case' }, answer: 'A' },
+          { num: 5, options: { A: 'staying', B: 'lining', C: 'stepping', D: 'moving' }, answer: 'B' },
+          { num: 6, options: { A: 'round', B: 'hot', C: 'good', D: 'flat' }, answer: 'D' },
+          { num: 7, options: { A: 'damage', B: 'hurt', C: 'injury', D: 'harm' }, answer: 'A' },
+          { num: 8, options: { A: 'threatened', B: 'accused', C: 'charged', D: 'responsible' }, answer: 'C' },
+          { num: 9, options: { A: 'look', B: 'find', C: 'hunt', D: 'seek' }, answer: 'D' },
+          { num: 10, options: { A: 'conflicts', B: 'contests', C: 'challenges', D: 'wars' }, answer: 'A' }
+        ]
+      },
+      {
+        id: 'ex-2',
+        number: 2,
+        title: 'How safe is social networking?',
+        instruction: 'Заповніть пропуски (1–10) у тексті. Оскільки частина варіантів у сканованому файлі частково обрізана, оберіть відповідне слово зі спадного списку безпосередньо в тексті або нижче.',
+        type: 'inline-select',
+        // Текст з інтерактивними пропусками {{1}}..{{10}}
+        templateParagraphs: [
+          'Social networking has changed the way we communicate with each other. We can now connect with people {{1}} over the world in an instant. But is it as good as so many people seem to think it is?',
+          'Personally speaking, I\'ve got nothing {{2}} social networking sites if people use them responsibly. However, when people share too much information about themselves, you may end up with serious privacy {{3}}.',
+          'This is especially true for younger users, {{4}} pre-teens, who may reveal more than they should. They may often do this {{5}} realizing that everyone can see what they\'ve posted online – not just their friends.',
+          'Then, there\'s the whole question of cyber bullying where people use the sites to spread damaging {{6}} about someone. That {{7}} of behaviour is completely unacceptable. Something should really be {{8}} about this. I know that sites {{9}} you to block someone who behaves inappropriately, but is this enough? If I was a parent, I would do whatever it took to ensure my child\'s online {{10}}.'
+        ],
+        questions: [
+          {
+            num: 1,
+            choices: ['all', 'every', 'each', 'whole'],
+            answer: 'all',
+            hint: 'all over the world'
+          },
+          {
+            num: 2,
+            choices: ['against', 'for', 'with', 'about'],
+            answer: 'against',
+            hint: 'have nothing against something'
+          },
+          {
+            num: 3,
+            choices: ['issues', 'problems', 'concerns', 'risks'],
+            answer: 'issues',
+            hint: 'privacy issues / problems'
+          },
+          {
+            num: 4,
+            choices: ['like', 'such', 'as', 'including'],
+            answer: 'like',
+            hint: 'younger users, like pre-teens'
+          },
+          {
+            num: 5,
+            choices: ['without', 'despite', 'unless', 'hardly'],
+            answer: 'without',
+            hint: 'without realizing'
+          },
+          {
+            num: 6,
+            choices: ['rumours', 'gossip', 'news', 'stories'],
+            answer: 'rumours',
+            hint: 'spread damaging rumours'
+          },
+          {
+            num: 7,
+            choices: ['kind', 'sort', 'type', 'way'],
+            answer: 'kind',
+            hint: 'that kind / sort of behaviour'
+          },
+          {
+            num: 8,
+            choices: ['done', 'made', 'taken', 'acted'],
+            answer: 'done',
+            hint: 'something should be done'
+          },
+          {
+            num: 9,
+            choices: ['allow', 'let', 'enable', 'permit'],
+            answer: 'allow',
+            hint: 'allow you to block'
+          },
+          {
+            num: 10,
+            choices: ['safety', 'security', 'privacy', 'protection'],
+            answer: 'safety',
+            hint: 'ensure online safety'
+          }
+        ]
+      },
+      {
+        id: 'ex-3',
+        number: 3,
+        title: 'Friends or Competitors?',
+        instruction: 'Прочитайте уривок про суперництво між братами і сестрами та оберіть правильний варіант (A–D) для пунктів 6–10.',
+        type: 'mc-in-text',
+        paragraphs: [
+          'Sibling rivalry <span class="blank-badge">6</span> around long before parents ever turned to psychologists to understand the problem. In the fairy tale of Cinderella, for example, her sisters treat her badly out of jealousy. But in <span class="blank-badge">7</span>, what can parents do to prevent a similar occurrence in their home? Firstly, they should avoid making comparisons between their children. A parent shouldn\'t say things like, \'<span class="blank-badge">8</span> the age of four, your brother had learnt to tie his laces\' or \'By the time your sister went to school, she <span class="blank-badge">9</span> for years\'.',
+          'Also, constantly praising one child for some accomplishment will inevitably create feelings of envy in the other. Often the effect of this praise only becomes evident later in life, and, almost always, parents will say they had no idea they <span class="blank-badge">10</span> any harm. So, the next time your children quarrel, think carefully how to handle the situation.'
+        ],
+        questions: [
+          { num: 6, options: { A: 'was being', B: 'used to be', C: 'had been', D: 'would be' }, answer: 'C' },
+          { num: 7, options: { A: 'real', B: 'really', C: 'realistic', D: 'reality' }, answer: 'D' },
+          { num: 8, options: { A: 'When', B: 'By', C: 'As soon as', D: 'By the time' }, answer: 'B' },
+          { num: 9, options: { A: 'had been reading', B: 'was reading', C: 'used to read', D: 'had read' }, answer: 'A' },
+          { num: 10, options: { A: 'didn\'t do', B: 'used to do', C: 'would do', D: 'were doing' }, answer: 'D' }
+        ]
+      },
+      {
+        id: 'ex-4',
+        number: 4,
+        title: 'Perfectionism: an obstacle to happiness?',
+        instruction: 'Прочитайте текст про перфекціонізм та оберіть правильний варіант (A–D) для кожного пропуску (1–5).',
+        type: 'mc-in-text',
+        paragraphs: [
+          'According to a recent study, perfectionism <span class="blank-badge">1</span> be an unrealistic desire to be <span class="blank-badge">1</span> an obstacle to happiness. Canadian researchers in psychology <span class="blank-badge">2</span> the claim that perfectionists are ticking emotional time bombs <span class="blank-badge">3</span> be perfect is a cry for help. The most common type of this disorder is when the person wants to become the best in something, although he or she <span class="blank-badge">4</span> the skills to do this. Another type of perfectionism <span class="blank-badge">5</span> by people who think that everyone should be perfect – including their family!'
+        ],
+        questions: [
+          { num: 1, options: { A: 'need', B: 'should', C: 'may', D: 'ought' }, answer: 'C' },
+          { num: 2, options: { A: 'be made', B: 'would make', C: 'making', D: 'have made' }, answer: 'D' },
+          { num: 3, options: { A: 'whose', B: 'which', C: 'who', D: 'that' }, answer: 'C' },
+          { num: 4, options: { A: 'isn\'t possessing', B: 'hasn\'t possessed', C: 'doesn\'t possess', D: 'didn\'t possess' }, answer: 'C' },
+          { num: 5, options: { A: 'displays', B: 'is displayed', C: 'been displayed', D: 'displaying' }, answer: 'B' }
+        ]
+      }
+    ];
+
+    // Стан відповідей користувача: { [questionUniqueKey]: selectedValue }
+    const userAnswers = {};
+    let isChecked = false;
+
+    /**
+     * Генерує унікальний ключ для запитання у межах вправи.
+     */
+    function getQKey(exId, qNum) {
+      return `${exId}__q${qNum}`;
+    }
+
+    /**
+     * Підраховує загальну кількість завдань у всіх вправах.
+     */
+    function getTotalQuestionsCount() {
+      return EXERCISES.reduce((acc, ex) => acc + ex.questions.length, 0);
+    }
+
+    /**
+     * Оновлює лічильник заповнених завдань у верхній панелі.
+     */
+    function updateAnsweredCounter() {
+      const total = getTotalQuestionsCount();
+      let answered = 0;
+      EXERCISES.forEach((ex) => {
+        ex.questions.forEach((q) => {
+          const val = userAnswers[getQKey(ex.id, q.num)];
+          if (val && String(val).trim() !== '') {
+            answered += 1;
+          }
+        });
+      });
+      const counterEl = document.getElementById('answered-counter');
+      if (counterEl) {
+        counterEl.textContent = `${answered} / ${total}`;
+      }
+    }
+
+    /**
+     * Показує інформаційне або попереджувальне повідомлення над кнопкою перевірки.
+     */
+    function showStatusBanner(message, type = 'info') {
+      const banner = document.getElementById('status-banner');
+      if (!banner) return;
+
+      const styles = {
+        info: 'bg-sky-50 border-sky-200 text-sky-900',
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-900'
+      };
+
+      banner.className = `rounded-2xl p-4 border text-sm font-medium ${styles[type] || styles.info}`;
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideStatusBanner() {
+      const banner = document.getElementById('status-banner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.textContent = '';
+      }
+    }
+
+    /**
+     * Рендерить текст для вправи 2 із вбудованими елементами <select>.
+     */
+    function renderInlineSelectText(ex) {
+      return ex.templateParagraphs
+        .map((para) => {
+          let html = para;
+          ex.questions.forEach((q) => {
+            const qKey = getQKey(ex.id, q.num);
+            const currentVal = userAnswers[qKey] || '';
+            const optionsHtml = [
+              `<option value="">(${q.num}) оберіть...</option>`,
+              ...q.choices.map(
+                (choice) =>
+                  `<option value="${escapeHtml(choice)}" ${currentVal === choice ? 'selected' : ''}>${q.num}. ${escapeHtml(choice)}</option>`
+              )
+            ].join('');
+
+            const selectEl = `<select id="select-${qKey}" data-qkey="${qKey}" aria-label="Пропуск ${q.num}" class="inline-select">${optionsHtml}</select>`;
+            html = html.replace(`{{${q.num}}}`, selectEl);
+          });
+          return `<p class="reading-text text-stone-800 mb-4 last:mb-0">${html}</p>`;
+        })
+        .join('');
+    }
+
+    /**
+     * Рендерить карточки завдань з варіантами A–D для вправ 1, 3, 4.
+     */
+    function renderMultipleChoiceQuestions(ex) {
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
+          ${ex.questions
+            .map((q) => {
+              const qKey = getQKey(ex.id, q.num);
+              const selectedLetter = userAnswers[qKey] || '';
+              const letters = Object.keys(q.options);
+
+              return `
+                <div id="card-${qKey}" class="question-card rounded-xl border border-stone-200 bg-stone-50/60 p-3.5 transition">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-stone-700">Пункт ${q.num}</span>
+                    <span id="badge-${qKey}" class="text-xs font-semibold hidden"></span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${letters
+                      .map((letter) => {
+                        const isSelected = selectedLetter === letter;
+                        return `
+                          <button
+                            type="button"
+                            data-qkey="${qKey}"
+                            data-letter="${letter}"
+                            class="mc-option-btn option-pill text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer ${
+                              isSelected
+                                ? 'bg-amber-700 text-white border-amber-700 shadow-2xs'
+                                : 'bg-white text-stone-800 border-stone-200 hover:border-amber-400 hover:bg-amber-50/60'
+                            }"
+                          >
+                            <span class="font-bold opacity-85">${letter}.</span>
+                            <span class="truncate">${escapeHtml(q.options[letter])}</span>
+                          </button>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * Рендерить додаткову панель списку пропусків для вправи 2 (зручно на мобільних пристроях та для візуального контролю).
+     */
+    function renderInlineSummaryList(ex) {
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-6 pt-5 border-t border-stone-100">
+          ${ex.questions
+            .map((q) => {
+              const qKey = getQKey(ex.id, q.num);
+              const val = userAnswers[qKey] || '—';
+              return `
+                <div id="row-${qKey}" class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200/80 text-xs sm:text-sm">
+                  <span class="font-semibold text-stone-700">
+                    Пропуск ${q.num} <span class="text-stone-400 font-normal">(${escapeHtml(q.hint)})</span>
+                  </span>
+                  <span id="val-${qKey}" class="font-bold text-amber-900">${escapeHtml(val)}</span>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * Безпечне екранування HTML-символів.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Повна побудова DOM для всіх вправ.
+     */
+    function renderAllExercises() {
+      const container = document.getElementById('exercises-container');
+      if (!container) return;
+
+      container.innerHTML = EXERCISES.map((ex) => {
+        const textBlock =
+          ex.type === 'inline-select'
+            ? renderInlineSelectText(ex)
+            : ex.paragraphs
+                .map((p) => `<p class="reading-text text-stone-800 mb-4 last:mb-0">${p}</p>`)
+                .join('');
+
+        const interactiveBlock =
+          ex.type === 'inline-select'
+            ? renderInlineSummaryList(ex)
+            : renderMultipleChoiceQuestions(ex);
+
+        return `
+          <article id="${ex.id}" class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-xs scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Вправа ${ex.number}</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900">${escapeHtml(ex.title)}</h2>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-stone-100 text-stone-600">
+                ${ex.questions.length} балів макс.
+              </span>
+            </div>
+
+            <p class="text-sm text-stone-600 mb-5">${escapeHtml(ex.instruction)}</p>
+
+            <div class="rounded-xl bg-[#FFFDF9] border border-stone-200/70 p-4 sm:p-6">
+              ${textBlock}
+            </div>
+
+            ${interactiveBlock}
+          </article>
+        `;
+      }).join('');
+
+      attachEventListeners();
+      updateAnsweredCounter();
+    }
+
+    /**
+     * Прив’язує обробники подій до кнопок варіантів та випадаючих списків.
+     */
+    function attachEventListeners() {
+      // Кнопки варіантів A-D
+      document.querySelectorAll('.mc-option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isChecked) return;
+          const qKey = btn.getAttribute('data-qkey');
+          const letter = btn.getAttribute('data-letter');
+          userAnswers[qKey] = letter;
+
+          // Оновлюємо візуальний стан кнопок у межах цього питання
+          const siblings = document.querySelectorAll(`.mc-option-btn[data-qkey="${qKey}"]`);
+          siblings.forEach((sib) => {
+            const sibLetter = sib.getAttribute('data-letter');
+            const active = sibLetter === letter;
+            sib.className = `mc-option-btn option-pill text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer ${
+              active
+                ? 'bg-amber-700 text-white border-amber-700 shadow-2xs'
+                : 'bg-white text-stone-800 border-stone-200 hover:border-amber-400 hover:bg-amber-50/60'
+            }`;
+          });
+
+          const card = document.getElementById(`card-${qKey}`);
+          if (card) {
+            card.classList.remove('ring-2', 'ring-amber-400');
+          }
+
+          hideStatusBanner();
+          updateAnsweredCounter();
+        });
+      });
+
+      // Випадаючі списки у вправі 2
+      document.querySelectorAll('select.inline-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          if (isChecked) return;
+          const qKey = sel.getAttribute('data-qkey');
+          const val = sel.value;
+          userAnswers[qKey] = val;
+
+          const valSpan = document.getElementById(`val-${qKey}`);
+          if (valSpan) {
+            valSpan.textContent = val || '—';
+          }
+
+          sel.classList.remove('border-rose-500', 'bg-rose-50', 'border-emerald-600', 'bg-emerald-50');
+          hideStatusBanner();
+          updateAnsweredCounter();
+        });
+      });
+    }
+
+    /**
+     * Перевіряє всі відповіді, підсвічує правильні та неправильні пункти,
+     * формує загальний бал, відсоток та розбивку по вправах.
+     */
+    function checkAnswers() {
+      try {
+        const totalQuestions = getTotalQuestionsCount();
+        let unansweredCount = 0;
+
+        EXERCISES.forEach((ex) => {
+          ex.questions.forEach((q) => {
+            const val = userAnswers[getQKey(ex.id, q.num)];
+            if (!val || String(val).trim() === '') {
+              unansweredCount += 1;
+            }
+          });
+        });
+
+        if (unansweredCount > 0) {
+          showStatusBanner(
+            `Увага: заповнено не всі пропуски (залишилось без відповіді: ${unansweredCount} з ${totalQuestions}). Ви можете заповнити їх зараз або переглянути поточний результат нижче.`,
+            'warning'
+          );
+        } else {
+          hideStatusBanner();
+        }
+
+        isChecked = true;
+        let grandTotalScore = 0;
+        const breakdownItems = [];
+
+        EXERCISES.forEach((ex) => {
+          let exScore = 0;
+          const exMax = ex.questions.length;
+
+          ex.questions.forEach((q) => {
+            const qKey = getQKey(ex.id, q.num);
+            const userVal = (userAnswers[qKey] || '').trim();
+            const isCorrect = userVal.toLowerCase() === String(q.answer).trim().toLowerCase();
+
+            if (isCorrect) {
+              exScore += 1;
+            }
+
+            if (ex.type === 'inline-select') {
+              const sel = document.getElementById(`select-${qKey}`);
+              const row = document.getElementById(`row-${qKey}`);
+              const valSpan = document.getElementById(`val-${qKey}`);
+
+              if (sel) {
+                sel.disabled = true;
+                sel.classList.remove('border-stone-300', 'bg-white');
+                if (isCorrect) {
+                  sel.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-950');
+                } else {
+                  sel.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950');
+                }
+              }
+
+              if (row && valSpan) {
+                row.classList.remove('bg-stone-50', 'border-stone-200/80');
+                if (isCorrect) {
+                  row.classList.add('bg-emerald-50/70', 'border-emerald-300');
+                  valSpan.className = 'font-bold text-emerald-700';
+                  valSpan.textContent = `${userVal} ✓`;
+                } else {
+                  row.classList.add('bg-rose-50/70', 'border-rose-300');
+                  valSpan.className = 'font-bold text-rose-700';
+                  valSpan.textContent = `${userVal || 'не обрано'} ✕`;
+                }
+              }
+            } else {
+              const card = document.getElementById(`card-${qKey}`);
+              const badge = document.getElementById(`badge-${qKey}`);
+              const btns = document.querySelectorAll(`.mc-option-btn[data-qkey="${qKey}"]`);
+
+              btns.forEach((btn) => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:border-amber-400', 'hover:bg-amber-50/60');
+                const letter = btn.getAttribute('data-letter');
+                if (letter === userVal) {
+                  if (isCorrect) {
+                    btn.className =
+                      'mc-option-btn option-pill text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-semibold flex items-center gap-2 bg-emerald-600 text-white border-emerald-600';
+                  } else {
+                    btn.className =
+                      'mc-option-btn option-pill text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-semibold flex items-center gap-2 bg-rose-600 text-white border-rose-600';
+                  }
+                }
+              });
+
+              if (card) {
+                card.classList.remove('bg-stone-50/60', 'border-stone-200');
+                card.classList.add(
+                  isCorrect ? 'bg-emerald-50/40' : 'bg-rose-50/40',
+                  isCorrect ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+
+              if (badge) {
+                badge.classList.remove('hidden');
+                if (isCorrect) {
+                  badge.className = 'text-xs font-bold text-emerald-700';
+                  badge.textContent = '+1 бал (Вірно)';
+                } else {
+                  badge.className = 'text-xs font-bold text-rose-700';
+                  badge.textContent = '0 балів (Помилка)';
+                }
+              }
+            }
+          });
+
+          grandTotalScore += exScore;
+          const exPercent = exMax > 0 ? Math.round((exScore / exMax) * 100) : 0;
+          breakdownItems.push({
+            number: ex.number,
+            title: ex.title,
+            score: exScore,
+            max: exMax,
+            percent: exPercent
+          });
+        });
+
+        const totalPercent = totalQuestions > 0 ? Math.round((grandTotalScore / totalQuestions) * 100) : 0;
+
+        // Оновлення підсумкового блоку
+        const totalScoreEl = document.getElementById('total-score-text');
+        const totalPercentEl = document.getElementById('total-percent-text');
+        const commentEl = document.getElementById('results-comment');
+        const breakdownGridEl = document.getElementById('breakdown-grid');
+        const resultsSectionEl = document.getElementById('results-section');
+        const resetBtnEl = document.getElementById('reset-btn');
+
+        if (totalScoreEl) totalScoreEl.textContent = `${grandTotalScore} / ${totalQuestions}`;
+        if (totalPercentEl) totalPercentEl.textContent = `${totalPercent}%`;
+
+        if (commentEl) {
+          if (totalPercent >= 90) {
+            commentEl.textContent = 'Чудовий результат! Ви впевнено орієнтуєтесь у лексиці та граматиці всіх текстів.';
+          } else if (totalPercent >= 70) {
+            commentEl.textContent = 'Гарна робота! Зверніть увагу на підсвічені пункти, де виникли неточності.';
+          } else if (totalPercent >= 50) {
+            commentEl.textContent = 'Непоганий початок — перечитайте уривки ще раз та спробуйте виконати вправи повторно.';
+          } else {
+            commentEl.textContent = 'Варто уважніше опрацювати контекст і граматичні форми в кожному тексті та спробувати ще раз.';
+          }
+        }
+
+        if (breakdownGridEl) {
+          breakdownGridEl.innerHTML = breakdownItems
+            .map(
+              (item) => `
+              <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-semibold text-stone-500">Вправа ${item.number}</div>
+                    <div class="text-base font-bold text-stone-900">${escapeHtml(item.title)}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-base font-extrabold text-stone-900">${item.score} / ${item.max}</div>
+                    <div class="text-xs font-bold text-amber-800">${item.percent}%</div>
+                  </div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+                  <div
+                    class="h-full rounded-full transition-all duration-500 ${
+                      item.percent >= 75 ? 'bg-emerald-600' : item.percent >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+                    }"
+                    style="width: ${item.percent}%"
+                  ></div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        if (resultsSectionEl) {
+          resultsSectionEl.classList.remove('hidden');
+          resultsSectionEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        if (resetBtnEl) {
+          resetBtnEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        showStatusBanner('Сталася помилка під час перевірки відповідей. Спробуйте оновити сторінку.', 'warning');
+        console.error(err);
+      }
+    }
+
+    /**
+     * Скидає всі відповіді та повертає тренажер у початковий стан.
+     */
+    function resetAll() {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      isChecked = false;
+      hideStatusBanner();
+
+      const resultsSectionEl = document.getElementById('results-section');
+      const resetBtnEl = document.getElementById('reset-btn');
+      if (resultsSectionEl) resultsSectionEl.classList.add('hidden');
+      if (resetBtnEl) resetBtnEl.classList.add('hidden');
+
+      renderAllExercises();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Ініціалізація при завантаженні сторінки
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllExercises();
+
+      const checkBtn = document.getElementById('check-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      if (checkBtn) {
+        checkBtn.addEventListener('click', checkAnswers);
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', resetAll);
+      }
+    });
+  </script>
+</body>
+</html>

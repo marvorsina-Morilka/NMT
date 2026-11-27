@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAVEL, TRANSPORT, HOLIDAY h/w-1</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & BASE STYLES (100% SELF-CONTAINED, ZERO EXTERNAL ASSETS)
+    ========================================================================= */
+    :root {
+      --bg-page: #f3f7f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --info-soft: #eff6ff;
+      --info-text: #1d4ed8;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & PROGRESS BAR
+    ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.32rem;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================================
+       BUTTONS & FORM CONTROLS
+    ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .t-input {
+      display: inline-block;
+      min-width: 7.5rem;
+      max-width: 100%;
+      padding: 0.24rem 0.65rem;
+      margin: 0.12rem 0.15rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .t-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .t-input.is-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .t-input.is-wrong {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .t-select {
+      padding: 0.42rem 0.65rem;
+      margin: 0.1rem 0.12rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .t-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .t-select.is-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .t-select.is-wrong {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* =========================================================================
+       CARDS, WORD BANKS & CHIPS
+    ========================================================================= */
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .exercise-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .exercise-card {
+        padding: 1.75rem;
+      }
+    }
+
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .exercise-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--info-text);
+      background-color: var(--info-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 7px;
+      margin-bottom: 0.25rem;
+    }
+
+    .exercise-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .exercise-desc {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .points-badge {
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .wordbank-box {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .wordbank-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #065f46;
+      margin-bottom: 0.55rem;
+    }
+
+    .wordbank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .bank-chip {
+      padding: 0.36rem 0.72rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .bank-chip:hover:not(.chip-used) {
+      border-color: var(--accent);
+      background-color: #ecfdf5;
+      transform: translateY(-1px);
+    }
+
+    .bank-chip.chip-used {
+      opacity: 0.45;
+      background-color: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    /* Task 1 Stage Cards */
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .stage-row {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .stage-row.fixed-stage {
+      background-color: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .stage-sentence {
+      flex: 1 1 280px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .stage-control {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    /* Task 2A Multi-Place Chips */
+    .holiday-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 768px) {
+      .holiday-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .holiday-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .holiday-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .place-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .place-pill {
+      padding: 0.35rem 0.65rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .place-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .place-pill.selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .place-pill.graded-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .place-pill.graded-wrong {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+      font-weight: 700;
+    }
+
+    /* Task 2B Prose & Task 3 Matching */
+    .prose-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      font-size: 0.94rem;
+      color: #1e293b;
+      line-height: 1.85;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .prose-box p {
+      margin: 0;
+    }
+
+    .idiom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .idiom-row {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 768px) {
+      .idiom-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .idiom-said {
+      flex: 1;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* =========================================================================
+       ACTION BAR & RESULTS PANEL
+    ========================================================================= */
+    .action-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .action-bar h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .action-bar p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .results-panel {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 2px solid #a7f3d0;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .results-panel {
+        padding: 2rem;
+      }
+    }
+
+    .results-panel.is-visible {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .results-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.35rem;
+    }
+
+    .results-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .results-note {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .score-cards {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 122px;
+    }
+
+    .score-box.green {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .score-box.blue {
+      background-color: var(--info-soft);
+      border: 1px solid #bfdbfe;
+    }
+
+    .score-box-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-box.green .score-box-label {
+      color: var(--accent-hover);
+    }
+
+    .score-box.blue .score-box-label {
+      color: var(--info-text);
+    }
+
+    .score-box-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+    }
+
+    .score-box.green .score-box-val {
+      color: #064e3b;
+    }
+
+    .score-box.blue .score-box-val {
+      color: #1e3a8a;
+    }
+
+    .summary-meter {
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .summary-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .summary-meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      border-radius: var(--radius-full);
+      transition: width 0.45s ease;
+    }
+
+    .breakdown-title {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .breakdown-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .breakdown-card-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .breakdown-card-stat {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .breakdown-card-pts {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .breakdown-card-pct {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">TH</span>
+          <div>
+            <h1 class="brand-title">TRAVEL, TRANSPORT, HOLIDAY h/w-1</h1>
+            <p class="brand-subtitle">4 вправи • 57 балів • Максимум: <strong>57 балів</strong></p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="progress-pill">
+            <span>Виконано пунктів:</span>
+            <span id="answered-counter">0 / 57</span>
+          </div>
+          <button type="button" id="top-check-btn" class="btn btn-primary">
+            Перевірити результати
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" aria-hidden="true">
+      <div id="top-progress-bar" class="progress-bar-fill"></div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- =====================================================================
+         EXERCISE 1: VERBS — STAGE ORDER (12 items, 12 points)
+    ====================================================================== -->
+    <section aria-labelledby="t1-heading" class="exercise-card">
+      <div class="exercise-header">
+        <div>
+          <span class="exercise-kicker">Вправа 1 • Task 1. VERBS</span>
+          <h2 id="t1-heading" class="exercise-title">
+            Розташуйте етапи подорожі у хронологічному порядку (кроки 2–13)
+          </h2>
+          <p class="exercise-desc">
+            Крок <strong>1</strong> уже визначено («I picked up some holiday brochures from the travel agency.»). Оберіть порядковий номер кроку (<strong>2–13</strong>) для кожного з решти 12 речень.
+          </p>
+        </div>
+        <span class="points-badge">12 балів</span>
+      </div>
+
+      <div id="task1-container" class="stage-list"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 2A: TYPES OF HOLIDAY & PLACES (9 items, 9 points)
+    ====================================================================== -->
+    <section aria-labelledby="t2a-heading" class="exercise-card">
+      <div class="exercise-header">
+        <div>
+          <span class="exercise-kicker">Вправа 2А • Task 2A. TYPES OF HOLIDAY</span>
+          <h2 id="t2a-heading" class="exercise-title">
+            Зіставте види відпочинку (1–9) з місцями проживання (A–H)
+          </h2>
+          <p class="exercise-desc">
+            Оберіть одне або кілька відповідних місць проживання (A–H) для кожного виду відпочинку.
+          </p>
+        </div>
+        <span class="points-badge">9 балів</span>
+      </div>
+
+      <div id="task2a-container" class="holiday-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 2B: FILL IN THE GAPS FROM WORD BANK (26 gaps, 26 points)
+    ====================================================================== -->
+    <section aria-labelledby="t2b-heading" class="exercise-card">
+      <div class="exercise-header">
+        <div>
+          <span class="exercise-kicker">Вправа 2Б • Task 2B. VOCABULARY GAPS</span>
+          <h2 id="t2b-heading" class="exercise-title">
+            Заповніть пропуски в реченнях словами з банку (26 пропусків)
+          </h2>
+          <p class="exercise-desc">
+            Натисніть на слово в банку слів, щоб підставити його в активне поле, або впишіть слово вручну (подвійний клік по полю очищує його).
+          </p>
+        </div>
+        <span class="points-badge">26 балів</span>
+      </div>
+
+      <div class="wordbank-box">
+        <div class="wordbank-label">Банк слів (натисніть слово, щоб заповнити пропуск)</div>
+        <div id="task2b-wordbank" class="wordbank-chips"></div>
+      </div>
+
+      <div id="task2b-container" class="prose-box"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXERCISE 3: IDIOMS, COLLOQUIALISMS & EXPRESSIONS (10 items, 10 points)
+    ====================================================================== -->
+    <section aria-labelledby="t3-heading" class="exercise-card">
+      <div class="exercise-header">
+        <div>
+          <span class="exercise-kicker">Вправа 3 • Task 3. IDIOMS &amp; EXPRESSIONS</span>
+          <h2 id="t3-heading" class="exercise-title">
+            Зіставте репліки «HE SAID» (1–10) з відповідями «SHE REPLIED» (A–J)
+          </h2>
+          <p class="exercise-desc">
+            Оберіть найбільш доречну відповідь A–J для кожної репліки 1–10.
+          </p>
+        </div>
+        <span class="points-badge">10 балів</span>
+      </div>
+
+      <div id="task3-container" class="idiom-list"></div>
+    </section>
+
+    <!-- =====================================================================
+         SUBMIT & RESET ACTION BAR
+    ====================================================================== -->
+    <section class="action-bar" aria-label="Керування перевіркою">
+      <div>
+        <h3>Завершили виконання «TRAVEL, TRANSPORT, HOLIDAY h/w-1»?</h3>
+        <p>Натисніть «Перевірити результати», щоб побачити загальний бал (з 57), відсоток і розбивку по кожній з 4 вправ.</p>
+      </div>
+      <div class="action-buttons">
+        <button type="button" id="reset-btn" class="btn btn-secondary">
+          Скинути відповіді
+        </button>
+        <button type="button" id="check-btn" class="btn btn-primary">
+          Перевірити результати
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         RESULTS SUMMARY PANEL (57 POINTS TOTAL)
+    ====================================================================== -->
+    <section id="results-panel" class="results-panel" aria-live="polite">
+      <div class="results-top">
+        <div>
+          <span class="results-kicker">Результати перевірки</span>
+          <h2 class="results-title">Підсумок «TRAVEL, TRANSPORT, HOLIDAY h/w-1»</h2>
+          <p id="results-note" class="results-note"></p>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-box green">
+            <div class="score-box-label">Загальний бал</div>
+            <div id="total-score-val" class="score-box-val">0 / 57</div>
+          </div>
+          <div class="score-box blue">
+            <div class="score-box-label">Відсоток</div>
+            <div id="total-pct-val" class="score-box-val">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-meter">
+        <div class="summary-meter-head">
+          <span>Загальний відсоток виконання</span>
+          <span id="summary-meter-pct">0%</span>
+        </div>
+        <div class="summary-meter-track">
+          <div id="summary-meter-fill" class="summary-meter-fill"></div>
+        </div>
+      </div>
+
+      <h3 class="breakdown-title">Розбивка по вправах</h3>
+      <div id="breakdown-grid" class="breakdown-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. EXERCISE DATA & ANSWER KEYS (12 + 9 + 26 + 10 = 57 POINTS TOTAL)
+      ======================================================================= */
+
+      // Task 1: 13 holiday stages; step 1 is fixed, steps 2..13 are graded (12 pts)
+      const TASK1_STAGES = [
+        {
+          id: 's1',
+          text: 'I picked up some holiday brochures from the travel agency.',
+          fixedOrder: 1
+        },
+        {
+          id: 's2',
+          text: 'I browsed through the brochures.',
+          correctOrder: 2
+        },
+        {
+          id: 's3',
+          text: 'I picked the holiday I wanted.',
+          correctOrder: 3
+        },
+        {
+          id: 's4',
+          text: 'I then booked my holiday.',
+          correctOrder: 4
+        },
+        {
+          id: 's5',
+          text: 'A few weeks later I went to the airport and checked in for my flight.',
+          correctOrder: 5
+        },
+        {
+          id: 's6',
+          text: 'I did some shopping in the duty free and then boarded my flight.',
+          correctOrder: 6
+        },
+        {
+          id: 's7',
+          text: 'I found my seat and fastened my safety belt.',
+          correctOrder: 7
+        },
+        {
+          id: 's8',
+          text: 'The flight took off at 10 o’clock.',
+          correctOrder: 8
+        },
+        {
+          id: 's9',
+          text: 'Three hours later, we landed.',
+          correctOrder: 9
+        },
+        {
+          id: 's10',
+          text: 'All the passengers disembarked.',
+          correctOrder: 10
+        },
+        {
+          id: 's11',
+          text: 'I left the airport and two hours later arrived at my hotel, where I checked in.',
+          correctOrder: 11
+        },
+        {
+          id: 's12',
+          text: 'I spent the next two weeks sunbathing on the beach and sightseeing in the local area.',
+          correctOrder: 12
+        },
+        {
+          id: 's13',
+          text: 'It was with a great deal of reluctance that I eventually checked out of the hotel and returned home.',
+          correctOrder: 13
+        }
+      ];
+
+      // Task 2A: 9 holiday types & matching accommodation places A-H (9 pts)
+      const PLACE_OPTIONS = [
+        { code: 'A', label: 'A. a tent' },
+        { code: 'B', label: 'B. a hotel' },
+        { code: 'C', label: 'C. a resort' },
+        { code: 'D', label: 'D. a youth hostel' },
+        { code: 'E', label: 'E. a caravan' },
+        { code: 'F', label: 'F. a guesthouse' },
+        { code: 'G', label: "G. a boat's / ship's cabin" },
+        { code: 'H', label: 'H. a villa / chalet' }
+      ];
+
+      const TASK2A_ITEMS = [
+        { id: 1, type: '1. a package holiday', expected: ['B', 'C', 'H'] },
+        { id: 2, type: '2. a camping holiday', expected: ['A', 'E'] },
+        { id: 3, type: '3. a cruise', expected: ['G'] },
+        { id: 4, type: '4. a skiing holiday', expected: ['B', 'C', 'H', 'D', 'F'] },
+        { id: 5, type: '5. a safari', expected: ['A', 'B', 'C', 'F'] },
+        { id: 6, type: '6. a walking holiday', expected: ['A', 'D', 'F', 'B', 'H'] },
+        { id: 7, type: '7. a sailing holiday', expected: ['G', 'B', 'F'] },
+        { id: 8, type: '8. a caravanning holiday', expected: ['E'] },
+        { id: 9, type: '9. a sightseeing holiday', expected: ['B', 'D', 'F'] }
+      ];
+
+      // Task 2B: Word bank & 26 gaps across sentences 1..11 (26 pts)
+      const TASK2B_BANK = [
+        'trip',
+        'voyage',
+        'tour',
+        'journey',
+        'travel agency',
+        'tour operator',
+        'aisle',
+        'boarding card',
+        'passport',
+        'insurance',
+        'foreign currency',
+        'suitcase',
+        'shoulder bag',
+        'bed and breakfast',
+        'half-board',
+        'full-board',
+        'self-catering',
+        'all-inclusive',
+        'single',
+        'double',
+        'twin',
+        'family',
+        'en-suite',
+        'balcony',
+        'terrace',
+        'reservation'
+      ];
+
+      const TASK2B_ANSWERS = {
+        g1: ['trip'],
+        g2: ['voyage'],
+        g3: ['tour'],
+        g4: ['journey'],
+        g5: ['trip'],
+        g6: ['travel agency'],
+        g7: ['tour operator'],
+        g8: ['aisle'],
+        g9: ['boarding card', 'boarding pass'],
+        g10: ['passport'],
+        g11: ['insurance'],
+        g12: ['foreign currency'],
+        g13: ['suitcase'],
+        g14: ['shoulder bag'],
+        g15: ['bed and breakfast', 'b & b', 'b&b'],
+        g16: ['half-board', 'half board'],
+        g17: ['full-board', 'full board'],
+        g18: ['self-catering', 'self catering'],
+        g19: ['all-inclusive', 'all inclusive'],
+        g20: ['single'],
+        g21: ['double'],
+        g22: ['twin'],
+        g23: ['family'],
+        g24: ['en-suite', 'ensuite'],
+        g25: ['balcony', 'terrace'],
+        g26: ['reservation']
+      };
+
+      // Task 3: 10 idioms/expressions matching 1..10 -> A..J (10 pts)
+      const TASK3_REPLIES = [
+        { key: 'A', text: 'Really? I prefer to go somewhere a bit quieter, off the beaten track.' },
+        { key: 'B', text: "Wow! I didn't realise you were such a globetrotter!" },
+        { key: 'C', text: 'Poor you! You spent a whole day on the road.' },
+        { key: 'D', text: "Let's stop at the first hotel we find." },
+        { key: 'E', text: 'I would hate to live out of a suitcase like that.' },
+        { key: 'F', text: "Why don't we thumb a lift?" },
+        { key: 'G', text: "It sounds great. I've never been on an all-inclusive holiday." },
+        { key: 'H', text: "Yes, there's a nice B & B around the corner." },
+        { key: 'I', text: 'I know. I prefer to travel light.' },
+        { key: 'J', text: 'I experienced similar culture shock when I went to Vietnam.' }
+      ];
+
+      const TASK3_ITEMS = [
+        { id: 1, said: 'Where shall we stay?', answer: 'D' },
+        { id: 2, said: 'Can you recommend a good guest house in this area?', answer: 'H' },
+        { id: 3, said: 'Last year I went to Australia, Canada, Brazil, Argentina and China.', answer: 'B' },
+        { id: 4, said: "How are we going to get home? We haven't got enough money for a taxi.", answer: 'F' },
+        { id: 5, said: 'Last year, we went to one of those resorts where everything - food and drink - is free.', answer: 'G' },
+        { id: 6, said: "You don't have much luggage with you.", answer: 'I' },
+        { id: 7, said: 'On my first visit to Indonesia, I found everything so different from England.', answer: 'J' },
+        { id: 8, said: "We left London at 7 o'clock in the morning and didn't arrive in Inverness until 8 in the evening!", answer: 'C' },
+        { id: 9, said: 'I love going to busy, lively resorts for my holiday.', answer: 'A' },
+        { id: 10, said: 'I spend most of my life travelling, moving from one hotel to the other.', answer: 'E' }
+      ];
+
+      const TOTAL_POINTS = 57;
+      const task2aSelections = {}; // { [holidayId]: Set<string> }
+      let lastFocusedBankInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      /* =======================================================================
+         2. RENDERERS FOR ALL 4 EXERCISES
+      ======================================================================= */
+      function renderTask1() {
+        const container = document.getElementById('task1-container');
+        container.innerHTML = '';
+
+        TASK1_STAGES.forEach((stage) => {
+          const row = document.createElement('div');
+          row.className = stage.fixedOrder ? 'stage-row fixed-stage' : 'stage-row';
+
+          const sent = document.createElement('div');
+          sent.className = 'stage-sentence';
+          sent.innerHTML = `${stage.text}<span class="feedback-slot"></span>`;
+
+          const ctrl = document.createElement('div');
+          ctrl.className = 'stage-control';
+
+          if (stage.fixedOrder === 1) {
+            const pill = document.createElement('span');
+            pill.className = 'points-badge';
+            pill.textContent = 'Крок 1 (приклад)';
+            ctrl.appendChild(pill);
+          } else {
+            const lbl = document.createElement('label');
+            lbl.className = 'text-xs font-bold text-slate-600';
+            lbl.textContent = 'Крок:';
+
+            const sel = document.createElement('select');
+            sel.className = 't-select';
+            sel.dataset.t1 = stage.id;
+            sel.dataset.correctOrder = String(stage.correctOrder);
+            sel.setAttribute('aria-label', `Порядковий номер для: ${stage.text}`);
+
+            const def = document.createElement('option');
+            def.value = '';
+            def.textContent = '—';
+            sel.appendChild(def);
+
+            for (let n = 2; n <= 13; n += 1) {
+              const opt = document.createElement('option');
+              opt.value = String(n);
+              opt.textContent = `Крок ${n}`;
+              sel.appendChild(opt);
+            }
+
+            sel.addEventListener('change', () => {
+              sel.classList.remove('is-correct', 'is-wrong');
+              const fb = sent.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateProgressUI();
+            });
+
+            ctrl.append(lbl, sel);
+          }
+
+          row.append(sent, ctrl);
+          container.appendChild(row);
+        });
+      }
+
+      function renderTask2A() {
+        const container = document.getElementById('task2a-container');
+        container.innerHTML = '';
+
+        TASK2A_ITEMS.forEach((item) => {
+          task2aSelections[item.id] = new Set();
+
+          const card = document.createElement('div');
+          card.className = 'holiday-card';
+          card.dataset.t2aCard = String(item.id);
+
+          const top = document.createElement('div');
+          top.className = 'holiday-card-top';
+          top.innerHTML = `<span>${item.type}</span><span class="feedback-slot"></span>`;
+
+          const chipsWrap = document.createElement('div');
+          chipsWrap.className = 'place-chips';
+
+          PLACE_OPTIONS.forEach((pOpt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'place-pill';
+            btn.dataset.holiday = String(item.id);
+            btn.dataset.place = pOpt.code;
+            btn.textContent = pOpt.label;
+            btn.setAttribute('aria-pressed', 'false');
+
+            btn.addEventListener('click', () => {
+              const set = task2aSelections[item.id];
+              if (set.has(pOpt.code)) {
+                set.delete(pOpt.code);
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-pressed', 'false');
+              } else {
+                set.add(pOpt.code);
+                btn.classList.add('selected');
+                btn.setAttribute('aria-pressed', 'true');
+              }
+
+              chipsWrap.querySelectorAll('.place-pill').forEach((b) => {
+                b.classList.remove('graded-correct', 'graded-wrong');
+              });
+              const fb = top.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateProgressUI();
+            });
+
+            chipsWrap.appendChild(btn);
+          });
+
+          card.append(top, chipsWrap);
+          container.appendChild(card);
+        });
+      }
+
+      function makeGapInput(gapKey, widthClass) {
+        const wrap = document.createElement('span');
+        wrap.style.display = 'inline-flex';
+        wrap.style.alignItems = 'center';
+        wrap.style.flexWrap = 'wrap';
+        wrap.style.verticalAlign = 'middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = `t-input ${widthClass || 'w-32'}`;
+        inp.dataset.t2bGap = gapKey;
+        inp.dataset.accepted = JSON.stringify(TASK2B_ANSWERS[gapKey]);
+        inp.setAttribute('aria-label', `Пропуск ${gapKey}`);
+
+        inp.addEventListener('focus', () => {
+          lastFocusedBankInput = inp;
+        });
+
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          syncTask2BWordBank();
+          updateProgressUI();
+        });
+
+        inp.addEventListener('dblclick', () => {
+          if (inp.value.trim()) {
+            inp.value = '';
+            inp.classList.remove('is-correct', 'is-wrong');
+            const fb = wrap.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            syncTask2BWordBank();
+            updateProgressUI();
+          }
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function syncTask2BWordBank() {
+        const bank = document.getElementById('task2b-wordbank');
+        const inputs = Array.from(document.querySelectorAll('input[data-t2b-gap]'));
+        const used = new Set(inputs.map((i) => normalize(i.value)).filter(Boolean));
+        bank.querySelectorAll('.bank-chip').forEach((chip) => {
+          chip.classList.toggle('chip-used', used.has(normalize(chip.dataset.word)));
+        });
+      }
+
+      function renderTask2B() {
+        const bank = document.getElementById('task2b-wordbank');
+        bank.innerHTML = '';
+
+        TASK2B_BANK.forEach((word) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'bank-chip';
+          chip.dataset.word = word;
+          chip.textContent = word;
+
+          chip.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll('input[data-t2b-gap]'));
+            let target = null;
+            if (lastFocusedBankInput && document.activeElement === lastFocusedBankInput) {
+              target = lastFocusedBankInput;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = word;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                lastFocusedBankInput = nextEmpty;
+              } else {
+                lastFocusedBankInput = target;
+              }
+
+              syncTask2BWordBank();
+              updateProgressUI();
+            }
+          });
+
+          bank.appendChild(chip);
+        });
+
+        const container = document.getElementById('task2b-container');
+        container.innerHTML = '';
+
+        const g = (key, w) => makeGapInput(key, w || 'w-32');
+
+        const p1 = document.createElement('p');
+        p1.append('1. We’re planning a(n) ', g('g1', 'w-24'), ' to the seaside at the weekend.');
+
+        const p2 = document.createElement('p');
+        p2.append('2. The ', g('g2', 'w-28'), ' from Southampton to New York by ship took about five days.');
+
+        const p3 = document.createElement('p');
+        p3.append('3. The best way to see London is by taking a guided ', g('g3', 'w-24'), '.');
+
+        const p4 = document.createElement('p');
+        p4.append('4. Last year they went on a train ', g('g4', 'w-28'), ' across China.');
+
+        const p5 = document.createElement('p');
+        p5.append('5. James is going on a business ', g('g5', 'w-24'), ' to Singapore next week.');
+
+        const p6 = document.createElement('p');
+        p6.append('6. We went to the ', g('g6', 'w-36'), ' on the High Street to book our holiday, but they were informed by the ', g('g7', 'w-36'), ' that there were no more places left.');
+
+        const p7 = document.createElement('p');
+        p7.append('7. (At the airport check-in desk) Would you like a seat by the window or one by the ', g('g8', 'w-24'), '?');
+
+        const p8 = document.createElement('p');
+        p8.append('8. Here’s your ticket and ', g('g9', 'w-36'), '. You’re in 33B. It’s a no smoking seat.');
+
+        const p9 = document.createElement('p');
+        p9.append("9. I’ve just made a list of the things I need to take on holiday with me. First of all I need my ", g('g10', 'w-28'), ' so that I can enter the country. I must get my ', g('g11', 'w-28'), ' in case I have an accident or lose something important. I have to go to the bank to get some ', g('g12', 'w-40'), ' and cheques? Oh, and of course I need a ', g('g13', 'w-28'), ' to carry my clothes and other things. I’ll also take a ', g('g14', 'w-36'), ' to carry my camera, some books and other bits and pieces.');
+
+        const p10 = document.createElement('p');
+        p10.append('10. Quattro Vientos Holiday Club offers a variety of accommodation options. If you want a bedroom and something to eat in the morning, they have ', g('g15', 'w-44'), ' accommodation. If you prefer to have breakfast and dinner, you can stay on a ', g('g16', 'w-32'), ' basis. If you want breakfast, lunch and dinner, you can stay on a ', g('g17', 'w-32'), ' basis. They also have rooms with cooking facilities if you want to prepare your own food and stay on a ', g('g18', 'w-36'), ' basis. Alternatively, if you want all your meals and drinks included, you can stay on an ', g('g19', 'w-36'), ' basis.');
+
+        const p11 = document.createElement('p');
+        p11.append(
+          '11. ',
+          g('g20', 'w-24'),
+          ' rooms in the hotel have just one small bed. ',
+          g('g21', 'w-24'),
+          ' rooms have one large bed. ',
+          g('g22', 'w-24'),
+          ' rooms have two small beds. ',
+          g('g23', 'w-24'),
+          ' rooms have one large bed and two small beds. Most of the rooms are ',
+          g('g24', 'w-28'),
+          ' with their own private bath or shower. All rooms have a ',
+          g('g25', 'w-28'),
+          ' or a terrace with a view of the sea. Telephone 01645 98109 to make a ',
+          g('g26', 'w-32'),
+          '.'
+        );
+
+        container.append(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+      }
+
+      function renderTask3() {
+        const container = document.getElementById('task3-container');
+        container.innerHTML = '';
+
+        TASK3_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'idiom-row';
+
+          const said = document.createElement('div');
+          said.className = 'idiom-said';
+          said.innerHTML = `<span style="color:#059669;font-weight:800;margin-right:0.4rem;">${item.id}.</span>${item.said}<span class="feedback-slot"></span>`;
+
+          const sel = document.createElement('select');
+          sel.className = 't-select';
+          sel.dataset.t3 = String(item.id);
+          sel.dataset.answer = item.answer;
+          sel.setAttribute('aria-label', `Відповідь для репліки ${item.id}`);
+
+          const def = document.createElement('option');
+          def.value = '';
+          def.textContent = 'Оберіть відповідь (A–J)...';
+          sel.appendChild(def);
+
+          TASK3_REPLIES.forEach((rep) => {
+            const opt = document.createElement('option');
+            opt.value = rep.key;
+            opt.textContent = `${rep.key}. ${rep.text}`;
+            sel.appendChild(opt);
+          });
+
+          sel.addEventListener('change', () => {
+            sel.classList.remove('is-correct', 'is-wrong');
+            const fb = said.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            updateProgressUI();
+          });
+
+          row.append(said, sel);
+          container.appendChild(row);
+        });
+      }
+
+      /* =======================================================================
+         3. PROGRESS, GRADING & RESULTS SUMMARY (NO EXPECTED ANSWERS SHOWN)
+      ======================================================================= */
+      function updateProgressUI() {
+        let filled = 0;
+
+        // Task 1: 12 selects
+        document.querySelectorAll('select[data-t1]').forEach((s) => {
+          if (s.value) filled += 1;
+        });
+
+        // Task 2A: 9 holiday cards
+        TASK2A_ITEMS.forEach((item) => {
+          if (task2aSelections[item.id] && task2aSelections[item.id].size > 0) {
+            filled += 1;
+          }
+        });
+
+        // Task 2B: 26 inputs
+        document.querySelectorAll('input[data-t2b-gap]').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        // Task 3: 10 selects
+        document.querySelectorAll('select[data-t3]').forEach((s) => {
+          if (s.value) filled += 1;
+        });
+
+        const pct = Math.round((filled / TOTAL_POINTS) * 100);
+        document.getElementById('answered-counter').textContent = `${filled} / ${TOTAL_POINTS}`;
+        document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      }
+
+      function clearAllGrading() {
+        document.querySelectorAll('.t-input, .t-select').forEach((el) => {
+          el.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.place-pill').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function evaluateAll() {
+        clearAllGrading();
+
+        // 1. Task 1 (12 points)
+        let t1Score = 0;
+        document.querySelectorAll('select[data-t1]').forEach((sel) => {
+          const val = sel.value;
+          const expected = sel.dataset.correctOrder;
+          const isRight = val !== '' && val === expected;
+          const slot = sel.closest('.stage-row')?.querySelector('.feedback-slot');
+
+          sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) t1Score += 1;
+          setBadge(slot, isRight, val === '');
+        });
+
+        // 2. Task 2A (9 points)
+        let t2aScore = 0;
+        TASK2A_ITEMS.forEach((item) => {
+          const chosenSet = task2aSelections[item.id] || new Set();
+          const expectedSet = new Set(item.expected);
+
+          // Highlight each chosen pill green if in expected, red if not in expected
+          chosenSet.forEach((code) => {
+            const btn = document.querySelector(`.place-pill[data-holiday="${item.id}"][data-place="${code}"]`);
+            if (btn) {
+              btn.classList.add(expectedSet.has(code) ? 'graded-correct' : 'graded-wrong');
+            }
+          });
+
+          const allExpectedPicked = item.expected.every((code) => chosenSet.has(code));
+          const noExtraPicked = Array.from(chosenSet).every((code) => expectedSet.has(code));
+          const isRight = chosenSet.size > 0 && allExpectedPicked && noExtraPicked;
+          const slot = document.querySelector(`[data-t2a-card="${item.id}"] .feedback-slot`);
+
+          if (isRight) t2aScore += 1;
+          setBadge(slot, isRight, chosenSet.size === 0);
+        });
+
+        // 3. Task 2B (26 points)
+        let t2bScore = 0;
+        document.querySelectorAll('input[data-t2b-gap]').forEach((inp) => {
+          const accepted = JSON.parse(inp.dataset.accepted || '[]');
+          const raw = inp.value.trim();
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && accepted.some((a) => normalize(a) === norm);
+          const slot = inp.parentElement?.querySelector('.feedback-slot');
+
+          inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) t2bScore += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+
+        // 4. Task 3 (10 points)
+        let t3Score = 0;
+        document.querySelectorAll('select[data-t3]').forEach((sel) => {
+          const val = sel.value;
+          const expected = sel.dataset.answer;
+          const isRight = val !== '' && val === expected;
+          const slot = sel.closest('.idiom-row')?.querySelector('.feedback-slot');
+
+          sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) t3Score += 1;
+          setBadge(slot, isRight, val === '');
+        });
+
+        const breakdown = [
+          { name: 'Вправа 1: Stage Order', earned: t1Score, max: 12 },
+          { name: 'Вправа 2А: Holidays & Places', earned: t2aScore, max: 9 },
+          { name: 'Вправа 2Б: Vocabulary Gaps', earned: t2bScore, max: 26 },
+          { name: 'Вправа 3: Idioms & Replies', earned: t3Score, max: 10 }
+        ];
+
+        const totalEarned = t1Score + t2aScore + t2bScore + t3Score;
+        const pct = Math.round((totalEarned / TOTAL_POINTS) * 100);
+
+        displayResultsPanel(totalEarned, TOTAL_POINTS, pct, breakdown);
+      }
+
+      function displayResultsPanel(earned, max, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-val').textContent = `${earned} / ${max}`;
+        document.getElementById('total-pct-val').textContent = `${pct}%`;
+        document.getElementById('summary-meter-pct').textContent = `${pct}%`;
+        document.getElementById('summary-meter-fill').style.width = `${pct}%`;
+
+        let note = 'Чудовий результат! Ви впевнено володієте лексикою подорожей, транспорту та відпочинку.';
+        if (pct < 50) {
+          note = 'Варто ще раз повторити лексику подорожей, типи розміщення та сталі вирази і спробувати виконати завдання уважніше.';
+        } else if (pct < 80) {
+          note = 'Хороший результат! Зверніть увагу на пункти, позначені червоним, та спробуйте покращити бал.';
+        }
+        document.getElementById('results-note').textContent = note;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const color = itemPct >= 80 ? '#10b981' : itemPct >= 50 ? '#2563eb' : '#f59e0b';
+
+          const card = document.createElement('div');
+          card.className = 'breakdown-card';
+          card.innerHTML = `
+            <div class="breakdown-card-name">${b.name}</div>
+            <div class="breakdown-card-stat">
+              <span class="breakdown-card-pts">${b.earned} / ${b.max}</span>
+              <span class="breakdown-card-pct">${itemPct}%</span>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-fill" style="width:${itemPct}%;background-color:${color};"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.add('is-visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].t-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('select.t-select').forEach((sel) => {
+          sel.value = '';
+        });
+        Object.keys(task2aSelections).forEach((k) => {
+          task2aSelections[k].clear();
+        });
+        document.querySelectorAll('.place-pill').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+          btn.setAttribute('aria-pressed', 'false');
+        });
+        clearAllGrading();
+        syncTask2BWordBank();
+        lastFocusedBankInput = null;
+        document.getElementById('results-panel').classList.remove('is-visible');
+        updateProgressUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =======================================================================
+         4. INITIALIZATION
+      ======================================================================= */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderTask1();
+        renderTask2A();
+        renderTask2B();
+        renderTask3();
+        updateProgressUI();
+
+        document.getElementById('check-btn').addEventListener('click', evaluateAll);
+        document.getElementById('top-check-btn').addEventListener('click', evaluateAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+      });
+    })();
+  </script>
+</body>
+</html>

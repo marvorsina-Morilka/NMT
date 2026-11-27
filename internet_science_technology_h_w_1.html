@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTERNET, SCIENCE, TECHNOLOGY h-w 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --accent: #2563eb;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.7;
+    }
+
+    .cloze-select {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cloze-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .cloze-select.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .cloze-select.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .mcq-btn.selected {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .mcq-btn.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .mcq-btn.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            🔬
+          </span>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            INTERNET, SCIENCE, TECHNOLOGY h-w 1
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови • Максимум: <strong class="text-slate-700">22 бали</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 22
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1: Modern science (10-gap cloze text, 10 points)
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1 • Reading &amp; Vocabulary
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Modern science (1–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте текст про розвиток сучасної науки та оберіть правильний варіант (A, B, C або D) для кожного пропуску (1–10).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <!-- Cloze Text -->
+      <article id="ex1-text" class="mt-5 p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-slate-800 text-base leading-loose space-y-4">
+        <!-- Populated dynamically via JS -->
+      </article>
+
+      <!-- Reference Options Grid for Exercise 1 -->
+      <div class="mt-6">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+          Варіанти відповідей до пропусків 1–10
+        </h3>
+        <div id="ex1-options-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2: Choose the correct answer (12 MCQs, 12 points)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2 • Choose the correct answer
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Choose the correct answer (1–12)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильне слово або прийменник (A, B, C або D) у кожному реченні (1–12).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          12 балів
+        </span>
+      </div>
+
+      <div id="ex2-container" class="mt-5 space-y-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACTION BUTTONS ("Перевірити результати" & "Скинути")
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання «INTERNET, SCIENCE, TECHNOLOGY h-w 1»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити результати», щоб побачити загальний бал, відсоток виконання та розбивку по вправах.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «INTERNET, SCIENCE, TECHNOLOGY h-w 1»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 22</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <span>Загальний прогрес</span>
+          <span id="overall-progress-label">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Exercise-by-Exercise Breakdown -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXERCISE DATA & ANSWER KEYS (10 + 12 = 22 points total)
+      // =========================================================================
+
+      // Exercise 1: Modern science (10 gaps, 1 point each = 10 points)
+      const EX1_GAPS = [
+        {
+          id: 1,
+          options: [
+            { key: 'A', word: 'physical' },
+            { key: 'B', word: 'natural' },
+            { key: 'C', word: 'typical' },
+            { key: 'D', word: 'real' }
+          ],
+          correct: 'B'
+        },
+        {
+          id: 2,
+          options: [
+            { key: 'A', word: 'create' },
+            { key: 'B', word: 'invent' },
+            { key: 'C', word: 'construct' },
+            { key: 'D', word: 'discover' }
+          ],
+          correct: 'D'
+        },
+        {
+          id: 3,
+          options: [
+            { key: 'A', word: 'route' },
+            { key: 'B', word: 'method' },
+            { key: 'C', word: 'way' },
+            { key: 'D', word: 'technique' }
+          ],
+          correct: 'C'
+        },
+        {
+          id: 4,
+          options: [
+            { key: 'A', word: 'aims' },
+            { key: 'B', word: 'reasons' },
+            { key: 'C', word: 'causes' },
+            { key: 'D', word: 'impulses' }
+          ],
+          correct: 'C'
+        },
+        {
+          id: 5,
+          options: [
+            { key: 'A', word: 'calculate' },
+            { key: 'B', word: 'estimate' },
+            { key: 'C', word: 'measure' },
+            { key: 'D', word: 'test' }
+          ],
+          correct: 'D'
+        },
+        {
+          id: 6,
+          options: [
+            { key: 'A', word: 'experiment' },
+            { key: 'B', word: 'research' },
+            { key: 'C', word: 'attempt' },
+            { key: 'D', word: 'analysis' }
+          ],
+          correct: 'A'
+        },
+        {
+          id: 7,
+          options: [
+            { key: 'A', word: 'development' },
+            { key: 'B', word: 'movement' },
+            { key: 'C', word: 'progress' },
+            { key: 'D', word: 'evolution' }
+          ],
+          correct: 'C'
+        },
+        {
+          id: 8,
+          options: [
+            { key: 'A', word: 'research' },
+            { key: 'B', word: 'experiment' },
+            { key: 'C', word: 'discovery' },
+            { key: 'D', word: 'education' }
+          ],
+          correct: 'A'
+        },
+        {
+          id: 9,
+          options: [
+            { key: 'A', word: 'award' },
+            { key: 'B', word: 'prize' },
+            { key: 'C', word: 'gift' },
+            { key: 'D', word: 'reward' }
+          ],
+          correct: 'D'
+        },
+        {
+          id: 10,
+          options: [
+            { key: 'A', word: 'clear' },
+            { key: 'B', word: 'true' },
+            { key: 'C', word: 'accurate' },
+            { key: 'D', word: 'actual' }
+          ],
+          correct: 'A'
+        }
+      ];
+
+      // Exercise 2: Choose the correct answer (12 items, 1 point each = 12 points)
+      const EX2_ITEMS = [
+        {
+          id: 1,
+          prefix: 'I don’t think people should be allowed to perform experiments ',
+          suffix: ' animals.',
+          options: [
+            { key: 'A', text: 'for' },
+            { key: 'B', text: 'over' },
+            { key: 'C', text: 'on' },
+            { key: 'D', text: 'to' }
+          ],
+          correct: 'C'
+        },
+        {
+          id: 2,
+          prefix: 'There was an explosion in technology ',
+          suffix: ' the beginning of the 20th century.',
+          options: [
+            { key: 'A', text: 'in' },
+            { key: 'B', text: 'at' },
+            { key: 'C', text: 'through' },
+            { key: 'D', text: 'on' }
+          ],
+          correct: 'B'
+        },
+        {
+          id: 3,
+          prefix: 'Let’s face ',
+          suffix: ' – we are destroying the environment and we need to do something now.',
+          options: [
+            { key: 'A', text: 'truth' },
+            { key: 'B', text: 'facts' },
+            { key: 'C', text: 'things' },
+            { key: 'D', text: 'information' }
+          ],
+          correct: 'B'
+        },
+        {
+          id: 4,
+          prefix: 'The distance from the Earth to the Sun is, ',
+          suffix: ' average, about 149 million kilometres.',
+          options: [
+            { key: 'A', text: 'by' },
+            { key: 'B', text: 'on' },
+            { key: 'C', text: 'from' },
+            { key: 'D', text: 'in' }
+          ],
+          correct: 'B'
+        },
+        {
+          id: 5,
+          prefix: 'It’s amazing that creatures survive ',
+          suffix: ' the bottom of the ocean.',
+          options: [
+            { key: 'A', text: 'in' },
+            { key: 'B', text: 'by' },
+            { key: 'C', text: 'at' },
+            { key: 'D', text: 'to' }
+          ],
+          correct: 'C'
+        },
+        {
+          id: 6,
+          prefix: 'Fox Talbot ',
+          suffix: ' the first photograph in 1835.',
+          options: [
+            { key: 'A', text: 'gave' },
+            { key: 'B', text: 'did' },
+            { key: 'C', text: 'drew' },
+            { key: 'D', text: 'took' }
+          ],
+          correct: 'D'
+        },
+        {
+          id: 7,
+          prefix: 'Researchers have ',
+          suffix: ' to the conclusion that your personality is affected by your genes.',
+          options: [
+            { key: 'A', text: 'come' },
+            { key: 'B', text: 'got' },
+            { key: 'C', text: 'reached' },
+            { key: 'D', text: 'arrived' }
+          ],
+          correct: 'A'
+        },
+        {
+          id: 8,
+          prefix: 'Do you mind if I just ',
+          suffix: ' a quick phone call from here?',
+          options: [
+            { key: 'A', text: 'do' },
+            { key: 'B', text: 'take' },
+            { key: 'C', text: 'have' },
+            { key: 'D', text: 'make' }
+          ],
+          correct: 'D'
+        },
+        {
+          id: 9,
+          prefix: 'Many lives were saved ',
+          suffix: ' the introduction of antibiotics.',
+          options: [
+            { key: 'A', text: 'into' },
+            { key: 'B', text: 'at' },
+            { key: 'C', text: 'with' },
+            { key: 'D', text: 'in' }
+          ],
+          correct: 'C'
+        },
+        {
+          id: 10,
+          prefix: 'The ',
+          suffix: ' of the nuclear accident is still unknown.',
+          options: [
+            { key: 'A', text: 'reason' },
+            { key: 'B', text: 'cause' },
+            { key: 'C', text: 'base' },
+            { key: 'D', text: 'motive' }
+          ],
+          correct: 'B'
+        },
+        {
+          id: 11,
+          prefix: 'My father works at the university, doing research ',
+          suffix: ' weather control.',
+          options: [
+            { key: 'A', text: 'on' },
+            { key: 'B', text: 'to' },
+            { key: 'C', text: 'of' },
+            { key: 'D', text: 'from' }
+          ],
+          correct: 'A'
+        },
+        {
+          id: 12,
+          prefix: 'The telescope will photograph distant galaxies, ',
+          suffix: ' an attempt to understand their past.',
+          options: [
+            { key: 'A', text: 'on' },
+            { key: 'B', text: 'for' },
+            { key: 'C', text: 'with' },
+            { key: 'D', text: 'in' }
+          ],
+          correct: 'D'
+        }
+      ];
+
+      // =========================================================================
+      // 2. RENDERERS
+      // =========================================================================
+      function createClozeSelect(gapId) {
+        const gapObj = EX1_GAPS.find((g) => g.id === gapId);
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const sel = document.createElement('select');
+        sel.dataset.ex = 'ex1';
+        sel.dataset.id = String(gapId);
+        sel.className = 'cloze-select';
+        sel.setAttribute('aria-label', `Gap ${gapId}`);
+
+        const defOpt = document.createElement('option');
+        defOpt.value = '';
+        defOpt.textContent = `(${gapId})`;
+        sel.appendChild(defOpt);
+
+        if (gapObj) {
+          gapObj.options.forEach((o) => {
+            const opt = document.createElement('option');
+            opt.value = o.key;
+            opt.textContent = `${o.key}: ${o.word}`;
+            sel.appendChild(opt);
+          });
+        }
+
+        sel.addEventListener('change', () => {
+          sel.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          updateFilledCount();
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(sel, fb);
+        return wrap;
+      }
+
+      function renderExercise1() {
+        const textContainer = document.getElementById('ex1-text');
+        textContainer.innerHTML = '';
+
+        const title = document.createElement('div');
+        title.className = 'font-bold text-slate-900 text-lg border-b border-slate-200 pb-2';
+        title.textContent = 'Modern science';
+
+        const p1 = document.createElement('p');
+        p1.append('It seems entirely ');
+        p1.append(createClozeSelect(1));
+        p1.append(' to us that there are teams of scientists in universities and other institutions around the world, attempting to ');
+        p1.append(createClozeSelect(2));
+        p1.append(' the way the world works. However, it hasn’t always been that ');
+        p1.append(createClozeSelect(3));
+        p1.append('. Although the scientific method is now four or five hundred years old, the ancient Greeks, for example, believed that they could work out the ');
+        p1.append(createClozeSelect(4));
+        p1.append(' of natural events just by the power of thought.');
+
+        const p2 = document.createElement('p');
+        p2.append('During the 17th century, more and more people began to realise that they could ');
+        p2.append(createClozeSelect(5));
+        p2.append(' their scientific ideas by designing a relevant ');
+        p2.append(createClozeSelect(6));
+        p2.append(' and seeing what happened. A lot of ');
+        p2.append(createClozeSelect(7));
+        p2.append(' was made in this way by individual scientists. These men and women often worked alone, carrying out ');
+        p2.append(createClozeSelect(8));
+        p2.append(' into many different areas of science, and they often received very little ');
+        p2.append(createClozeSelect(9));
+        p2.append(' for their hard work. At the start of the 20th century, though, it became ');
+        p2.append(createClozeSelect(10));
+        p2.append(' that science was becoming more complicated and more expensive. The individual scientist disappeared, to be replaced by highly qualified teams of experts. Modern science was born.');
+
+        textContainer.append(title, p1, p2);
+
+        // Options table/cards below text for easy reference
+        const grid = document.getElementById('ex1-options-grid');
+        grid.innerHTML = '';
+
+        EX1_GAPS.forEach((gap) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs';
+          const lines = gap.options
+            .map((o) => `<div class="py-0.5 text-slate-700"><strong class="text-slate-900">${o.key}</strong> ${o.word}</div>`)
+            .join('');
+          card.innerHTML = `<div class="font-bold text-blue-700 mb-1">Пропуск ${gap.id}</div>${lines}`;
+          grid.appendChild(card);
+        });
+      }
+
+      function renderExercise2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        EX2_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50/85 border border-slate-200/80 space-y-3';
+          card.dataset.q = String(item.id);
+
+          const sentence = document.createElement('div');
+          sentence.className = 'text-sm sm:text-base text-slate-800 leading-relaxed';
+          sentence.innerHTML = `<strong class="text-indigo-700 mr-1.5">${item.id}.</strong>${item.prefix}<span class="inline-block px-2.5 py-0.5 mx-0.5 rounded bg-white border border-slate-300 font-bold text-slate-400">......</span>${item.suffix}<span class="feedback-slot"></span>`;
+
+          const optsGrid = document.createElement('div');
+          optsGrid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+
+          item.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(item.id);
+            btn.dataset.key = opt.key;
+            btn.innerHTML = `<strong class="mr-1.5">${opt.key}</strong>${opt.text}`;
+            btn.className = 'mcq-btn px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 hover:border-blue-500 text-left transition cursor-pointer';
+
+            btn.addEventListener('click', () => {
+              optsGrid.querySelectorAll('.mcq-btn').forEach((b) => {
+                b.classList.remove('selected', 'graded-correct', 'graded-wrong');
+              });
+              btn.classList.add('selected');
+              const fb = card.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            optsGrid.appendChild(btn);
+          });
+
+          card.append(sentence, optsGrid);
+          container.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 3. PROGRESS, GRADING & BREAKDOWN (NO ANSWERS REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+
+        document.querySelectorAll('select.cloze-select').forEach((sel) => {
+          if (sel.value) filled += 1;
+        });
+
+        EX2_ITEMS.forEach((item) => {
+          if (document.querySelector(`.mcq-btn[data-q="${item.id}"].selected`)) {
+            filled += 1;
+          }
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('select.cloze-select').forEach((sel) => {
+          sel.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.mcq-btn').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не обрано</span>';
+        }
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // 1. Exercise 1 (10 points)
+        let ex1Score = 0;
+        EX1_GAPS.forEach((gap) => {
+          const sel = document.querySelector(`select[data-ex="ex1"][data-id="${gap.id}"]`);
+          const slot = sel ? sel.parentElement.querySelector('.feedback-slot') : null;
+          const val = sel ? sel.value : '';
+          const isRight = val !== '' && val === gap.correct;
+
+          if (sel) sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) ex1Score += 1;
+          setBadge(slot, isRight, val === '');
+        });
+
+        // 2. Exercise 2 (12 points)
+        let ex2Score = 0;
+        EX2_ITEMS.forEach((item) => {
+          const selectedBtn = document.querySelector(`.mcq-btn[data-q="${item.id}"].selected`);
+          const chosenKey = selectedBtn ? selectedBtn.dataset.key : null;
+          const isRight = chosenKey === item.correct;
+          const card = document.querySelector(`#ex2-container > div[data-q="${item.id}"]`);
+          const slot = card ? card.querySelector('.feedback-slot') : null;
+
+          if (selectedBtn) {
+            selectedBtn.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+
+          if (isRight) ex2Score += 1;
+          setBadge(slot, isRight, !chosenKey);
+        });
+
+        const breakdown = [
+          { title: 'Вправа 1: Modern science', earned: ex1Score, max: 10 },
+          { title: 'Вправа 2: Choose the correct answer', earned: ex2Score, max: 12 }
+        ];
+
+        const totalEarned = breakdown.reduce((sum, b) => sum + b.earned, 0);
+        const totalMax = breakdown.reduce((sum, b) => sum + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        showResultsPanel(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function showResultsPanel(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('overall-progress-label').textContent = `${pct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+        let comment = 'Чудовий результат! Ви добре опрацювали лексику та колокації на тему науки й технологій.';
+        if (pct < 50) {
+          comment = 'Варто ще раз переглянути контекст речень та повторити колокації й прийменники.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Зверніть увагу на пункти, позначені червоним, та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('select.cloze-select').forEach((sel) => {
+          sel.value = '';
+        });
+        document.querySelectorAll('.mcq-btn').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+        });
+        clearFeedback();
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderExercise1();
+        renderExercise2();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

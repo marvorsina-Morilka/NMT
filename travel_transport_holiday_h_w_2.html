@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAVEL, TRANSPORT, HOLIDAY h/w-2</title>
+  <style>
+    /* =========================================================================
+       WARM SKY / TEAL / SAND EDUCATIONAL PALETTE (ZERO EXTERNAL ASSETS)
+    ========================================================================= */
+    :root {
+      --bg-page: #f4f8f7;
+      --bg-sand: #fbf8f1;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f7faf9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-sand: #eadfc8;
+      --border-strong: #cbd5e1;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --sky-soft: #f0f9ff;
+      --sky-text: #0369a1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(15, 23, 42, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & PROGRESS BAR
+    ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.32rem;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-sand);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================================
+       BUTTONS & CARDS
+    ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.75rem;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sky-text);
+      background-color: var(--sky-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 7px;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .points-badge {
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       TRAVELER REVIEW CARDS (A–D)
+    ========================================================================= */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .review-card {
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .reviewer-badge {
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 9px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .reviewer-trip {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+
+    .review-body {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    /* =========================================================================
+       COMPREHENSION QUESTIONS (1–15) & A–D BUTTONS
+    ========================================================================= */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .q-row {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 820px) {
+      .q-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    }
+
+    .q-prompt {
+      flex: 1;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .q-num {
+      color: var(--accent);
+      font-weight: 800;
+      margin-right: 0.35rem;
+    }
+
+    .q-status {
+      display: none;
+      margin-left: 0.45rem;
+      padding: 0.08rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .q-status.show-ok {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .q-status.show-err {
+      display: inline-block;
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .abcd-group {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 820px) {
+      .abcd-group {
+        min-width: 240px;
+      }
+    }
+
+    .abcd-btn {
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .abcd-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .abcd-btn.selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Highlight ONLY the user's selected choice green or red without revealing the key */
+    .abcd-btn.graded-correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .abcd-btn.graded-wrong {
+      background-color: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* =========================================================================
+       ACTION BAR & RESULTS PANEL
+    ========================================================================= */
+    .action-bar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .action-bar h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .action-bar p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .results-panel {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .results-panel {
+        padding: 2rem;
+      }
+    }
+
+    .results-panel.is-visible {
+      display: block;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .results-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-hover);
+      background-color: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.35rem;
+    }
+
+    .results-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .results-note {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .score-cards {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .score-box.green {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .score-box.blue {
+      background-color: var(--sky-soft);
+      border: 1px solid #bae6fd;
+    }
+
+    .score-box-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-box.green .score-box-label {
+      color: var(--accent-hover);
+    }
+
+    .score-box.blue .score-box-label {
+      color: var(--sky-text);
+    }
+
+    .score-box-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+    }
+
+    .score-box.green .score-box-val {
+      color: #064e3b;
+    }
+
+    .score-box.blue .score-box-val {
+      color: #0c4a6e;
+    }
+
+    .summary-meter {
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .summary-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-meter-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .summary-meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      border-radius: var(--radius-full);
+      transition: width 0.45s ease;
+    }
+
+    .breakdown-title {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .breakdown-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background-color: #ffffff;
+    }
+
+    .breakdown-table th,
+    .breakdown-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .breakdown-table th {
+      background-color: var(--bg-sand);
+      font-weight: 800;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .breakdown-table tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">T2</span>
+          <div>
+            <h1 class="brand-title">TRAVEL, TRANSPORT, HOLIDAY h/w-2</h1>
+            <p class="brand-subtitle">EXTREME TRAVEL! • Вправа 1 (15 запитань) • Максимум: <strong>15 балів</strong></p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="progress-pill">
+            <span>Відповідей:</span>
+            <span id="answered-count">0 / 15</span>
+          </div>
+          <button type="button" id="top-check-btn" class="btn btn-primary">
+            Перевірити результати
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" aria-hidden="true">
+      <div id="top-progress-bar" class="progress-bar-fill"></div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- Reading Passage: ONLINE TODAY: Four travelers review their holiday experiences -->
+    <section aria-labelledby="passage-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Текст для читання • EXTREME TRAVEL!</span>
+          <h2 id="passage-heading" class="section-title">
+            ONLINE TODAY: Four travelers review their holiday experiences
+          </h2>
+          <p class="section-desc">
+            Прочитайте відгуки чотирьох мандрівників (A–D) про їхні екстремальні подорожі, щоб виконати Вправу 1.
+          </p>
+        </div>
+        <a href="#exercise-1-section" class="btn btn-secondary">
+          Перейти до запитань (1–15)
+        </a>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-top">
+            <span class="reviewer-badge">A</span>
+            <div>
+              <h3 class="reviewer-name">A. Jacek</h3>
+              <p class="reviewer-trip">Costa Rica Wildlife Expedition</p>
+            </div>
+          </div>
+          <p class="review-body">
+            Never again! In the whole three months I was there, it must have poured every single day. It isn't much fun wearing soaking clothes all day, and especially not when you're trying to get to sleep. I know that the world "rainforest" should have given me a clue, but I felt that the holiday literature did not give an adequate warning of what to expect. As a result, many of us (including me!) arrived without all the right gear or equipment for a jungle expedition, and the attitude of the tour leader was pretty unsympathetic. What's more, her rather relaxed attitude to safety did little for my peace of mind. Much of the wildlife there is deadly poisonous, but we were given very little advice on how to protect ourselves. I used to lie awake in my tiny tent all night, petrified of spiders and convinced I'd got all kinds of infectious diseases. All in all, I would rate the trip as two stars - the forests were beautiful, but the organizations was poor.
+          </p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="reviewer-badge">B</span>
+            <div>
+              <h3 class="reviewer-name">B. Lucy</h3>
+              <p class="reviewer-trip">Moroccan Off-road Safari</p>
+            </div>
+          </div>
+          <p class="review-body">
+            The Safari is more than a holiday! it's an experience that will stay with me for a lifetime. The tour began in Marrakech, where my family and I met our guide, Azef, and were given the keys to our specially-built off-road vehicle. We traveled across dunes and rocks from dawn to dusk, enjoying some very generous local hospitality at night. The desert was simply breathtaking, although the contrast between the scorching daytime temperatures and nighttime frost did take some getting used to. After a few days, we were glad to feel a light breeze in the mountains, although we did have a bit of a hiccup on the second day when Dad managed to get us completely stuck in a gorge! Fortunately, as well as being a wonderfully informative guide, Azef turned out to be a brilliant mechanic too, and much to our astonishment soon had us out of the river. Despite our little accident, we all enjoyed ourselves hugely. The ever-changing scenery was spectacular, and the local expertise was invaluable. I would wholeheartedly recommend this trip to anyone looking for something a bit "different".
+          </p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="reviewer-badge">C</span>
+            <div>
+              <h3 class="reviewer-name">C. Yara</h3>
+              <p class="reviewer-trip">Trek Kilimanjaro</p>
+            </div>
+          </div>
+          <p class="review-body">
+            Like many amateurs, I'd heard the descriptions of "gentle slopes" and "mild climate" on the travel programs and romantically assumed that climbing Kilimanjaro would be all about the great views. I soon found out that it would also require higher levels of strength and ability than I possessed. Kilimanjaro may have temperate weather at its base, but as we got closer to the top of the volcano we encountered huge, forbidding glaciers, and my breath froze on my face. Disappointingly for me, I never made it to the summit. I suffered dizziness as a result of climbing at such high altitudes, and my expedition leader refused to let me climb any further. At the time, I was extremely upset and even angry about this, and felt like I'd wasted my money. But the tour company offered me half price off a return climb next year, which is pretty generous of them. So watch this space I'll let you know how it goes!
+          </p>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="reviewer-badge">D</span>
+            <div>
+              <h3 class="reviewer-name">D. Andrea</h3>
+              <p class="reviewer-trip">Storm Chasers USA</p>
+            </div>
+          </div>
+          <p class="review-body">
+            I'd been saving for this holiday for the last five years, and it didn't disappoint. We saw giant hailstones almost the size of golf balls and stood in the downpour of three big thunderstorms. But the best experience came on the last day, actually when we were heading back to the airport. I'd seen tornadoes on TV before, but nothing really compares to the sheer thrill and terror - you experience when you feel one blow past, ripping up fences and building just meters away from you. I'd rate this holiday as four stars -the tour guides were great, and the extreme weather itself was beyond brilliant. But I did get a bit fed up with the mini-van, especially when it was hot and humid outside. It would have been nice to get out more, instead of just going from one uncomfortable motel to another. We covered huge stretches of country every day, with no chance to fit in any "normal" holiday activities like sightseeing or shopping.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Exercise 1: Reading Comprehension (Questions 1–15, 1 point each = 15 points) -->
+    <section id="exercise-1-section" aria-labelledby="ex1-heading" class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker">Вправа 1 • Reading Comprehension (1–15)</span>
+          <h2 id="ex1-heading" class="section-title">
+            Which reviewer mentions...? (15 запитань)
+          </h2>
+          <p class="section-desc">
+            Для кожного запитання (1–15) оберіть мандрівника <strong>A, B, C або D</strong>. Кожного мандрівника можна обрати більше одного разу.
+          </p>
+        </div>
+        <span class="points-badge">15 балів</span>
+      </div>
+
+      <div id="questions-container" class="questions-list"></div>
+    </section>
+
+    <!-- Action Bar (No "Show answers" button) -->
+    <section class="action-bar" aria-label="Керування перевіркою">
+      <div>
+        <h3>Завершили виконання «TRAVEL, TRANSPORT, HOLIDAY h/w-2»?</h3>
+        <p>Натисніть «Перевірити результати», щоб перевірити відповіді та переглянути підсумок балів.</p>
+      </div>
+      <div class="action-buttons">
+        <button type="button" id="reset-btn" class="btn btn-secondary">
+          Скинути
+        </button>
+        <button type="button" id="check-btn" class="btn btn-primary">
+          Перевірити результати
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Summary Panel -->
+    <section id="results-panel" class="results-panel" aria-live="polite">
+      <div class="results-top">
+        <div>
+          <span class="results-kicker">Результати перевірки</span>
+          <h2 class="results-title">Підсумок «TRAVEL, TRANSPORT, HOLIDAY h/w-2»</h2>
+          <p id="results-note" class="results-note"></p>
+        </div>
+
+        <div class="score-cards">
+          <div class="score-box green">
+            <div class="score-box-label">Загальний бал</div>
+            <div id="total-score-display" class="score-box-val">0 / 15</div>
+          </div>
+          <div class="score-box blue">
+            <div class="score-box-label">Відсоток</div>
+            <div id="percentage-display" class="score-box-val">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-meter">
+        <div class="summary-meter-head">
+          <span>Загальний відсоток виконання</span>
+          <span id="summary-meter-pct">0%</span>
+        </div>
+        <div class="summary-meter-track">
+          <div id="summary-meter-fill" class="summary-meter-fill"></div>
+        </div>
+      </div>
+
+      <h3 class="breakdown-title">Розбивка по вправах</h3>
+      <div class="breakdown-table-wrap">
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Вправа</th>
+              <th>Кількість запитань</th>
+              <th>Набрані бали</th>
+              <th>Відсоток</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. QUESTIONS 1–15 & INTERNAL ANSWER KEY (15 POINTS TOTAL)
+      ======================================================================= */
+      const QUESTIONS = [
+        { id: 1, statement: 'planning to go back to the place the visited?', answer: 'C' },
+        { id: 2, statement: 'doing something they had been wanting to try for a while?', answer: 'D' },
+        { id: 3, statement: 'not being allowed to do something?', answer: 'C' },
+        { id: 4, statement: "wishing they'd been able to do other things on the trip?", answer: 'D' },
+        { id: 5, statement: "feeling concerned about an aspect of someone's leadership?", answer: 'A' },
+        { id: 6, statement: 'that their review is incomplete?', answer: 'C' },
+        { id: 7, statement: 'that they will never forget this trip?', answer: 'B' },
+        { id: 8, statement: 'not having been adequately advised on what to expect on the trip?', answer: 'A' },
+        { id: 9, statement: 'having a positive experience of their holiday accommodation?', answer: 'B' },
+        { id: 10, statement: 'not having sufficient skills to do something?', answer: 'C' },
+        { id: 11, statement: 'traveling a very long way on the trip?', answer: 'D' },
+        { id: 12, statement: "being impressed by someone's expertise?", answer: 'B' },
+        { id: 13, statement: 'becoming unwell on holiday?', answer: 'C' },
+        { id: 14, statement: 'reading about the trip before traveling?', answer: 'A' },
+        { id: 15, statement: 'traveling through a variety of landscapes?', answer: 'B' }
+      ];
+
+      const TOTAL_QUESTIONS = QUESTIONS.length;
+      const userAnswers = {}; // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+
+      /* =======================================================================
+         2. RENDER QUESTIONS & PROGRESS COUNTER
+      ======================================================================= */
+      function clearGradingMarks() {
+        document.querySelectorAll('.abcd-btn').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.q-status').forEach((badge) => {
+          badge.textContent = '';
+          badge.classList.remove('show-ok', 'show-err');
+        });
+      }
+
+      function updateProgress() {
+        const count = Object.keys(userAnswers).length;
+        const pct = Math.round((count / TOTAL_QUESTIONS) * 100);
+        document.getElementById('answered-count').textContent = `${count} / ${TOTAL_QUESTIONS}`;
+        document.getElementById('top-progress-bar').style.width = `${pct}%`;
+      }
+
+      function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+
+        QUESTIONS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'q-row';
+          row.dataset.qId = String(item.id);
+
+          const prompt = document.createElement('div');
+          prompt.className = 'q-prompt';
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'q-num';
+          numSpan.textContent = `${item.id}.`;
+
+          const textNode = document.createTextNode(`Which reviewer mentions ${item.statement}`);
+
+          const statusSpan = document.createElement('span');
+          statusSpan.className = 'q-status';
+          statusSpan.dataset.statusId = String(item.id);
+
+          prompt.append(numSpan, textNode, statusSpan);
+
+          const group = document.createElement('div');
+          group.className = 'abcd-group';
+
+          ['A', 'B', 'C', 'D'].forEach((letter) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'abcd-btn';
+            btn.dataset.q = String(item.id);
+            btn.dataset.choice = letter;
+            btn.textContent = letter;
+            btn.setAttribute('aria-label', `Запитання ${item.id}, варіант ${letter}`);
+            btn.setAttribute('aria-pressed', 'false');
+
+            btn.addEventListener('click', () => {
+              userAnswers[item.id] = letter;
+
+              group.querySelectorAll('.abcd-btn').forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('selected', active);
+                b.classList.remove('graded-correct', 'graded-wrong');
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+              });
+
+              statusSpan.textContent = '';
+              statusSpan.classList.remove('show-ok', 'show-err');
+              updateProgress();
+            });
+
+            group.appendChild(btn);
+          });
+
+          row.append(prompt, group);
+          container.appendChild(row);
+        });
+      }
+
+      /* =======================================================================
+         3. EVALUATION & SUMMARY PANEL (NO EXPECTED ANSWERS SHOWN)
+      ======================================================================= */
+      function evaluateResults() {
+        clearGradingMarks();
+
+        let score = 0;
+
+        QUESTIONS.forEach((item) => {
+          const picked = userAnswers[item.id] || null;
+          const isCorrect = picked !== null && picked === item.answer;
+          const statusEl = document.querySelector(`.q-status[data-status-id="${item.id}"]`);
+
+          if (picked) {
+            const pickedBtn = document.querySelector(
+              `.abcd-btn[data-q="${item.id}"][data-choice="${picked}"]`
+            );
+            if (pickedBtn) {
+              pickedBtn.classList.add(isCorrect ? 'graded-correct' : 'graded-wrong');
+            }
+          }
+
+          if (isCorrect) {
+            score += 1;
+            if (statusEl) {
+              statusEl.textContent = '✓ Правильно';
+              statusEl.classList.add('show-ok');
+            }
+          } else if (statusEl) {
+            statusEl.textContent = picked ? '✕ Неправильно' : 'Не вибрано';
+            statusEl.classList.add('show-err');
+          }
+        });
+
+        const pct = Math.round((score / TOTAL_QUESTIONS) * 100);
+        showSummary(score, TOTAL_QUESTIONS, pct);
+      }
+
+      function showSummary(score, maxScore, pct) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${score} / ${maxScore}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('summary-meter-pct').textContent = `${pct}%`;
+        document.getElementById('summary-meter-fill').style.width = `${pct}%`;
+
+        let note = 'Чудова робота! Ви уважно прочитали відгуки мандрівників і точно визначили деталі.';
+        if (pct < 50) {
+          note = 'Варто ще раз перечитати тексти A–D та уважніше співвіднести ключові думки кожного мандрівника із запитаннями.';
+        } else if (pct < 80) {
+          note = 'Хороший результат! Зверніть увагу на позначені червоним запитання та спробуйте покращити бал.';
+        }
+        document.getElementById('results-note').textContent = note;
+
+        const tbody = document.getElementById('breakdown-tbody');
+        tbody.innerHTML = `
+          <tr>
+            <td><strong>Вправа 1: EXTREME TRAVEL! (Reading Comprehension)</strong></td>
+            <td>15 запитань</td>
+            <td><strong>${score} / ${maxScore} балів</strong></td>
+            <td><strong>${pct}%</strong></td>
+          </tr>
+        `;
+
+        panel.classList.add('is-visible');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        Object.keys(userAnswers).forEach((key) => delete userAnswers[key]);
+        document.querySelectorAll('.abcd-btn').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+          btn.setAttribute('aria-pressed', 'false');
+        });
+        clearGradingMarks();
+        document.getElementById('results-panel').classList.remove('is-visible');
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =======================================================================
+         4. INITIALIZATION
+      ======================================================================= */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderQuestions();
+        updateProgress();
+
+        document.getElementById('check-btn').addEventListener('click', evaluateResults);
+        document.getElementById('top-check-btn').addEventListener('click', evaluateResults);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+      });
+    })();
+  </script>
+</body>
+</html>

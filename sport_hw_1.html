@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sport h-w 1</title>
+<style>
+:root{--p:#0d47a1;--pd:#002171;--ok:#2e7d32;--err:#c62828;--bg:#e8eaf6;--card:#fff;--bd:#9fa8da;--t:#1a1a2e;--m:#0d47a1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--t);line-height:1.55;font-size:16px;padding:16px}
+.wrap{max-width:940px;margin:0 auto}
+header{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:22px 24px;border-radius:14px;margin-bottom:18px;box-shadow:0 6px 18px rgba(13,71,161,.35)}
+header h1{font-size:1.25rem;margin-bottom:4px}
+header p{opacity:.93;font-size:.92rem}
+.badge{display:inline-block;background:rgba(255,255,255,.22);padding:3px 11px;border-radius:16px;font-size:.8rem;margin-bottom:8px}
+.sec{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#5c6bc0;font-weight:700;margin:18px 0 10px}
+.ex{background:var(--card);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06);border:1px solid var(--bd)}
+.ex h2{color:var(--pd);font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.ex h2 .n{background:var(--p);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.inst{color:var(--m);font-size:.88rem;margin-bottom:10px}
+.wb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wt{background:#e8eaf6;color:var(--pd);padding:3px 10px;border-radius:14px;font-size:.78rem;font-weight:500;border:1px solid #9fa8da}
+.s{margin-bottom:10px;line-height:1.65;font-size:.92rem}
+.txt{background:#f5f5f5;border-radius:10px;padding:12px;margin:8px 0;font-size:.88rem;border:1px solid #ddd;line-height:1.7}
+.notice{background:#e3f2fd;border-left:4px solid var(--p);padding:10px 12px;margin:8px 0;border-radius:0 8px 8px 0;font-size:.88rem}
+select{font-family:inherit;font-size:.85rem;padding:5px 8px;border:2px solid var(--bd);border-radius:8px;background:#fff;min-width:140px;max-width:100%}
+select:focus{outline:none;border-color:var(--p)}
+select.ok{border-color:var(--ok);background:#e8f5e9}
+select.bad{border-color:var(--err);background:#ffebee}
+.btn-r{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{font-family:inherit;font-size:.9rem;font-weight:600;padding:9px 18px;border:none;border-radius:10px;cursor:pointer}
+.bc{background:var(--p);color:#fff}.bc:hover{background:var(--pd)}
+.br{background:#c5cae9;color:var(--m)}
+.bt{background:linear-gradient(135deg,#2e7d32,#1b5e20);color:#fff;font-size:1rem;padding:13px 26px}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e8f5e9;color:var(--ok);border:1px solid #a5d6a7}
+.fb.bad{background:#ffebee;color:var(--err);border:1px solid #ef9a9a}
+.sc{font-size:1.05rem;font-weight:700}
+.tot{background:var(--card);border-radius:14px;padding:28px;margin-bottom:18px;border:2px solid var(--p);text-align:center}
+.tot h2{font-size:1.15rem;color:var(--pd);margin-bottom:6px}
+.tot .h{color:var(--m);font-size:.9rem;margin-bottom:16px}
+.td{display:none;margin-top:16px;padding:20px;border-radius:12px;font-size:1.05rem}
+.td.show{display:block}
+.td.good{background:#e8f5e9;border:2px solid #a5d6a7;color:var(--ok)}
+.td.mid{background:#fff8e1;border:2px solid #ffe082;color:#f57f17}
+.td.bad{background:#ffebee;border:2px solid #ef9a9a;color:var(--err)}
+.big{font-size:2.1rem;font-weight:800;margin:6px 0 2px}
+.bd{margin-top:12px;font-size:.85rem;text-align:left;max-width:520px;margin-left:auto;margin-right:auto}
+.bd div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed rgba(0,0,0,.1)}
+footer{text-align:center;color:var(--m);font-size:.8rem;padding:8px 0 24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="badge">B2 · NMT · Sport</div>
+  <h1>Sport h-w 1</h1>
+  <p>Use of English (7) · Reading (4) · sports vocabulary &amp; skills</p>
+</header>
+
+<div class="sec">Use of English · Block A</div>
+
+<!-- UoE 1 -->
+<div class="ex" id="ex1">
+  <h2><span class="n">1</span> Sport vocabulary · gap fill</h2>
+  <p class="inst">Оберіть правильне слово. <strong>(8 балів)</strong></p>
+  <div class="wb">
+    <span class="wt">beat</span><span class="wt">draw</span><span class="wt">opponent</span>
+    <span class="wt">referee</span><span class="wt">score</span><span class="wt">spectator</span>
+    <span class="wt">tournament</span><span class="wt">warmup</span>
+  </div>
+  <div class="s">1. The final of the tennis
+    <select id="a1"><option value="">—</option><option value="tournament">tournament</option><option value="warmup">warmup</option><option value="draw">draw</option><option value="score">score</option></select>
+    will be played on Sunday.
+  </div>
+  <div class="s">2. Always do a proper
+    <select id="a2"><option value="">—</option><option value="warmup">warmup</option><option value="tournament">tournament</option><option value="score">score</option><option value="draw">draw</option></select>
+    before intense training to avoid injury.
+  </div>
+  <div class="s">3. Our team managed to
+    <select id="a3"><option value="">—</option><option value="beat">beat</option><option value="draw">draw</option><option value="score">score</option><option value="referee">referee</option></select>
+    the champions 3–1.
+  </div>
+  <div class="s">4. The match ended in a
+    <select id="a4"><option value="">—</option><option value="draw">draw</option><option value="beat">beat</option><option value="score">score</option><option value="warmup">warmup</option></select>
+    – 2–2 after extra time.
+  </div>
+  <div class="s">5. The
+    <select id="a5"><option value="">—</option><option value="referee">referee</option><option value="spectator">spectator</option><option value="opponent">opponent</option><option value="tournament">tournament</option></select>
+    showed a yellow card for a dangerous tackle.
+  </div>
+  <div class="s">6. Every
+    <select id="a6"><option value="">—</option><option value="spectator">spectator</option><option value="referee">referee</option><option value="opponent">opponent</option><option value="warmup">warmup</option></select>
+    in the stadium stood up when the goal was scored.
+  </div>
+  <div class="s">7. Knowing your
+    <select id="a7"><option value="">—</option><option value="opponent">opponent</option><option value="referee">referee</option><option value="spectator">spectator</option><option value="score">score</option></select>
+    ’s strengths helps you prepare a better strategy.
+  </div>
+  <div class="s">8. What was the final
+    <select id="a8"><option value="">—</option><option value="score">score</option><option value="draw">draw</option><option value="beat">beat</option><option value="warmup">warmup</option></select>?
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('a',Ans.a,8,'f1','e1')">Перевірити</button><button class="br" onclick="rst('a',[1,2,3,4,5,6,7,8],'f1','e1')">Скинути</button></div>
+  <div class="fb" id="f1"></div>
+</div>
+
+<!-- UoE 2 -->
+<div class="ex" id="ex2">
+  <h2><span class="n">2</span> Collocations · sport</h2>
+  <p class="inst">Оберіть правильне словосполучення. <strong>(6 балів)</strong></p>
+  <div class="s">1. She
+    <select id="b1"><option value="">—</option><option value="set a new record">set a new record</option><option value="made a new record">made a new record</option><option value="did a new record">did a new record</option></select>
+    in the 100 metres.
+  </div>
+  <div class="s">2. The coach told the players to
+    <select id="b2"><option value="">—</option><option value="keep fit">keep fit</option><option value="keep fitness">keep fitness</option><option value="stay fitly">stay fitly</option></select>
+    during the off-season.
+  </div>
+  <div class="s">3. After the injury he had to
+    <select id="b3"><option value="">—</option><option value="take up physiotherapy">take up physiotherapy</option><option value="take on physiotherapy">take on physiotherapy</option><option value="take off physiotherapy">take off physiotherapy</option></select>
+    to recover.
+  </div>
+  <div class="s">4. Fans
+    <select id="b4"><option value="">—</option><option value="cheered their team on">cheered their team on</option><option value="cheered their team up">cheered their team up</option><option value="cheered their team in">cheered their team in</option></select>
+    throughout the match.
+  </div>
+  <div class="s">5. The club decided to
+    <select id="b5"><option value="">—</option><option value="sign a new player">sign a new player</option><option value="write a new player">write a new player</option><option value="book a new player">book a new player</option></select>
+    from abroad.
+  </div>
+  <div class="s">6. You should always
+    <select id="b6"><option value="">—</option><option value="play fair">play fair</option><option value="play fairly only">play fairly only</option><option value="do fair">do fair</option></select>
+    and respect the rules.
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('b',Ans.b,6,'f2','e2')">Перевірити</button><button class="br" onclick="rst('b',[1,2,3,4,5,6],'f2','e2')">Скинути</button></div>
+  <div class="fb" id="f2"></div>
+</div>
+
+<!-- UoE 3 -->
+<div class="ex" id="ex3">
+  <h2><span class="n">3</span> Word formation</h2>
+  <p class="inst">Утворіть правильну форму слова. <strong>(6 балів)</strong></p>
+  <div class="s">1. Regular training improves your
+    <select id="c1"><option value="">—</option><option value="endurance">endurance</option><option value="endure">endure</option><option value="endurable">endurable</option></select>
+    (ENDURE).
+  </div>
+  <div class="s">2. The
+    <select id="c2"><option value="">—</option><option value="competitive">competitive</option><option value="competition">competition</option><option value="competitor">competitor</option></select>
+    nature of professional sport can be stressful (COMPETE).
+  </div>
+  <div class="s">3. After the race she felt complete
+    <select id="c3"><option value="">—</option><option value="exhaustion">exhaustion</option><option value="exhausted">exhausted</option><option value="exhausting">exhausting</option></select>
+    (EXHAUST).
+  </div>
+  <div class="s">4. Good
+    <select id="c4"><option value="">—</option><option value="coordination">coordination</option><option value="coordinate">coordinate</option><option value="coordinated">coordinated</option></select>
+    is essential for team sports (COORDINATE).
+  </div>
+  <div class="s">5. His
+    <select id="c5"><option value="">—</option><option value="performance">performance</option><option value="perform">perform</option><option value="performing">performing</option></select>
+    in the final was outstanding (PERFORM).
+  </div>
+  <div class="s">6. The
+    <select id="c6"><option value="">—</option><option value="injury">injury</option><option value="injure">injure</option><option value="injured">injured</option></select>
+    forced him to miss the rest of the season (INJURE).
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('c',Ans.c,6,'f3','e3')">Перевірити</button><button class="br" onclick="rst('c',[1,2,3,4,5,6],'f3','e3')">Скинути</button></div>
+  <div class="fb" id="f3"></div>
+</div>
+
+<!-- UoE 4 -->
+<div class="ex" id="ex4">
+  <h2><span class="n">4</span> Grammar in context · open cloze style</h2>
+  <p class="inst">Оберіть граматично правильний варіант. <strong>(6 балів)</strong></p>
+  <div class="s">1. By the time the final started, the stadium
+    <select id="d1"><option value="">—</option><option value="had already filled">had already filled</option><option value="already filled">already filled</option><option value="has already filled">has already filled</option></select>
+    with fans.
+  </div>
+  <div class="s">2. If she
+    <select id="d2"><option value="">—</option><option value="trained">trained</option><option value="would train">would train</option><option value="trains">trains</option></select>
+    harder last year, she might have won a medal.
+  </div>
+  <div class="s">3. The new coach is said
+    <select id="d3"><option value="">—</option><option value="to have changed">to have changed</option><option value="changing">changing</option><option value="to changing">to changing</option></select>
+    the team’s tactics completely.
+  </div>
+  <div class="s">4. Athletes
+    <select id="d4"><option value="">—</option><option value="are not allowed">are not allowed</option><option value="don't allow">don't allow</option><option value="are not allowing">are not allowing</option></select>
+    to use performance-enhancing drugs.
+  </div>
+  <div class="s">5. He regrets
+    <select id="d5"><option value="">—</option><option value="not practising">not practising</option><option value="not to practise">not to practise</option><option value="not practise">not practise</option></select>
+    more before the competition.
+  </div>
+  <div class="s">6. No sooner
+    <select id="d6"><option value="">—</option><option value="had the whistle blown">had the whistle blown</option><option value="the whistle blew">the whistle blew</option><option value="has the whistle blown">has the whistle blown</option></select>
+    than the players ran onto the pitch.
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('d',Ans.d,6,'f4','e4')">Перевірити</button><button class="br" onclick="rst('d',[1,2,3,4,5,6],'f4','e4')">Скинути</button></div>
+  <div class="fb" id="f4"></div>
+</div>
+
+<div class="sec">Use of English · Block B</div>
+
+<!-- UoE 5 -->
+<div class="ex" id="ex5">
+  <h2><span class="n">5</span> Phrasal verbs &amp; fixed phrases</h2>
+  <p class="inst">Оберіть правильний варіант. <strong>(6 балів)</strong></p>
+  <div class="s">1. After a long season the team decided to
+    <select id="e1"><option value="">—</option><option value="take a break">take a break</option><option value="take a rest off">take a rest off</option><option value="make a break">make a break</option></select>.
+  </div>
+  <div class="s">2. She
+    <select id="e2"><option value="">—</option><option value="gave up">gave up</option><option value="gave in">gave in</option><option value="gave out">gave out</option></select>
+    competitive swimming at the age of 28.
+  </div>
+  <div class="s">3. The club is trying to
+    <select id="e3"><option value="">—</option><option value="catch up with">catch up with</option><option value="catch on with">catch on with</option><option value="catch up to">catch up to</option></select>
+    the leaders in the league table.
+  </div>
+  <div class="s">4. Bad weather forced them to
+    <select id="e4"><option value="">—</option><option value="call off">call off</option><option value="call out">call out</option><option value="call in">call in</option></select>
+    the outdoor race.
+  </div>
+  <div class="s">5. Young athletes often
+    <select id="e5"><option value="">—</option><option value="look up to">look up to</option><option value="look down on">look down on</option><option value="look forward">look forward</option></select>
+    Olympic champions.
+  </div>
+  <div class="s">6. He needs to
+    <select id="e6"><option value="">—</option><option value="work on">work on</option><option value="work out for">work out for</option><option value="work up">work up</option></select>
+    his weak serve before the next tournament.
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('e',Ans.e,6,'f5','e5')">Перевірити</button><button class="br" onclick="rst('e',[1,2,3,4,5,6],'f5','e5')">Скинути</button></div>
+  <div class="fb" id="f5"></div>
+</div>
+
+<!-- UoE 6 -->
+<div class="ex" id="ex6">
+  <h2><span class="n">6</span> Choose the correct form</h2>
+  <p class="inst">Оберіть граматично / лексично правильний варіант. <strong>(6 балів)</strong></p>
+  <div class="s">1. Despite
+    <select id="g1"><option value="">—</option><option value="losing">losing</option><option value="to lose">to lose</option><option value="lost">lost</option></select>
+    the first set, she won the match.
+  </div>
+  <div class="s">2. The more you train,
+    <select id="g2"><option value="">—</option><option value="the fitter you become">the fitter you become</option><option value="the more fit you become">the more fit you become</option><option value="fitter you become">fitter you become</option></select>.
+  </div>
+  <div class="s">3. I’d rather
+    <select id="g3"><option value="">—</option><option value="watch">watch</option><option value="to watch">to watch</option><option value="watching">watching</option></select>
+    the highlights than the whole match.
+  </div>
+  <div class="s">4. It’s high time the federation
+    <select id="g4"><option value="">—</option><option value="changed">changed</option><option value="changes">changes</option><option value="change">change</option></select>
+    the outdated rules.
+  </div>
+  <div class="s">5. Hardly
+    <select id="g5"><option value="">—</option><option value="had he scored">had he scored</option><option value="he had scored">he had scored</option><option value="he scored">he scored</option></select>
+    when the final whistle went.
+  </div>
+  <div class="s">6. She is used to
+    <select id="g6"><option value="">—</option><option value="training">training</option><option value="train">train</option><option value="be trained">be trained</option></select>
+    six days a week.
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('g',Ans.g,6,'f6','e6')">Перевірити</button><button class="br" onclick="rst('g',[1,2,3,4,5,6],'f6','e6')">Скинути</button></div>
+  <div class="fb" id="f6"></div>
+</div>
+
+<!-- UoE 7 -->
+<div class="ex" id="ex7">
+  <h2><span class="n">7</span> Key word transformations (style)</h2>
+  <p class="inst">Оберіть варіант, найближчий за змістом. <strong>(5 балів)</strong></p>
+  <div class="s">1. “I won’t play if it rains,” said the captain. → The captain said he
+    <select id="h1"><option value="">—</option><option value="wouldn't play if it rained">wouldn't play if it rained</option><option value="won't play if it rains">won't play if it rains</option><option value="didn't play if it rained">didn't play if it rained</option></select>.
+  </div>
+  <div class="s">2. It is a pity they didn’t qualify. → I wish they
+    <select id="h2"><option value="">—</option><option value="had qualified">had qualified</option><option value="qualified">qualified</option><option value="would qualify">would qualify</option></select>.
+  </div>
+  <div class="s">3. They forced him to leave the club. → He
+    <select id="h3"><option value="">—</option><option value="was made to leave">was made to leave</option><option value="was made leave">was made leave</option><option value="made to leave">made to leave</option></select>
+    the club.
+  </div>
+  <div class="s">4. People believe she is the best coach. → She
+    <select id="h4"><option value="">—</option><option value="is believed to be">is believed to be</option><option value="is believed being">is believed being</option><option value="believes to be">believes to be</option></select>
+    the best coach.
+  </div>
+  <div class="s">5. I’m not strong enough to lift that weight. → That weight is
+    <select id="h5"><option value="">—</option><option value="too heavy for me to lift">too heavy for me to lift</option><option value="enough heavy to lift">enough heavy to lift</option><option value="so heavy that I lift">so heavy that I lift</option></select>.
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('h',Ans.h,5,'f7','e7')">Перевірити</button><button class="br" onclick="rst('h',[1,2,3,4,5],'f7','e7')">Скинути</button></div>
+  <div class="fb" id="f7"></div>
+</div>
+
+<div class="sec">Reading</div>
+
+<!-- R1 Notices -->
+<div class="ex" id="ex8">
+  <h2><span class="n">8</span> Reading · short notices</h2>
+  <p class="inst">Зіставте оголошення з ситуацією. <strong>(5 балів)</strong></p>
+  <div class="notice"><strong>A.</strong> Gym closed 18–20 March for equipment upgrade. Members may use partner gym on Green St free of charge.</div>
+  <div class="notice"><strong>B.</strong> Under-16 football trials: Saturday 9 a.m., East Field. Bring boots and a parent/guardian consent form.</div>
+  <div class="notice"><strong>C.</strong> Swimming pool: lane swimming only 6–8 a.m. No diving. Please shower before entering the water.</div>
+  <div class="notice"><strong>D.</strong> Charity 10 km run – registration online until Friday. T-shirts for all finishers. Meeting point: town hall, 8.30 a.m.</div>
+  <div class="notice"><strong>E.</strong> Tennis court booking: max 1 hour. Cancel at least 2 hours ahead or a fee will be charged.</div>
+  <div class="s">1. You want to try out for a junior team. →
+    <select id="i1"><option value="">—</option><option value="B">B</option><option value="A">A</option><option value="D">D</option><option value="C">C</option></select>
+  </div>
+  <div class="s">2. Your usual gym is unavailable next week. →
+    <select id="i2"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="E">E</option><option value="C">C</option></select>
+  </div>
+  <div class="s">3. You need morning lanes, not free swimming. →
+    <select id="i3"><option value="">—</option><option value="C">C</option><option value="A">A</option><option value="D">D</option><option value="E">E</option></select>
+  </div>
+  <div class="s">4. You plan to run for a good cause. →
+    <select id="i4"><option value="">—</option><option value="D">D</option><option value="B">B</option><option value="A">A</option><option value="E">E</option></select>
+  </div>
+  <div class="s">5. You booked a court but may cancel late. →
+    <select id="i5"><option value="">—</option><option value="E">E</option><option value="A">A</option><option value="C">C</option><option value="D">D</option></select>
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('i',Ans.i,5,'f8','e8')">Перевірити</button><button class="br" onclick="rst('i',[1,2,3,4,5],'f8','e8')">Скинути</button></div>
+  <div class="fb" id="f8"></div>
+</div>
+
+<!-- R2 Long text -->
+<div class="ex" id="ex9">
+  <h2><span class="n">9</span> Reading · long text</h2>
+  <p class="inst">Прочитайте текст і оберіть відповіді. <strong>(6 балів)</strong></p>
+  <div class="txt">
+    <strong>Why school sport still matters</strong><br>
+    For many teenagers, PE is just another lesson on the timetable. Yet research continues to show that regular physical activity at school is linked not only to better fitness, but also to improved concentration and lower stress. Schools that invest in a wide range of activities – from team sports to dance and outdoor education – often report higher attendance and stronger peer relationships.<br><br>
+    Critics argue that competitive sport can leave less confident students feeling excluded. In response, some schools have introduced “participation pathways”: students can choose non-competitive options such as yoga, climbing or cycling clubs. The aim is not to remove competition, but to make sure every student finds a form of movement they enjoy.<br><br>
+    Funding remains a challenge. Facilities need maintenance, and qualified coaches cost money. Partnerships with local clubs can help: pupils train with community coaches after school, while clubs gain younger members. Experts warn, however, that without support from parents and head teachers, even the best programmes fade after a few years.
+  </div>
+  <div class="s">1. According to the text, school sport can
+    <select id="j1"><option value="">—</option><option value="improve concentration and reduce stress">improve concentration and reduce stress</option><option value="replace academic subjects">replace academic subjects</option><option value="guarantee Olympic success">guarantee Olympic success</option></select>.
+  </div>
+  <div class="s">2. Some students feel left out because of
+    <select id="j2"><option value="">—</option><option value="too much focus on competition">too much focus on competition</option><option value="expensive equipment">expensive equipment</option><option value="early morning training">early morning training</option></select>.
+  </div>
+  <div class="s">3. “Participation pathways” are designed to
+    <select id="j3"><option value="">—</option><option value="offer non-competitive activity choices">offer non-competitive activity choices</option><option value="select elite athletes only">select elite athletes only</option><option value="cancel PE lessons">cancel PE lessons</option></select>.
+  </div>
+  <div class="s">4. A major practical problem is
+    <select id="j4"><option value="">—</option><option value="funding for facilities and coaches">funding for facilities and coaches</option><option value="lack of student interest">lack of student interest</option><option value="too many competitions">too many competitions</option></select>.
+  </div>
+  <div class="s">5. Partnerships with local clubs can
+    <select id="j5"><option value="">—</option><option value="benefit both schools and clubs">benefit both schools and clubs</option><option value="replace school PE completely">replace school PE completely</option><option value="reduce parent involvement">reduce parent involvement</option></select>.
+  </div>
+  <div class="s">6. Programmes often fail long-term without
+    <select id="j6"><option value="">—</option><option value="support from parents and head teachers">support from parents and head teachers</option><option value="international sponsors">international sponsors</option><option value="daily professional matches">daily professional matches</option></select>.
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('j',Ans.j,6,'f9','e9')">Перевірити</button><button class="br" onclick="rst('j',[1,2,3,4,5,6],'f9','e9')">Скинути</button></div>
+  <div class="fb" id="f9"></div>
+</div>
+
+<!-- R3 Multiple short texts -->
+<div class="ex" id="ex10">
+  <h2><span class="n">10</span> Reading · multiple short texts</h2>
+  <p class="inst">Зіставте людину з текстом. <strong>(5 балів)</strong></p>
+  <div class="txt">
+    <strong>Text 1.</strong> City climbing wall – drop-in sessions weekdays 5–9 p.m. Harness hire available. Beginners welcome; staff brief you on safety.<br>
+    <strong>Text 2.</strong> River rowing club seeks new members 16+. No experience needed. Training boats provided. First month free for students.<br>
+    <strong>Text 3.</strong> Weekend trail running group meets at the forest car park, 7 a.m. Saturdays. All paces. Bring water and suitable shoes.<br>
+    <strong>Text 4.</strong> Indoor volleyball league: mixed teams, registration online. Season starts in October. Matches every Thursday evening.<br>
+    <strong>Text 5.</strong> Yoga for athletes – focus on flexibility and recovery. Small groups, Tue &amp; Thu 7 p.m. Book in advance.
+  </div>
+  <div class="s">1. Alex wants something on weekday evenings after work, no booking stress. →
+    <select id="k1"><option value="">—</option><option value="1">Text 1</option><option value="2">Text 2</option><option value="3">Text 3</option><option value="4">Text 4</option></select>
+  </div>
+  <div class="s">2. Sam is 17, a student, and has never tried the activity. →
+    <select id="k2"><option value="">—</option><option value="2">Text 2</option><option value="1">Text 1</option><option value="5">Text 5</option><option value="3">Text 3</option></select>
+  </div>
+  <div class="s">3. Lea prefers early morning outdoor running with others. →
+    <select id="k3"><option value="">—</option><option value="3">Text 3</option><option value="1">Text 1</option><option value="4">Text 4</option><option value="5">Text 5</option></select>
+  </div>
+  <div class="s">4. Omar wants a team sport with a fixed weekly match day. →
+    <select id="k4"><option value="">—</option><option value="4">Text 4</option><option value="2">Text 2</option><option value="1">Text 1</option><option value="3">Text 3</option></select>
+  </div>
+  <div class="s">5. Nina needs recovery sessions and must reserve a place. →
+    <select id="k5"><option value="">—</option><option value="5">Text 5</option><option value="1">Text 1</option><option value="3">Text 3</option><option value="4">Text 4</option></select>
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('k',Ans.k,5,'f10','e10')">Перевірити</button><button class="br" onclick="rst('k',[1,2,3,4,5],'f10','e10')">Скинути</button></div>
+  <div class="fb" id="f10"></div>
+</div>
+
+<!-- R4 Text structure -->
+<div class="ex" id="ex11">
+  <h2><span class="n">11</span> Reading · restore text structure</h2>
+  <p class="inst">Розставте частини тексту в логічному порядку (1 = початок). <strong>(5 балів)</strong></p>
+  <div class="txt">
+    <strong>A.</strong> As a result, more clubs now offer dual programmes: serious training for those who want medals, and recreational sessions for everyone else.<br>
+    <strong>B.</strong> For decades, youth sport focused almost only on finding the next champion. Children who were not the strongest often stopped playing by their teens.<br>
+    <strong>C.</strong> Experts hope this shift will keep more young people active into adulthood and reduce the number who quit after one bad experience.<br>
+    <strong>D.</strong> Parents and teachers began to notice the problem: talented kids burned out, while others lost confidence and interest in any sport.<br>
+    <strong>E.</strong> The solution, they argued, was not to abolish competition, but to widen the goal of school and club sport beyond winning alone.
+  </div>
+  <div class="s">Position 1 (opening) →
+    <select id="l1"><option value="">—</option><option value="B">B</option><option value="A">A</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select>
+  </div>
+  <div class="s">Position 2 →
+    <select id="l2"><option value="">—</option><option value="D">D</option><option value="B">B</option><option value="A">A</option><option value="C">C</option><option value="E">E</option></select>
+  </div>
+  <div class="s">Position 3 →
+    <select id="l3"><option value="">—</option><option value="E">E</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+  </div>
+  <div class="s">Position 4 →
+    <select id="l4"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select>
+  </div>
+  <div class="s">Position 5 (closing) →
+    <select id="l5"><option value="">—</option><option value="C">C</option><option value="A">A</option><option value="B">B</option><option value="D">D</option><option value="E">E</option></select>
+  </div>
+  <div class="btn-r"><button class="bc" onclick="chk('l',Ans.l,5,'f11','e11')">Перевірити</button><button class="br" onclick="rst('l',[1,2,3,4,5],'f11','e11')">Скинути</button></div>
+  <div class="fb" id="f11"></div>
+</div>
+
+<!-- TOTAL -->
+<div class="tot">
+  <h2>📝 Підсумок</h2>
+  <p class="h">Спочатку перевірте кожну вправу, потім натисніть кнопку.</p>
+  <button class="bt" onclick="total()">Порахувати загальний бал</button>
+  <div class="td" id="td"></div>
+</div>
+
+<footer>Sport h-w 1 · B2–NMT<br>Максимум: <strong>64 бали</strong></footer>
+</div>
+
+<script>
+const Ans = {
+  a:{1:'tournament',2:'warmup',3:'beat',4:'draw',5:'referee',6:'spectator',7:'opponent',8:'score'},
+  b:{1:'set a new record',2:'keep fit',3:'take up physiotherapy',4:'cheered their team on',5:'sign a new player',6:'play fair'},
+  c:{1:'endurance',2:'competitive',3:'exhaustion',4:'coordination',5:'performance',6:'injury'},
+  d:{1:'had already filled',2:'trained',3:'to have changed',4:'are not allowed',5:'not practising',6:'had the whistle blown'},
+  e:{1:'take a break',2:'gave up',3:'catch up with',4:'call off',5:'look up to',6:'work on'},
+  g:{1:'losing',2:'the fitter you become',3:'watch',4:'changed',5:'had he scored',6:'training'},
+  h:{1:"wouldn't play if it rained",2:'had qualified',3:'was made to leave',4:'is believed to be',5:'too heavy for me to lift'},
+  i:{1:'B',2:'A',3:'C',4:'D',5:'E'},
+  j:{1:'improve concentration and reduce stress',2:'too much focus on competition',3:'offer non-competitive activity choices',4:'funding for facilities and coaches',5:'benefit both schools and clubs',6:'support from parents and head teachers'},
+  k:{1:'1',2:'2',3:'3',4:'4',5:'5'},
+  l:{1:'B',2:'D',3:'E',4:'A',5:'C'}
+};
+const S = {e1:null,e2:null,e3:null,e4:null,e5:null,e6:null,e7:null,e8:null,e9:null,e10:null,e11:null};
+
+function chk(pre,ans,tot,fid,key){
+  let c=0;
+  for(const[k,v] of Object.entries(ans)){
+    const el=document.getElementById(pre+k);
+    if(!el) continue;
+    el.classList.remove('ok','bad');
+    if(el.value===v){el.classList.add('ok');c++;}
+    else if(el.value) el.classList.add('bad');
+  }
+  S[key]={c,t:tot};
+  const fb=document.getElementById(fid);
+  fb.classList.add('show');
+  if(c===tot){fb.className='fb show ok';fb.innerHTML='✅ Чудово! '+c+' / '+tot;}
+  else{fb.className='fb show bad';fb.innerHTML='Результат: <span class="sc">'+c+' / '+tot+'</span>. Перевірте червоні поля.';}
+}
+function rst(pre,keys,fid,key){
+  keys.forEach(k=>{const el=document.getElementById(pre+k);if(el){el.value='';el.classList.remove('ok','bad');}});
+  document.getElementById(fid).className='fb';S[key]=null;
+  document.getElementById('td').className='td';document.getElementById('td').innerHTML='';
+}
+function total(){
+  const map=[['a',Ans.a,8,'f1','e1'],['b',Ans.b,6,'f2','e2'],['c',Ans.c,6,'f3','e3'],['d',Ans.d,6,'f4','e4'],['e',Ans.e,6,'f5','e5'],['g',Ans.g,6,'f6','e6'],['h',Ans.h,5,'f7','e7'],['i',Ans.i,5,'f8','e8'],['j',Ans.j,6,'f9','e9'],['k',Ans.k,5,'f10','e10'],['l',Ans.l,5,'f11','e11']];
+  map.forEach(([pre,ans,tot,fid,key])=>{if(!S[key]) chk(pre,ans,tot,fid,key);});
+  const scores=map.map(([, , , ,key])=>S[key].c);
+  const tot=scores.reduce((a,b)=>a+b,0), max=64, pct=Math.round(tot/max*100);
+  const labels=['1. Sport vocab','2. Collocations','3. Word formation','4. Grammar cloze','5. Phrasal verbs','6. Correct form','7. Transformations','8. Short notices','9. Long text','10. Multiple texts','11. Text structure'];
+  const pts=[8,6,6,6,6,6,5,5,6,5,5];
+  let rows='';
+  for(let i=0;i<11;i++) rows+='<div><span>'+labels[i]+'</span><span>'+scores[i]+' / '+pts[i]+'</span></div>';
+  const box=document.getElementById('td');
+  let cls,msg;
+  if(pct>=80){cls='good';msg='Відмінно! 🎉';}
+  else if(pct>=50){cls='mid';msg='Добре, повторіть sport vocabulary & reading skills.';}
+  else{cls='bad';msg='Потрібно ще потренувати.';}
+  box.className='td show '+cls;
+  box.innerHTML='<div>'+msg+'</div><div class="big">'+tot+' / '+max+'</div><div>'+pct+'%</div><div class="bd">'+rows+'</div>';
+}
+</script>
+</body>
+</html>

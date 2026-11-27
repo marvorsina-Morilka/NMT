@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>environment/weather h/w-1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f4f7f5;
+      --surface: #ffffff;
+      --accent: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .hw-input {
+      display: inline-block;
+      min-width: 7.25rem;
+      max-width: 100%;
+      padding: 0.22rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.55rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .hw-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .hw-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .hw-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .hw-select {
+      padding: 0.4rem 0.7rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.55rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hw-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .hw-select.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .hw-select.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .ab-btn {
+      transition: all 0.15s ease;
+    }
+
+    .ab-btn.selected {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 1px 2px rgba(5, 150, 105, 0.25);
+    }
+
+    .ab-btn.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .ab-btn.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(.chip-used) {
+      transform: translateY(-1px);
+      border-color: #059669;
+      background-color: #ecfdf5;
+    }
+
+    .word-chip.chip-used {
+      opacity: 0.42;
+      background-color: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.5rem;
+      border-radius: 0.42rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm shadow-sm">
+            🌿
+          </span>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            environment/weather h/w-1
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з природи та умовних речень (10 вправ) • Максимум: <strong class="text-slate-800">75 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 75
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- =========================================================
+         EXERCISE 1 (6 балів) — Which world heritage site...?
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1 • World Heritage Sites (1–6)
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Which world heritage site...?
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте 6 описів природних об’єктів світової спадщини та оберіть відповідну назву для кожного карткового опису (1–6).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+          6 балів
+        </span>
+      </div>
+
+      <div id="ex1-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2 (9 балів) — Nature Vocabulary (1–9)
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2 • Nature Vocabulary (1–9)
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the words with starting letters (1–9)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Впишіть пропущені літери або повні слова за змістом речень та початковими літерами.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-bold border border-blue-200">
+          9 балів
+        </span>
+      </div>
+
+      <div id="ex2-container" class="space-y-3 text-sm sm:text-base text-slate-800"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3 (10 балів) — Collocations & Compounds (1–10)
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3 • Collocations &amp; Compounds (1–10)
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Match 1–10 with a–j
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            З’єднайте першу частину словосполучення (1–10) з другою (a–j).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold border border-indigo-200">
+          10 балів
+        </span>
+      </div>
+
+      <div id="ex3-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 4 (4 бали) — First Conditional & Time Clauses Meaning (1–4)
+    ========================================================== -->
+    <section aria-labelledby="ex4-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 4 • First Conditional &amp; Time Clauses (1–4)
+          </span>
+          <h2 id="ex4-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Choose the best answer, A or B
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильне тлумачення значення кожного речення (A або B). Приклад (0) наведено для орієнтиру.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">
+          4 бали
+        </span>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs sm:text-sm text-slate-700">
+        <strong class="text-emerald-800">Приклад (0):</strong> “I'll get some milk when I go to the shops.” → <span class="font-semibold text-emerald-900">A: I'll go to the shops soon.</span>
+      </div>
+
+      <div id="ex4-container" class="space-y-4"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 5 (10 балів) — Hi Carla: First Conditional Gap-Fill (1–10)
+    ========================================================== -->
+    <section aria-labelledby="ex5-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 5 • First Conditional Letter (1–10)
+          </span>
+          <h2 id="ex5-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Hi Carla — Complete the gaps with the correct verb forms (1–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Поставте дієслова в дужках у правильну форму (Present Simple або Future / modal verb). Приклад (0) вже заповнено.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+          10 балів
+        </span>
+      </div>
+
+      <article id="ex5-text" class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-sm sm:text-base text-slate-800 leading-loose"></article>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 6 (6 балів) — Credit card fraud - the facts (1–5, 6 gaps)
+    ========================================================== -->
+    <section aria-labelledby="ex6-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 6 • Credit Card Fraud — Verb Pairs (6 пропусків)
+          </span>
+          <h2 id="ex6-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Credit card fraud – the facts
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть відповідні дієслівні пари з банку та заповніть пропуски в реченнях 1–5.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+          6 балів
+        </span>
+      </div>
+
+      <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">Банк дієслівних пар</div>
+        <div id="ex6-wordbank" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <article id="ex6-text" class="p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-sm sm:text-base text-slate-800 leading-loose space-y-3"></article>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 7 (7 балів) — Time Clauses & Conditionals (2–8, 7 gaps)
+    ========================================================== -->
+    <section aria-labelledby="ex7-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 7 • Time Clauses &amp; Conditionals (2–8)
+          </span>
+          <h2 id="ex7-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the sentences using will/won't or the present
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Використайте дієслова в дужках із <strong>will/won't</strong> або у формі теперішнього часу. Речення 1 наведено як приклад.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-bold border border-blue-200">
+          7 балів
+        </span>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs sm:text-sm text-slate-700">
+        <strong class="text-emerald-800">Приклад (1):</strong> When you <strong>are</strong> (you/be) here again, you must come and see us.
+      </div>
+
+      <div id="ex7-container" class="space-y-3 text-sm sm:text-base text-slate-800"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 8 (6 балів) — This week's problem: Second Conditional (1–6)
+    ========================================================== -->
+    <section aria-labelledby="ex8-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 8 • Second Conditional Advice (1–6)
+          </span>
+          <h2 id="ex8-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            This week's problem — Second Conditional (1–6)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте лист про проблему та доповніть речення порад 1–6 у формі Second Conditional.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold border border-purple-200">
+          6 балів
+        </span>
+      </div>
+
+      <article class="p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+        <div class="font-bold text-slate-900 text-sm">This week's problem</div>
+        <p>
+          We're really worried about our son at present. He's fifteen and he's just started going round with a gang of older boys who are involved in petty crime. (0) We don't take him to school in the morning, and we know that he doesn't actually go to school a lot of the time – he meets these boys. They go to the cinema and funfairs, and our son uses (1) the money we give him for lunch to go with them. (2) We haven't talked to our son about this yet, because we're sure (3) he'd just lie to us – he accuses us of treating him like a child and watching him all the time. (4) We really don't know whether to talk to the police about him – it seems so drastic. There's a parents' evening at school next week, so (5) perhaps we should speak to his teachers first. We don't know (6) if there's any way they can help us.
+        </p>
+        <p class="text-emerald-800 font-medium pt-1">
+          Приклад (0): If you took him to school in the morning, you could make sure he goes inside.
+        </p>
+      </article>
+
+      <div id="ex8-container" class="space-y-3 text-sm sm:text-base text-slate-800"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 9 (11 балів) — Second Conditional Verb Forms (1–6, 11 gaps)
+    ========================================================== -->
+    <section aria-labelledby="ex9-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 9 • Second Conditional Verb Forms (11 пропусків)
+          </span>
+          <h2 id="ex9-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the Second Conditional sentences (1–6)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Впишіть правильні дієслівні форми (Past Simple у частині <em>if</em> та <em>would/could/might + V1</em> в основній частині). Приклад (0) наведено.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold border border-rose-200">
+          11 балів
+        </span>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs sm:text-sm text-slate-700">
+        <strong class="text-emerald-800">Приклад (0):</strong> If I <strong>moved</strong> (move) to another country, I think I <strong>would go</strong> to Mexico.
+      </div>
+
+      <div id="ex9-container" class="space-y-3 text-sm sm:text-base text-slate-800"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 10 (6 балів) — Complete the sentences with word bank (2–7)
+    ========================================================== -->
+    <section aria-labelledby="ex10-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 10 • Second Conditional Word Bank (6 пропусків)
+          </span>
+          <h2 id="ex10-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the sentences. Choose from the box (2–7)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть дієслова з банку: <strong>did, dropped, found, happened, lost, was, went</strong>. Речення 1 наведено як приклад.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 text-xs font-bold border border-cyan-200">
+          6 балів
+        </span>
+      </div>
+
+      <div class="p-4 rounded-xl bg-cyan-50/70 border border-cyan-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-cyan-900 mb-2">Банк слів</div>
+        <div id="ex10-wordbank" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-xs sm:text-sm text-slate-700">
+        <strong class="text-emerald-800">Приклад (1):</strong> If you <strong>found</strong> a wallet in the street, what would you do with it?
+      </div>
+
+      <div id="ex10-container" class="space-y-3 text-sm sm:text-base text-slate-800"></div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET BAR (NO "SHOW ANSWERS" BUTTON)
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання «environment/weather h/w-1»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити результати», щоб побачити загальний бал, відсоток виконання та розбивку по всіх 10 вправах.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL (75 POINTS TOTAL)
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-emerald-600/25 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «environment/weather h/w-1»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0 / 75</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Visual Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <span>Загальний відсоток виконання</span>
+          <span id="overall-progress-label">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown across all 10 exercises -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по всіх 10 вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXERCISE DATA & ANSWER KEYS (6+9+10+4+10+6+7+6+11+6 = 75 points total)
+      // =========================================================================
+
+      // Ex 1: 6 World Heritage Sites (6 points)
+      const HERITAGE_SITES = [
+        'The Socotra Archipelago',
+        'The Sichuan Giant Panda Sanctuaries',
+        'The Great Barrier Reef',
+        'Surtsey',
+        'The Los Glaciares National Park',
+        'The Sangha Trinational'
+      ];
+
+      const EX1_CARDS = [
+        {
+          id: 1,
+          desc: "Situated in the north-west Indian Ocean, just south of Yemen. It consists mainly of four islands and is considered a place worth protecting for two reasons: it supports a large number of land, sea and air animals and a wide variety of plant life, and 37% of its 825 plant species, 90% of its reptile species and 95% of its land snail species cannot be found anywhere else in the world.",
+          answer: 'The Socotra Archipelago'
+        },
+        {
+          id: 2,
+          desc: "Located amongst the Qionglai and Jiajin Mountains in China, including nine scenic parks and seven nature reserves. Its forests are believed to be more than 65 million years old and are among the most plant-rich areas in the world. More than 30% of the world's pandas live here, alongside the red panda, the snow leopard and the clouded leopard.",
+          answer: 'The Sichuan Giant Panda Sanctuaries'
+        },
+        {
+          id: 3,
+          desc: "Off the north-east coast of Australia, famous for its breathtaking beauty and eye-catching colours. It covers around 345,000 km² of sea floor and contains the world's largest collection of coral reefs. Corals are tiny marine animals that make a hard, rock-like substance as they grow, growing up to 4.5 centimetres per year in good conditions.",
+          answer: 'The Great Barrier Reef'
+        },
+        {
+          id: 4,
+          desc: "A new island formed after volcanic eruptions in the 1960s, situated 32 km off the south coast of Iceland. Protected from human activity since its creation, scientists use it as an open-air, natural laboratory to study how a place gets 'invaded' by organisms, plants and animals. Today it hosts 89 species of birds and 335 species of other animals.",
+          answer: 'Surtsey'
+        },
+        {
+          id: 5,
+          desc: "In the south of Argentina, owing its beauty to mountains surrounding numerous glacial lakes, including the 160 km long Lake Argentino. Three glaciers meet here and falling icebergs echo like thunder as they hit the waters below. It contains black-necked swans, Chilean flamingos and Andean condors.",
+          answer: 'The Los Glaciares National Park'
+        },
+        {
+          id: 6,
+          desc: "Consists of three different national parks belonging to Cameroon, the Central African Republic and Congo-Brazzaville. Most of the 7,500 km² of land is unaffected by humans and features tropical forest plants and animals, including Nile crocodiles, goliath tigerfish, elephants, gorillas, chimpanzees, and Mukulungu trees.",
+          answer: 'The Sangha Trinational'
+        }
+      ];
+
+      // Ex 2: 9 Nature Vocabulary words (9 points)
+      const EX2_ITEMS = [
+        {
+          id: 1,
+          pre: 'Wasps and butterflies are insects; lizards and crocodiles are ',
+          hint: 'r________',
+          post: '.',
+          accepted: ['reptiles', 'eptiles']
+        },
+        {
+          id: 2,
+          pre: 'The temperature dropped to zero and it became ',
+          hint: 'f_______',
+          post: ' cold.',
+          accepted: ['freezing', 'reezing']
+        },
+        {
+          id: 3,
+          pre: '',
+          hint: 'H______',
+          post: ' rains in the monsoon season brought serious floods in the region.',
+          accepted: ['heavy', 'eavy']
+        },
+        {
+          id: 4,
+          pre: 'The camp was situated on a river bank in the middle of a dense ',
+          hint: 'f______',
+          post: '.',
+          accepted: ['forest', 'orest']
+        },
+        {
+          id: 5,
+          pre: "The careless skiers caused an ",
+          hint: 'a________',
+          post: "; it's a miracle they weren't badly injured by the snow.",
+          accepted: ['avalanche', 'valanche']
+        },
+        {
+          id: 6,
+          pre: 'The engine of the car was designed to reduce the emission of ',
+          hint: 'e______',
+          post: ' fumes.',
+          accepted: ['exhaust', 'xhaust']
+        },
+        {
+          id: 7,
+          pre: 'Saving water and ',
+          hint: 'r________',
+          post: ' glass and paper are actions we all can take to protect the environment.',
+          accepted: ['recycling', 'ecycling', 'reusing', 'eusing']
+        },
+        {
+          id: 8,
+          pre: 'A long period of dry weather caused ',
+          hint: 'd______',
+          post: ' and forest fires.',
+          accepted: ['drought', 'rought', 'droughts', 'roughts']
+        },
+        {
+          id: 9,
+          pre: 'Sheila would like to ',
+          hint: 'g_____',
+          post: ' lilies and roses in her garden.',
+          accepted: ['grow', 'row']
+        }
+      ];
+
+      // Ex 3: 10 Collocations (10 points)
+      const EX3_RIGHT_OPTS = [
+        { key: 'a', word: 'eruption' },
+        { key: 'b', word: 'farms' },
+        { key: 'c', word: 'food' },
+        { key: 'd', word: 'range' },
+        { key: 'e', word: 'layer' },
+        { key: 'f', word: 'rain' },
+        { key: 'g', word: 'species' },
+        { key: 'h', word: 'winds' },
+        { key: 'i', word: 'workers' },
+        { key: 'j', word: 'disaster' }
+      ];
+
+      const EX3_ITEMS = [
+        { id: 1, left: 'acid', answer: 'f' },
+        { id: 2, left: 'mountain', answer: 'd' },
+        { id: 3, left: 'high', answer: 'h' },
+        { id: 4, left: 'endangered', answer: 'g' },
+        { id: 5, left: 'ozone', answer: 'e' },
+        { id: 6, left: 'rescue', answer: 'i' },
+        { id: 7, left: 'organic', answer: 'b' },
+        { id: 8, left: 'volcanic', answer: 'a' },
+        { id: 9, left: 'natural', answer: 'j' },
+        { id: 10, left: 'wind', answer: 'c' }
+      ];
+
+      // Ex 4: 4 Meaning A/B (4 points)
+      const EX4_ITEMS = [
+        {
+          id: 1,
+          sentence: "If I find the book you want, I'll send you a text message.",
+          A: "I'll definitely find the book.",
+          B: 'I might find the book.',
+          answer: 'B'
+        },
+        {
+          id: 2,
+          sentence: "When your cousins arrive, we'll start cooking supper.",
+          A: 'This is going to happen in the future.',
+          B: 'This happens regularly.',
+          answer: 'A'
+        },
+        {
+          id: 3,
+          sentence: "When Neela finishes the course, she'll be a doctor.",
+          A: "I'm not sure if Neela will finish the course.",
+          B: "I'm certain Neela will finish the course.",
+          answer: 'B'
+        },
+        {
+          id: 4,
+          sentence: "I'll tell her the news if she comes to the party.",
+          A: "She's definitely coming to the party.",
+          B: 'She might come to the party.',
+          answer: 'B'
+        }
+      ];
+
+      // Ex 5: Hi Carla — 10 gaps (10 points)
+      const EX5_ANSWERS = {
+        1: ["'ll miss", 'will miss'],
+        2: ["won't get", 'will not get'],
+        3: ['arrives'],
+        4: ["'ll send", 'will send'],
+        5: ["won't do", 'will not do'],
+        6: ["don't go", 'do not go'],
+        7: ['is'],
+        8: ["'ll eat", 'will eat'],
+        9: ['water'],
+        10: ["'ll feed", 'will feed']
+      };
+
+      // Ex 6: Credit card fraud — 6 gaps (6 points)
+      const EX6_BANK = [
+        'be able to / not have',
+        'confuse / allow',
+        'not cover / see',
+        'get / steal',
+        'not have / not be',
+        'tell / not return'
+      ];
+
+      const EX6_ANSWERS = {
+        '1a': ["don't cover", 'do not cover'],
+        '1b': ["'ll see", 'will see'],
+        '2a': ['confuse'],
+        '2b': ['allow'],
+        '3a': ["won't be able to", 'will not be able to', "can't"],
+        '3b': ["don't have", 'do not have'],
+        '4a': ["doesn't have", 'does not have'],
+        '4b': ["won't be", 'will not be'],
+        '5a': ['tell'],
+        '5b': ["won't return", 'will not return']
+      };
+
+      // Ex 7: 7 gaps across items 2–8 (7 points)
+      const EX7_ANSWERS = {
+        '7_2a': ['she goes', 'goes'],
+        '7_3a': ['you know', 'know'],
+        '7_4a': ["i'll wait", 'i will wait'],
+        '7_4b': ['you are', "you're", 'are'],
+        '7_5a': ['will you still be', 'will you be'],
+        '7_5b': ['i get', 'get'],
+        '7_6a': ['there are', "there's", 'there is', 'are'],
+        '7_6b': ["i'll let", 'i will let'],
+        '7_7a': ["you won't recognise", "you won't recognize", 'you will not recognise', 'you will not recognize'],
+        '7_7b': ['you see', 'see'],
+        '7_8a': ['if you need', 'you need', 'need'],
+        '7_8b': ["i'm", 'i am', 'am']
+      };
+
+      // Ex 8: 6 gaps (6 points)
+      const EX8_ITEMS = [
+        { id: 1, pre: 'He wouldn’t be able to spend money on funfairs if you ', cue: '(not/give)', post: ' him so much for lunch.', accepted: ["didn't give", 'did not give'] },
+        { id: 2, pre: 'I would talk to your son if I ', cue: '(be)', post: ' you.', accepted: ['were', 'was'] },
+        { id: 3, pre: 'He probably ', cue: '(not/lie)', post: ' to you if you treated him like an adult.', accepted: ["wouldn't lie", 'would not lie'] },
+        { id: 4, pre: 'If I were you I ', cue: '(not/go)', post: ' to the police unless you know he has committed a crime.', accepted: ["wouldn't go", 'would not go'] },
+        { id: 5, pre: 'It would be a good idea if you ', cue: '(speak)', post: ' to his teachers first.', accepted: ['spoke'] },
+        { id: 6, pre: 'The teachers know your son. If you speak to them, they ', cue: '(can/help)', post: '.', accepted: ['could help', 'might help', 'can help'] }
+      ];
+
+      // Ex 9: 11 gaps across items 1–6 (11 points)
+      const EX9_ANSWERS = {
+        '9_1a': ['was', 'were'],
+        '9_1b': ['would be', "'d be"],
+        '9_2a': ["wouldn't talk", 'would not talk'],
+        '9_2b': ['were', 'was'],
+        '9_3a': ['were', 'was'],
+        '9_3b': ['be'],
+        '9_4a': ["wasn't", 'was not', "weren't", 'were not'],
+        '9_5a': ['asked'],
+        '9_5b': ['would you say'],
+        '9_6a': ['could'],
+        '9_6b': ['would join', "'d join"]
+      };
+
+      // Ex 10: 6 gaps across items 2–7 (6 points)
+      const EX10_BANK = ['did', 'dropped', 'found', 'happened', 'lost', 'was', 'went'];
+      const EX10_ITEMS = [
+        { id: 2, pre: 'Be careful with that vase. If you ', post: ' it, it would break into small pieces.', ans: 'dropped' },
+        { id: 3, pre: "This notebook is very important to me. I'd be very upset if I ", post: ' it.', ans: 'lost' },
+        { id: 4, pre: "I don't expect to lose my job but if that ", post: ", I'd have to find another one.", ans: 'happened' },
+        { id: 5, pre: "We're thinking about our holiday for next year. If we ", post: ' to Italy, would you come with us?', ans: 'went' },
+        { id: 6, pre: "I don't think he'll fail the exam. I'd be very surprised if he ", post: '.', ans: 'did' },
+        { id: 7, pre: 'If there ', post: ' a fire in the building, would you know how to put the fire out?', ans: 'was' }
+      ];
+
+      let lastFocusedBankInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. INPUT & WORD BANK CREATORS
+      // =========================================================================
+      function makeTextInput(attrs, acceptedList, widthClass, placeholderText) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = `hw-input ${widthClass || 'w-32'}`;
+        if (placeholderText) inp.placeholder = placeholderText;
+        Object.entries(attrs).forEach(([k, v]) => {
+          inp.dataset[k] = v;
+        });
+        inp.dataset.accepted = JSON.stringify(acceptedList);
+
+        inp.addEventListener('focus', () => {
+          lastFocusedBankInput = inp;
+        });
+
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          syncAllWordBanks();
+          updateFilledCount();
+        });
+
+        inp.addEventListener('dblclick', () => {
+          if (inp.value.trim()) {
+            inp.value = '';
+            inp.classList.remove('is-correct', 'is-wrong');
+            const fb = wrap.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            syncAllWordBanks();
+            updateFilledCount();
+          }
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function renderWordBank(bankId, words, targetExAttr) {
+        const bank = document.getElementById(bankId);
+        bank.innerHTML = '';
+
+        words.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.dataset.word = word;
+          btn.className = 'word-chip px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-800 cursor-pointer';
+
+          btn.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll(`input[data-ex="${targetExAttr}"]`));
+            let target = null;
+            if (lastFocusedBankInput && lastFocusedBankInput.dataset.ex === targetExAttr && document.activeElement === lastFocusedBankInput) {
+              target = lastFocusedBankInput;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = word;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                lastFocusedBankInput = nextEmpty;
+              } else {
+                lastFocusedBankInput = target;
+              }
+
+              syncAllWordBanks();
+              updateFilledCount();
+            }
+          });
+
+          bank.appendChild(btn);
+        });
+      }
+
+      function syncAllWordBanks() {
+        ['ex6', 'ex10'].forEach((exCode) => {
+          const bankEl = document.getElementById(`${exCode}-wordbank`);
+          if (!bankEl) return;
+          const inputs = Array.from(document.querySelectorAll(`input[data-ex="${exCode}"]`));
+          const used = new Set(inputs.map((i) => normalize(i.value)).filter(Boolean));
+          bankEl.querySelectorAll('.word-chip').forEach((chip) => {
+            chip.classList.toggle('chip-used', used.has(normalize(chip.dataset.word)));
+          });
+        });
+      }
+
+      // =========================================================================
+      // 3. EXERCISE RENDERERS (EXERCISES 1–10)
+      // =========================================================================
+      function renderEx1() {
+        const container = document.getElementById('ex1-container');
+        container.innerHTML = '';
+
+        EX1_CARDS.forEach((cardData) => {
+          const card = document.createElement('article');
+          card.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 flex flex-col justify-between gap-4';
+
+          const top = document.createElement('div');
+          top.className = 'space-y-2';
+
+          const badge = document.createElement('div');
+          badge.className = 'flex items-center justify-between gap-2';
+          badge.innerHTML = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">${cardData.id}</span><span class="feedback-slot"></span>`;
+
+          const descP = document.createElement('p');
+          descP.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed';
+          descP.textContent = cardData.desc;
+
+          top.append(badge, descP);
+
+          const sel = document.createElement('select');
+          sel.dataset.ex = 'ex1';
+          sel.dataset.id = String(cardData.id);
+          sel.dataset.answer = cardData.answer;
+          sel.className = 'hw-select w-full';
+          sel.setAttribute('aria-label', `Heritage site ${cardData.id}`);
+
+          const def = document.createElement('option');
+          def.value = '';
+          def.textContent = 'Оберіть об’єкт спадщини...';
+          sel.appendChild(def);
+
+          HERITAGE_SITES.forEach((siteName) => {
+            const opt = document.createElement('option');
+            opt.value = siteName;
+            opt.textContent = siteName;
+            sel.appendChild(opt);
+          });
+
+          sel.addEventListener('change', () => {
+            sel.classList.remove('is-correct', 'is-wrong');
+            const fb = badge.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            updateFilledCount();
+          });
+
+          card.append(top, sel);
+          container.appendChild(card);
+        });
+      }
+
+      function renderEx2() {
+        const container = document.getElementById('ex2-container');
+        container.innerHTML = '';
+
+        EX2_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+
+          const num = document.createElement('strong');
+          num.className = 'text-blue-700 mr-1';
+          num.textContent = `${item.id}.`;
+
+          const hintSpan = document.createElement('span');
+          hintSpan.className = 'text-xs font-mono font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200 mx-0.5';
+          hintSpan.textContent = item.hint;
+
+          const inp = makeTextInput({ ex: 'ex2', id: String(item.id) }, item.accepted, 'w-36', 'word...');
+          row.append(num, item.pre, hintSpan, inp, item.post);
+          container.appendChild(row);
+        });
+      }
+
+      function renderEx3() {
+        const container = document.getElementById('ex3-container');
+        container.innerHTML = '';
+
+        EX3_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex items-center justify-between gap-3';
+
+          const left = document.createElement('div');
+          left.className = 'text-sm sm:text-base font-semibold text-slate-800';
+          left.innerHTML = `<span class="text-indigo-700 mr-1.5">${item.id}.</span>${item.left}<span class="feedback-slot"></span>`;
+
+          const sel = document.createElement('select');
+          sel.dataset.ex = 'ex3';
+          sel.dataset.id = String(item.id);
+          sel.dataset.answer = item.answer;
+          sel.className = 'hw-select shrink-0';
+          sel.setAttribute('aria-label', `Collocation ${item.id}`);
+
+          const def = document.createElement('option');
+          def.value = '';
+          def.textContent = 'Оберіть...';
+          sel.appendChild(def);
+
+          EX3_RIGHT_OPTS.forEach((o) => {
+            const opt = document.createElement('option');
+            opt.value = o.key;
+            opt.textContent = `${o.key}. ${o.word}`;
+            sel.appendChild(opt);
+          });
+
+          sel.addEventListener('change', () => {
+            sel.classList.remove('is-correct', 'is-wrong');
+            const fb = left.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            updateFilledCount();
+          });
+
+          row.append(left, sel);
+          container.appendChild(row);
+        });
+      }
+
+      function renderEx4() {
+        const container = document.getElementById('ex4-container');
+        container.innerHTML = '';
+
+        EX4_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50/85 border border-slate-200/80 space-y-2.5';
+          card.dataset.ex4Q = String(item.id);
+
+          const head = document.createElement('div');
+          head.className = 'text-sm sm:text-base font-semibold text-slate-900';
+          head.innerHTML = `<span class="text-teal-700 mr-1.5">${item.id}.</span>${item.sentence}<span class="feedback-slot"></span>`;
+
+          const opts = document.createElement('div');
+          opts.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+          ['A', 'B'].forEach((letter) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(item.id);
+            btn.dataset.val = letter;
+            btn.dataset.answer = item.answer;
+            btn.innerHTML = `<strong class="mr-1.5">${letter}:</strong>${item[letter]}`;
+            btn.className = 'ab-btn px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-700 hover:border-teal-500 text-left cursor-pointer';
+
+            btn.addEventListener('click', () => {
+              opts.querySelectorAll('.ab-btn').forEach((b) => b.classList.remove('selected', 'graded-correct', 'graded-wrong'));
+              btn.classList.add('selected');
+              const fb = head.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            opts.appendChild(btn);
+          });
+
+          card.append(head, opts);
+          container.appendChild(card);
+        });
+      }
+
+      function renderEx5() {
+        const art = document.getElementById('ex5-text');
+        art.innerHTML = '';
+
+        const g = (n, cue) => makeTextInput({ ex: 'ex5', id: String(n) }, EX5_ANSWERS[n], 'w-32', cue);
+
+        const p = document.createElement('p');
+        p.append("Hi Carla, We're at the airport, but our plane isn't here yet. I'm a bit worried because if (0) ");
+        const ex0 = document.createElement('strong');
+        ex0.className = 'text-emerald-800';
+        ex0.textContent = "it isn't";
+        p.append(ex0);
+        p.append(' (not be) on time, (1) we ');
+        p.append(g(1, '(miss)'));
+        p.append(' our bus to Faro. Then (2) we ');
+        p.append(g(2, '(not get)'));
+        p.append(' to the hotel tonight! Anyway, when the plane (3) ');
+        p.append(g(3, '(arrive)'));
+        p.append(', (4) I ');
+        p.append(g(4, '(send)'));
+        p.append(" you a text message. We're really excited about the holiday. Franco wants to go surfing but he says (5) he ");
+        p.append(g(5, '(not do)'));
+        p.append(' it if (6) I ');
+        p.append(g(6, '(not go)'));
+        p.append(" with him! But you know I'm no good at water sports. Anyway, it will be great to try all the local food. If the hotel restaurant (7) ");
+        p.append(g(7, '(be)'));
+        p.append(' nice, (8) we ');
+        p.append(g(8, '(eat)'));
+        p.append(' there. One more thing, I forgot to ask you about watering the garden. If (9) you ');
+        p.append(g(9, '(water)'));
+        p.append(" the plants while we're away, (10) I ");
+        p.append(g(10, '(feed)'));
+        p.append(' your cat when you go on holiday in May. Does that sound OK? Bella');
+
+        art.appendChild(p);
+      }
+
+      function renderEx6() {
+        renderWordBank('ex6-wordbank', EX6_BANK, 'ex6');
+        const art = document.getElementById('ex6-text');
+        art.innerHTML = '';
+
+        const g = (key, label) => makeTextInput({ ex: 'ex6', id: key }, EX6_ANSWERS[key], 'w-36', label);
+
+        const intro = document.createElement('p');
+        intro.innerHTML = 'If a credit card thief <strong>gets</strong> the chance, he <strong>will steal</strong> your card or your money. How can you prevent this? There are several ways:';
+
+        const p1 = document.createElement('p');
+        p1.append('1. Always cover your PIN number when you use it. If you ');
+        p1.append(g('1a', 'verb 1...'));
+        p1.append(' it, someone ');
+        p1.append(g('1b', 'verb 2...'));
+        p1.append(' it.');
+
+        const p2 = document.createElement('p');
+        p2.append("2. Don't talk to people at the cash machine – a thief ");
+        p2.append(g('2a', 'verb 1...'));
+        p2.append(' you by talking to you if you ');
+        p2.append(g('2b', 'verb 2...'));
+        p2.append(' him to.');
+
+        const p3 = document.createElement('p');
+        p3.append('3. You need good security on your computer – thieves ');
+        p3.append(g('3a', 'verb 1...'));
+        p3.append(' get into your accounts if you ');
+        p3.append(g('3b', 'verb 2...'));
+        p3.append(' proper security.');
+
+        const p4 = document.createElement('p');
+        p4.append("4. When you buy something on the Internet, make sure the website has a 'locked' symbol. If it ");
+        p4.append(g('4a', 'verb 1...'));
+        p4.append(' one, it ');
+        p4.append(g('4b', 'verb 2...'));
+        p4.append(' secure enough.');
+
+        const p5 = document.createElement('p');
+        p5.append("5. Don't forget, if you ");
+        p5.append(g('5a', 'verb 1...'));
+        p5.append(' your PIN number to another person and your money is stolen, your credit card company ');
+        p5.append(g('5b', 'verb 2...'));
+        p5.append(' your money.');
+
+        art.append(intro, p1, p2, p3, p4, p5);
+      }
+
+      function renderEx7() {
+        const container = document.getElementById('ex7-container');
+        container.innerHTML = '';
+
+        const rows = [
+          {
+            num: '2.',
+            nodes: ['I want to see Sophie before ', makeTextInput({ ex: 'ex7', id: '7_2a' }, EX7_ANSWERS['7_2a'], 'w-32', '(she/go)'), ' away next week.']
+          },
+          {
+            num: '3.',
+            nodes: ['Call me when ', makeTextInput({ ex: 'ex7', id: '7_3a' }, EX7_ANSWERS['7_3a'], 'w-32', '(you/know)'), " what time you're going to get here."]
+          },
+          {
+            num: '4.',
+            nodes: ["There's no need to hurry. ", makeTextInput({ ex: 'ex7', id: '7_4a' }, EX7_ANSWERS['7_4a'], 'w-32', '(I/wait)'), ' for you until ', makeTextInput({ ex: 'ex7', id: '7_4b' }, EX7_ANSWERS['7_4b'], 'w-32', '(you/be)'), ' ready.']
+          },
+          {
+            num: '5.',
+            nodes: ["I'm going out for about an hour. ", makeTextInput({ ex: 'ex7', id: '7_5a' }, EX7_ANSWERS['7_5a'], 'w-40', '(you/still/be)'), ' here when ', makeTextInput({ ex: 'ex7', id: '7_5b' }, EX7_ANSWERS['7_5b'], 'w-28', '(I/get)'), ' back?']
+          },
+          {
+            num: '6.',
+            nodes: ['I think everything will be fine, but if ', makeTextInput({ ex: 'ex7', id: '7_6a' }, EX7_ANSWERS['7_6a'], 'w-36', '(there/be)'), ' any problems, ', makeTextInput({ ex: 'ex7', id: '7_6b' }, EX7_ANSWERS['7_6b'], 'w-32', '(I/let)'), ' you know, OK?']
+          },
+          {
+            num: '7.',
+            nodes: ['Kate looks completely different now. ', makeTextInput({ ex: 'ex7', id: '7_7a' }, EX7_ANSWERS['7_7a'], 'w-44', '(you/not/recognise)'), ' her when ', makeTextInput({ ex: 'ex7', id: '7_7b' }, EX7_ANSWERS['7_7b'], 'w-32', '(you/see)'), ' her again.']
+          },
+          {
+            num: '8.',
+            nodes: ["I'm going to be away for a few days. ", makeTextInput({ ex: 'ex7', id: '7_8a' }, EX7_ANSWERS['7_8a'], 'w-36', '(you/need)'), ' to contact me while ', makeTextInput({ ex: 'ex7', id: '7_8b' }, EX7_ANSWERS['7_8b'], 'w-28', '(I/be)'), ' away, you can call me.']
+          }
+        ];
+
+        rows.forEach((r) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+          const num = document.createElement('strong');
+          num.className = 'text-blue-700 mr-1';
+          num.textContent = r.num;
+          row.appendChild(num);
+          r.nodes.forEach((n) => row.append(n));
+          container.appendChild(row);
+        });
+      }
+
+      function renderEx8() {
+        const container = document.getElementById('ex8-container');
+        container.innerHTML = '';
+
+        EX8_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+
+          const num = document.createElement('strong');
+          num.className = 'text-purple-700 mr-1';
+          num.textContent = `${item.id}.`;
+
+          const cueTag = document.createElement('span');
+          cueTag.className = 'text-xs font-semibold text-slate-500 mx-0.5';
+          cueTag.textContent = item.cue;
+
+          row.append(num, item.pre, cueTag, makeTextInput({ ex: 'ex8', id: String(item.id) }, item.accepted, 'w-36'), item.post);
+          container.appendChild(row);
+        });
+      }
+
+      function renderEx9() {
+        const container = document.getElementById('ex9-container');
+        container.innerHTML = '';
+
+        const g = (key, cue) => makeTextInput({ ex: 'ex9', id: key }, EX9_ANSWERS[key], 'w-36', cue);
+
+        const rows = [
+          { num: '1.', nodes: ['If there ', g('9_1a', '(be)'), ' more rain here, the countryside ', g('9_1b', '(be)'), ' much greener.'] },
+          { num: '2.', nodes: ['I ', g('9_2a', '(not/talk)'), ' to him right now if I ', g('9_2b', '(be)'), " you; he's in a terrible mood."] },
+          { num: '3.', nodes: ['If there ', g('9_3a', '(be)'), " no borders between countries, wouldn't it ", g('9_3b', '(be)'), ' wonderful?'] },
+          { num: '4.', nodes: ["The director wouldn't make any redundancies if it ", g('9_4a', '(not/be)'), ' really necessary.'] },
+          { num: '5.', nodes: ['If Jonas ', g('9_5a', '(ask)'), ' you to marry him, what ', g('9_5b', '(you/say)'), '?'] },
+          { num: '6.', nodes: ["I've got an awful voice, but if I ", g('9_6a', '(can)'), ' sing, I ', g('9_6b', '(join)'), ' a choir.'] }
+        ];
+
+        rows.forEach((r) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+          const num = document.createElement('strong');
+          num.className = 'text-rose-700 mr-1';
+          num.textContent = r.num;
+          row.appendChild(num);
+          r.nodes.forEach((n) => row.append(n));
+          container.appendChild(row);
+        });
+      }
+
+      function renderEx10() {
+        renderWordBank('ex10-wordbank', EX10_BANK, 'ex10');
+        const container = document.getElementById('ex10-container');
+        container.innerHTML = '';
+
+        EX10_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+          const num = document.createElement('strong');
+          num.className = 'text-cyan-700 mr-1';
+          num.textContent = `${item.id}.`;
+          row.append(num, item.pre, makeTextInput({ ex: 'ex10', id: String(item.id) }, [item.ans], 'w-32'), item.post);
+          container.appendChild(row);
+        });
+      }
+
+      // =========================================================================
+      // 4. PROGRESS, GRADING & SUMMARY (NO EXPECTED ANSWERS REVEALED)
+      // =========================================================================
+      function updateFilledCount() {
+        let filled = 0;
+
+        document.querySelectorAll('input[type="text"].hw-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        document.querySelectorAll('select.hw-select').forEach((sel) => {
+          if (sel.value) filled += 1;
+        });
+
+        EX4_ITEMS.forEach((item) => {
+          if (document.querySelector(`.ab-btn[data-q="${item.id}"].selected`)) {
+            filled += 1;
+          }
+        });
+
+        document.getElementById('filled-count').textContent = String(filled);
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('.hw-input, .hw-select').forEach((el) => {
+          el.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.ab-btn').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeTextInputs(selector) {
+        let pts = 0;
+        document.querySelectorAll(selector).forEach((inp) => {
+          const accepted = JSON.parse(inp.dataset.accepted || '[]');
+          const raw = inp.value.trim();
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && accepted.some((a) => normalize(a) === norm);
+          const slot = inp.parentElement ? inp.parentElement.querySelector('.feedback-slot') : null;
+
+          inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) pts += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+        return pts;
+      }
+
+      function gradeSelects(selector) {
+        let pts = 0;
+        document.querySelectorAll(selector).forEach((sel) => {
+          const expected = sel.dataset.answer;
+          const val = sel.value;
+          const isRight = val !== '' && val === expected;
+          const slot = sel.parentElement ? sel.parentElement.querySelector('.feedback-slot') : null;
+
+          sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) pts += 1;
+          setBadge(slot, isRight, val === '');
+        });
+        return pts;
+      }
+
+      function gradeAll() {
+        clearFeedback();
+
+        // Ex 1: 6 points
+        const ex1Score = gradeSelects('select[data-ex="ex1"]');
+
+        // Ex 2: 9 points
+        const ex2Score = gradeTextInputs('input[data-ex="ex2"]');
+
+        // Ex 3: 10 points
+        const ex3Score = gradeSelects('select[data-ex="ex3"]');
+
+        // Ex 4: 4 points
+        let ex4Score = 0;
+        EX4_ITEMS.forEach((item) => {
+          const selected = document.querySelector(`.ab-btn[data-q="${item.id}"].selected`);
+          const chosen = selected ? selected.dataset.val : null;
+          const isRight = chosen === item.answer;
+          const card = document.querySelector(`#ex4-container > div[data-ex4-q="${item.id}"]`);
+          const slot = card ? card.querySelector('.feedback-slot') : null;
+
+          if (selected) {
+            selected.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+          if (isRight) ex4Score += 1;
+          setBadge(slot, isRight, !chosen);
+        });
+
+        // Ex 5: 10 points
+        const ex5Score = gradeTextInputs('input[data-ex="ex5"]');
+
+        // Ex 6: 6 points
+        const ex6Score = gradeTextInputs('input[data-ex="ex6"]');
+
+        // Ex 7: 7 points
+        const ex7Score = gradeTextInputs('input[data-ex="ex7"]');
+
+        // Ex 8: 6 points
+        const ex8Score = gradeTextInputs('input[data-ex="ex8"]');
+
+        // Ex 9: 11 points
+        const ex9Score = gradeTextInputs('input[data-ex="ex9"]');
+
+        // Ex 10: 6 points
+        const ex10Score = gradeTextInputs('input[data-ex="ex10"]');
+
+        const breakdown = [
+          { title: 'Вправа 1: World Heritage', earned: ex1Score, max: 6 },
+          { title: 'Вправа 2: Nature Vocab', earned: ex2Score, max: 9 },
+          { title: 'Вправа 3: Collocations', earned: ex3Score, max: 10 },
+          { title: 'Вправа 4: Meaning A/B', earned: ex4Score, max: 4 },
+          { title: 'Вправа 5: Hi Carla', earned: ex5Score, max: 10 },
+          { title: 'Вправа 6: Credit Card', earned: ex6Score, max: 6 },
+          { title: 'Вправа 7: Time Clauses', earned: ex7Score, max: 7 },
+          { title: 'Вправа 8: Problem Advice', earned: ex8Score, max: 6 },
+          { title: 'Вправа 9: 2nd Cond. Forms', earned: ex9Score, max: 11 },
+          { title: 'Вправа 10: 2nd Cond. Bank', earned: ex10Score, max: 6 }
+        ];
+
+        const totalEarned = breakdown.reduce((acc, b) => acc + b.earned, 0);
+        const totalMax = breakdown.reduce((acc, b) => acc + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        showResultsPanel(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function showResultsPanel(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('overall-progress-label').textContent = `${pct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+        let comment = 'Відмінний результат! Ви впевнено володієте лексикою природи та умовними реченнями 1-го і 2-го типів.';
+        if (pct < 50) {
+          comment = 'Варто ще раз переглянути правила First та Second Conditional і лексику з теми природи.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Перегляньте пункти, позначені червоним, та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-2.5';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-lg font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-xs font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].hw-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('select.hw-select').forEach((sel) => {
+          sel.value = '';
+        });
+        document.querySelectorAll('.ab-btn').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+        });
+        clearFeedback();
+        syncAllWordBanks();
+        lastFocusedBankInput = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 5. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderEx1();
+        renderEx2();
+        renderEx3();
+        renderEx4();
+        renderEx5();
+        renderEx6();
+        renderEx7();
+        renderEx8();
+        renderEx9();
+        renderEx10();
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

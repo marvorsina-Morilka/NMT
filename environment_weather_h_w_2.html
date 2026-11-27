@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>environment/weather h/w-2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f4f7f5;
+      --surface: #ffffff;
+      --accent: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .env-input {
+      display: inline-block;
+      min-width: 7.5rem;
+      max-width: 100%;
+      padding: 0.22rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.55rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .env-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .env-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .env-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .env-select {
+      padding: 0.35rem 0.65rem;
+      margin: 0.1rem 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.55rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .env-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .env-select.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .env-select.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .mcq-btn, .choice-pill {
+      transition: all 0.15s ease;
+    }
+
+    .mcq-btn.selected, .choice-pill.selected {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 1px 2px rgba(5, 150, 105, 0.25);
+    }
+
+    .mcq-btn.graded-correct, .choice-pill.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .mcq-btn.graded-wrong, .choice-pill.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(.chip-used) {
+      transform: translateY(-1px);
+      border-color: #059669;
+      background-color: #ecfdf5;
+    }
+
+    .word-chip.chip-used {
+      opacity: 0.42;
+      background-color: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.5rem;
+      border-radius: 0.42rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .status-badge.ok {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.err {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Sticky Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm shadow-sm">
+            🌍
+          </span>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            environment/weather h/w-2
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Комплексне інтерактивне домашнє завдання (12 вправ) • Максимум: <strong id="header-max-pts" class="text-slate-800">136 балів</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / <span id="header-total-items">136</span>
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- Shared Reading Passage for Exercises 1 & 2 -->
+    <section aria-labelledby="passage-heading" class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 p-5 sm:p-7">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1">
+            Текст для читання • Вправи 1 та 2
+          </span>
+          <h2 id="passage-heading" class="text-lg sm:text-xl font-extrabold text-slate-900">
+            The Tower That Sucks in Smog and Spits Out Clean Air
+          </h2>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm text-slate-700 leading-relaxed bg-slate-50/90 p-4 sm:p-5 rounded-xl border border-slate-200/80">
+        <div class="space-y-3">
+          <p>
+            The city of Beijing has such a big problem with its <strong class="text-blue-700">air quality</strong> that there are days when you can’t see the buildings on the other side of the street. According to Nature Magazine, <strong class="text-blue-700">air pollution</strong> is responsible for three million deaths per year, and most of these deaths are in Asia. More and more people suffer from chest pain and have difficulty breathing. Children and the elderly are most at risk.
+          </p>
+          <p>
+            The ‘Smog’ – a blend of the words ‘smoke’ and ‘fog’ – is mainly caused by car <strong class="text-blue-700">exhaust fumes</strong>, <strong class="text-blue-700">factory smoke</strong> and <strong class="text-blue-700">dust storms</strong> from local construction projects. To protect themselves from the unhealthy effects of pollution, people wear <strong class="text-blue-700">face masks</strong> and children play sports indoors.
+          </p>
+          <p>
+            Last week, a Smog Free Tower was erected in the arts district of Beijing. It is part of an air purifying project by Daan Roosegaarde from Holland and is designed to take in smog and release clean air. The seven-metre-high tower resembles the kind of <strong class="text-blue-700">air purifier</strong> you may have in your house. Roosegaarde describes it as the largest smog <strong class="text-blue-700">vacuum cleaner</strong> in the world.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <p>
+            The Smog Free Tower was created by Roosegaarde and a green tech company in the Netherlands. It runs on renewable power. <strong class="text-blue-700">Smog particles</strong> that are dangerous to health are collected and stored inside the tower. The tower then blows out cleaner air. Roosegaarde uses the collected smog particles to make jewellery. When you buy a Smog Free Ring or a pair of cufflinks, you buy 1,000 cubic metres of clean air.
+          </p>
+          <p>
+            Roosegaarde got the idea for the Smog Free Project when he visited Beijing in 2013. One day he looked out of his hotel window and he simply couldn’t see anything. The city had disappeared under a thick layer of smog.
+          </p>
+          <p>
+            Roosegaarde’s project has the support of the Chinese Ministry of <strong class="text-blue-700">Environmental Protection</strong>, who have requested towers in four other cities. Roosegaarde is planning to set up 800 of his giant air purifiers in parks all over China to raise awareness of the huge problem of pollution. He believes that both citizens and the government need to work together to fight pollution. His dream is that in ten to fifteen years from now, we won’t need his towers anymore.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 1 (11 балів) — The Tower That Sucks in Smog
+    ========================================================== -->
+    <section aria-labelledby="ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 1 • Reading Comprehension &amp; Project Summary
+          </span>
+          <h2 id="ex1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            The Tower That Sucks in Smog (5 запитань + 6 пунктів проєкту)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Дайте відповіді на 5 запитань за текстом та заповніть 6 пунктів картки «Smog Free Tower Project».
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+          11 балів
+        </span>
+      </div>
+
+      <div id="ex1-mcq-container" class="space-y-4"></div>
+
+      <div class="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-3">
+        <h3 class="text-base font-extrabold text-slate-900">Smog Free Tower Project</h3>
+        <div id="ex1-summary-container" class="space-y-2.5 text-sm sm:text-base text-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 2 (20 балів) — Word Formation, Collocations & Questions
+    ========================================================== -->
+    <section aria-labelledby="ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 2 • Word Formation, Collocations &amp; Questions
+          </span>
+          <h2 id="ex2-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Таблиця словотвору (4) + Колокації (9) + Запитання за текстом (6)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Заповніть пропущені форми слів у таблиці, колокації зі слів тексту та короткі відповіді на запитання 1–6.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-bold border border-blue-200">
+          20 балів
+        </span>
+      </div>
+
+      <!-- 2A: Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-100 text-slate-800">
+            <tr>
+              <th class="border border-slate-200 px-3 py-2 text-left">NOUN</th>
+              <th class="border border-slate-200 px-3 py-2 text-left">VERB</th>
+              <th class="border border-slate-200 px-3 py-2 text-left">ADJECTIVE</th>
+            </tr>
+          </thead>
+          <tbody id="ex2-table-body" class="bg-white"></tbody>
+        </table>
+      </div>
+
+      <!-- 2B: Collocations (9) -->
+      <div>
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Колокації за словами з тексту (1–9)</h3>
+        <div id="ex2-collocations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 2C: Short Answer Questions (6) -->
+      <div>
+        <h3 class="text-sm font-bold text-slate-900 mb-3">Запитання за текстом (1–6)</h3>
+        <div id="ex2-questions-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 3 (13 балів) — Environmental Vocabulary & MegaSuck Ad
+    ========================================================== -->
+    <section aria-labelledby="ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 3 • Environmental Vocabulary &amp; MegaSuck Ad
+          </span>
+          <h2 id="ex3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Тестові запитання (6) та реклама MegaSuck (7 виборів)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильний варіант у кожному запитанні (1–6) та в тексті реклами MegaSuck (1–7).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold border border-indigo-200">
+          13 балів
+        </span>
+      </div>
+
+      <div id="ex3-mcq-list" class="space-y-3.5"></div>
+
+      <div class="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Реклама MegaSuck</div>
+        <p id="ex3-ad-text" class="text-sm sm:text-base text-slate-800 leading-loose"></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 4 (7 балів) — 9F Reading & Vocabulary (City vs. Village)
+    ========================================================== -->
+    <section aria-labelledby="ex4-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 4 • 9F Reading &amp; Vocabulary
+          </span>
+          <h2 id="ex4-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Життя у місті та в селі — заповніть пропуски (1–7)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Натисніть слово в банку слів або впишіть його вручну у відповідний пропуск.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+          7 балів
+        </span>
+      </div>
+
+      <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Банк слів</div>
+        <div id="ex4-wordbank" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <article id="ex4-text" class="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 text-sm sm:text-base text-slate-800 leading-loose"></article>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 5 (8 балів) — Conversation with Word Bank (2 extra words)
+    ========================================================== -->
+    <section aria-labelledby="ex5-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 5 • Conversation (8 пропусків, 2 зайвих слова)
+          </span>
+          <h2 id="ex5-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Діалог Тобіаса та Лізи про екологію (1–8)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть слова з банку (два слова зайві), щоб заповнити пропуски 1–8 у розмові.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">
+          8 балів
+        </span>
+      </div>
+
+      <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-teal-900 mb-2">Банк слів (є 2 зайві слова)</div>
+        <div id="ex5-wordbank" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="ex5-dialogue" class="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-3 text-sm sm:text-base text-slate-800 leading-loose"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 6 (6 балів) — Complete Sentences with Word Bank
+    ========================================================== -->
+    <section aria-labelledby="ex6-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 6 • Complete Sentences (6 пропусків)
+          </span>
+          <h2 id="ex6-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Доповніть речення словами з рамки (1–6)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Використайте слова: <strong>avoid, collect, damage, disturb, reduce, sort</strong>.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+          6 балів
+        </span>
+      </div>
+
+      <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">Банк слів</div>
+        <div id="ex6-wordbank" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="ex6-sentences" class="space-y-3 text-sm sm:text-base text-slate-800"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 7 (14 балів) — Disasters & Environment Choice (8 + 6)
+    ========================================================== -->
+    <section aria-labelledby="ex7-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 7 • Disasters &amp; Environmental Care
+          </span>
+          <h2 id="ex7-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Оберіть правильне слово у кожному реченні (Частина А: 1–8, Частина Б: 1–6)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Натисніть на один із двох запропонованих варіантів у кожному реченні.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold border border-rose-200">
+          14 балів
+        </span>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-slate-900">Частина 7А — Стихійні лиха та наслідки (1–8)</h3>
+        <div id="ex7a-container" class="space-y-2.5"></div>
+      </div>
+
+      <div class="space-y-3 pt-2">
+        <h3 class="text-sm font-bold text-slate-900">Частина 7Б — Охорона природи (1–6)</h3>
+        <div id="ex7b-container" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 8 (22 бали) — Prefixes & Word Building (6 + 10 + 6)
+    ========================================================== -->
+    <section aria-labelledby="ex8-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 8 • Prefixes &amp; Word Building
+          </span>
+          <h2 id="ex8-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Префікси та словотвір (Частина 8А: 6, Частина 8Б: 10, Частина 8В: 6)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Утворіть потрібні слова з префіксами та коренями у всіх трьох підзавданнях.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold border border-purple-200">
+          22 бали
+        </span>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-bold text-slate-900">Частина 8А — Форми слів у коментарях про клімат (1–6)</h3>
+        <div id="ex8a-container" class="space-y-2.5 text-sm sm:text-base text-slate-800"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-bold text-slate-900">Частина 8Б — Слова з префіксами за визначеннями (1–10)</h3>
+        <div id="ex8b-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-800"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-bold text-slate-900">Частина 8В — Допишіть префікси до слів (1–6)</h3>
+        <div id="ex8c-container" class="space-y-2.5 text-sm sm:text-base text-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 9 (13 балів) — Extreme Weather Headings & Phrases (5 + 8)
+    ========================================================== -->
+    <section aria-labelledby="ex9-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 9 • Extreme Weather Phenomena (5 заголовків + 8 фраз)
+          </span>
+          <h2 id="ex9-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Оберіть заголовок для кожного абзацу (A–E) та заповніть пропуски 1–8
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Фрази для пропусків 1–8: <strong>powerful windstorms, unbearably humid, water levels, flash floods, severe famine, water shortages, rapidly rotating, damage crops</strong>.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-xs font-bold border border-sky-200">
+          13 балів
+        </span>
+      </div>
+
+      <div id="ex9-paragraphs" class="space-y-4"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 10 (10 балів) — Wildlife & Conservation (10 gaps)
+    ========================================================== -->
+    <section aria-labelledby="ex10-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 10 • Wildlife &amp; Conservation (10 пропусків)
+          </span>
+          <h2 id="ex10-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Заповніть текст про дику природу та збереження біорізноманіття (1–10)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Використайте слова з банку (можна натискати на слово або вписувати вручну).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+          10 балів
+        </span>
+      </div>
+
+      <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Банк слів</div>
+        <div id="ex10-wordbank" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="ex10-items" class="space-y-3 text-sm sm:text-base text-slate-800"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 11 (10 балів) — Environment Definitions Matching
+    ========================================================== -->
+    <section aria-labelledby="ex11-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 11 • Environment Definitions Matching (1–10)
+          </span>
+          <h2 id="ex11-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Зіставте терміни (1–10) з їхніми визначеннями (a–j)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Оберіть правильне визначення для кожного екологічного поняття.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 text-xs font-bold border border-cyan-200">
+          10 балів
+        </span>
+      </div>
+
+      <div id="ex11-container" class="space-y-3"></div>
+    </section>
+
+    <!-- =========================================================
+         EXERCISE 12 (16 балів) — Climate Change Text & Word Bank (8 + 8)
+    ========================================================== -->
+    <section aria-labelledby="ex12-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-1.5">
+            Вправа 12 • Climate Change &amp; Environment Sentences (8 + 8)
+          </span>
+          <h2 id="ex12-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Текст про зміни клімату (1–8) та речення з банком слів (1–8)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Виконайте обидві частини: оберіть варіанти у тексті про зміни клімату та заповніть пропуски в реченнях 1–8.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+          16 балів
+        </span>
+      </div>
+
+      <!-- 12A: Climate Text MCQs (8) -->
+      <div class="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-4">
+        <h3 class="text-sm font-bold text-slate-900">Частина 12А — Зміни погоди та клімату (1–8)</h3>
+        <p id="ex12a-passage" class="text-sm sm:text-base text-slate-800 leading-loose"></p>
+        <div id="ex12a-questions" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
+      </div>
+
+      <!-- 12B: Word Bank Sentences (8) -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-bold text-slate-900">Частина 12Б — Доповніть речення словами з банку (1–8)</h3>
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Банк слів</div>
+          <div id="ex12b-wordbank" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="ex12b-sentences" class="space-y-3 text-sm sm:text-base text-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET BAR (NO "SHOW ANSWERS" BUTTON)
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Завершили виконання «environment/weather h/w-2»?</p>
+        <p class="text-sm text-slate-500">
+          Натисніть «Перевірити результати», щоб побачити загальний бал, відсоток виконання та детальну розбивку по всіх 12 вправах.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer"
+        >
+          Перевірити результати
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL (136 POINTS TOTAL)
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-emerald-600/25 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «environment/weather h/w-2»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0 / 136</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Visual Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <span>Загальний відсоток виконання</span>
+          <span id="overall-progress-label">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown across all 12 exercises -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по всіх 12 вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. ALL 12 EXERCISES DATA & ANSWER KEYS (11+20+13+7+8+6+14+22+13+10+10+16 = 148? Wait—let's check exact sum)
+      // Let's sum exact items:
+      // Ex1: 5 MCQ + 6 summary = 11
+      // Ex2: 4 table + 9 collocations + 6 questions = 19
+      // Ex3: 6 MCQ + 7 ad dropdowns = 13
+      // Ex4: 7 gaps = 7
+      // Ex5: 8 gaps = 8
+      // Ex6: 6 gaps = 6
+      // Ex7: 8 (7A) + 6 (7B) = 14
+      // Ex8: 6 (8A) + 10 (8B) + 6 (8C) = 22
+      // Ex9: 5 headings + 8 phrases = 13
+      // Ex10: 10 gaps = 10
+      // Ex11: 10 matching = 10
+      // Ex12: 8 (12A) + 8 (12B) = 16
+      // Total = 11 + 19 + 13 + 7 + 8 + 6 + 14 + 22 + 13 + 10 + 10 + 16 = 147 points.
+      // =========================================================================
+
+      const EX1_MCQS = [
+        {
+          id: 1,
+          question: 'Why is Beijing mentioned at the beginning of the text?',
+          options: [
+            'Because it produces the most factory smoke in the world',
+            'Because it is an example of a city with serious air pollution',
+            'Because it has the tallest buildings in Asia',
+            'Because it has banned cars from the city centre'
+          ],
+          answer: 'Because it is an example of a city with serious air pollution'
+        },
+        {
+          id: 2,
+          question: 'According to the text, who is most at risk from air pollution?',
+          options: [
+            'People who live near construction sites',
+            'People who do outdoor sports',
+            'Children and elderly people',
+            'Factory workers'
+          ],
+          answer: 'Children and elderly people'
+        },
+        {
+          id: 3,
+          question: 'What are the main causes of smog mentioned in the text?',
+          options: [
+            'Wildfires and volcanic activity',
+            'Air conditioners and household cleaners',
+            'Traffic jams and population growth',
+            'Car exhaust fumes, factory smoke, and dust storms'
+          ],
+          answer: 'Car exhaust fumes, factory smoke, and dust storms'
+        },
+        {
+          id: 4,
+          question: 'What is special about the Smog Free Tower?',
+          options: [
+            'It produces electricity for nearby buildings',
+            'It works like a giant vacuum cleaner for smog',
+            'It only works inside houses',
+            'It stores clean air for emergencies'
+          ],
+          answer: 'It works like a giant vacuum cleaner for smog'
+        },
+        {
+          id: 5,
+          question: 'What does Roosegaarde hope will happen in the future?',
+          options: [
+            'Air pollution will increase awareness worldwide',
+            'The towers will no longer be needed',
+            'His towers will be installed in every city',
+            'More people will buy jewellery'
+          ],
+          answer: 'The towers will no longer be needed'
+        }
+      ];
+
+      const EX1_SUMMARY = [
+        { id: 1, prefix: 'Number of people dying of air pollution: ', suffix: ' a year.', accepted: ['three million', '3 million', '3,000,000'] },
+        { id: 2, prefix: 'Symptoms of health problems caused by air pollution: ', suffix: '.', accepted: ['chest pain and difficulty breathing', 'difficulty breathing and chest pain'] },
+        { id: 3, prefix: 'Name of the Smog Free Tower’s inventor: ', suffix: '.', accepted: ['daan roosegaarde', 'roosegaarde'] },
+        { id: 4, prefix: 'The Smog Free Tower’s height: ', suffix: '.', accepted: ['seven metres', 'seven-metre-high', 'seven metre high', '7 metres', '7 meters', '7-metre-high'] },
+        { id: 5, prefix: 'Type of energy used by the tower: ', suffix: '.', accepted: ['renewable power', 'renewable energy', 'renewable'] },
+        { id: 6, prefix: 'Number of towers to be placed in China: ', suffix: '.', accepted: ['800', 'eight hundred'] }
+      ];
+
+      // Ex 2A: 4 editable cells
+      const EX2_TABLE_ROWS = [
+        { noun: 'construction', verb: 'construct', adj: 'constructive' },
+        { noun: 'creation', verbInput: '2a', adj: 'creative' },
+        { nounInput: '3a', verb: 'pollute', adjInput: '3b' },
+        { noun: 'purification', verb: 'purify', adj: 'pure' },
+        { nounInput: '5a', verb: 'support', adj: 'supportive' }
+      ];
+
+      const EX2_TABLE_ANSWERS = {
+        '2a': ['create'],
+        '3a': ['pollution'],
+        '3b': ['polluted'],
+        '5a': ['support']
+      };
+
+      // Ex 2B: 9 collocations
+      const EX2_COLLOCATIONS = [
+        { id: 1, prefix: 'air ', suffix: '', accepted: ['quality'] },
+        { id: 2, prefix: 'air ', suffix: '', accepted: ['pollution', 'purifier'] },
+        { id: 3, prefix: 'dust ', suffix: '', accepted: ['storms'] },
+        { id: 4, prefix: 'exhaust ', suffix: '', accepted: ['fumes'] },
+        { id: 5, prefix: 'environmental ', suffix: '', accepted: ['protection'] },
+        { id: 6, prefix: 'face ', suffix: '', accepted: ['masks'] },
+        { id: 7, prefix: 'factory ', suffix: '', accepted: ['smoke'] },
+        { id: 8, prefix: 'smog ', suffix: '', accepted: ['particles'] },
+        { id: 9, prefix: 'vacuum ', suffix: '', accepted: ['cleaner'] }
+      ];
+
+      // Ex 2C: 6 short answer questions
+      const EX2_QUESTIONS = [
+        {
+          id: 1,
+          q: 'Who suffers most from air pollution?',
+          accepted: ['children and the elderly', 'children and elderly people', 'children and the elderly are most at risk']
+        },
+        {
+          id: 2,
+          q: 'What do people do to avoid polluted air?',
+          accepted: ['wear face masks and play sports indoors', 'people wear face masks and children play sports indoors', 'wear face masks']
+        },
+        {
+          id: 3,
+          q: 'How does a Smog Free Tower work?',
+          accepted: ['it takes in smog and releases clean air', 'takes in smog and blows out cleaner air', 'collects smog particles and blows out cleaner air']
+        },
+        {
+          id: 4,
+          q: 'What can you make with smog particles?',
+          accepted: ['jewellery', 'jewelry', 'rings and cufflinks', 'a smog free ring or cufflinks']
+        },
+        {
+          id: 5,
+          q: 'What motivated the designer to create the Smog Free Tower?',
+          accepted: ['visiting beijing in 2013 and not being able to see anything through thick smog', 'he visited beijing in 2013 and saw a thick layer of smog', 'thick smog in beijing']
+        },
+        {
+          id: 6,
+          q: 'How does the Smog Free Tower project develop?',
+          accepted: ['supported by the ministry and expanding to other cities and 800 towers in parks', 'four other cities requested towers and 800 purifiers are planned in parks', 'it is expanding across china with 800 towers']
+        }
+      ];
+
+      // Ex 3A: 6 MCQs
+      const EX3_MCQS = [
+        { id: 1, q: "I've become a _____ because I don't want to eat meat.", opts: ['A. vegetarian', 'B. vet', 'C. vehicle'], ans: 'A. vegetarian' },
+        { id: 2, q: "Don't _____ that bag away, I need it!", opts: ['A. recycle', 'B. improve', 'C. throw'], ans: 'C. throw' },
+        { id: 3, q: '_____ prices are increasing every day.', opts: ['A. Energy', 'B. Environment', 'C. Pollution'], ans: 'A. Energy' },
+        { id: 4, q: 'We should _____ all these old newspapers.', opts: ['A. get smaller', 'B. recycle', 'C. environment'], ans: 'B. recycle' },
+        { id: 5, q: 'Can you turn the _____ down?', opts: ['A. heating', 'B. pollution', 'C. rubbish'], ans: 'A. heating' },
+        { id: 6, q: 'We throw away a lot of _____ each week.', opts: ['A. pollution', 'B. energy', 'C. rubbish'], ans: 'C. rubbish' }
+      ];
+
+      // Ex 3B: 7 dropdowns in MegaSuck ad
+      const EX3_AD_GAPS = [
+        { id: 1, opts: ['storm', 'mask', 'cleaner'], ans: 'cleaner' },
+        { id: 2, opts: ['fumes', 'particles', 'smoke'], ans: 'fumes' },
+        { id: 3, opts: ['smoke', 'particles', 'pollution'], ans: 'smoke' },
+        { id: 4, opts: ['particles', 'storms', 'fumes'], ans: 'particles' },
+        { id: 5, opts: ['fumes', 'smoke', 'storms'], ans: 'storms' },
+        { id: 6, opts: ['pollution', 'storms', 'protection'], ans: 'protection' },
+        { id: 7, opts: ['mask', 'protection', 'cleaner'], ans: 'mask' }
+      ];
+
+      // Ex 4: 7 gaps
+      const EX4_BANK = ['bustle', 'nightlife', 'block', 'quiet', 'cottage', 'community', 'views'];
+      const EX4_ANSWERS = {
+        1: 'bustle',
+        2: 'nightlife',
+        3: 'block',
+        4: 'quiet',
+        5: 'cottage',
+        6: 'community',
+        7: 'views'
+      };
+
+      // Ex 5: 8 gaps, 10 bank words (2 extra)
+      const EX5_BANK = [
+        'avoid',
+        'damage',
+        'dispose',
+        'impact',
+        'reduces',
+        'respectful',
+        'reusable',
+        'sort',
+        'sustainable',
+        'thoughtful'
+      ];
+      const EX5_ANSWERS = {
+        1: 'impact',
+        2: 'respectful',
+        3: 'sort',
+        4: 'sustainable',
+        5: 'reduces',
+        6: 'damage',
+        7: 'thoughtful',
+        8: 'dispose'
+      };
+
+      // Ex 6: 6 gaps
+      const EX6_BANK = ['avoid', 'collect', 'damage', 'disturb', 'reduce', 'sort'];
+      const EX6_SENTENCES = [
+        { id: 1, pre: 'If you switch on radios or loud music, you’ll ', post: ' the local wildlife.', ans: 'disturb' },
+        { id: 2, pre: 'Please ', post: ' your rubbish into plastic, paper and glass.', ans: 'sort' },
+        { id: 3, pre: 'It’s a good idea to ', post: ' breaking or cutting plants.', ans: 'avoid' },
+        { id: 4, pre: 'Try to ', post: ' pollution levels by parking your car and proceeding on foot.', ans: 'reduce' },
+        { id: 5, pre: 'We ask you not to ', post: ' any fences by sitting on them or letting children play on them.', ans: 'damage' },
+        { id: 6, pre: 'Please ', post: ' any paper or plastic packets you use and dispose of them in the bins.', ans: 'collect' }
+      ];
+
+      // Ex 7A & 7B
+      const EX7A_ITEMS = [
+        { id: 1, pre: 'The forest fire caused terrible ', post: ' over a large area.', opts: ['destruction', 'earthquakes'], ans: 'destruction' },
+        { id: 2, pre: 'The fire services had to ', post: ' an entire village as the forest fire approached.', opts: ['warn', 'evacuate'], ans: 'evacuate' },
+        { id: 3, pre: "We think it's a good idea to have regular fire ", post: ' to train people.', opts: ['warnings', 'drills'], ans: 'drills' },
+        { id: 4, pre: 'When they inspected the ', post: ' after the fire, they could see the damage.', opts: ['flames', 'ruins'], ans: 'ruins' },
+        { id: 5, pre: 'The ', post: ' had managed to escape the forest fire by running into the sea.', opts: ['survivors', 'victims'], ans: 'survivors' },
+        { id: 6, pre: 'The ', post: ' people were rescued by firefighters.', opts: ['drowned', 'trapped'], ans: 'trapped' },
+        { id: 7, pre: 'When the earthquake struck, the whole building ', post: ' – it was terrifying.', opts: ['panicked', 'shook'], ans: 'shook' },
+        { id: 8, pre: 'Sadly, there were hundreds of ', post: ' when the tsunami struck the island.', opts: ['victims', 'survivors'], ans: 'victims' }
+      ];
+
+      const EX7B_ITEMS = [
+        { id: 1, pre: 'Please keep ', post: ' to a minimum by walking on the paths.', opts: ['keep', 'avoid'], ans: 'keep' },
+        { id: 2, pre: "It's important to ", post: ' the guidelines while you are in the national park.', opts: ['disturb', 'respect'], ans: 'respect' },
+        { id: 3, pre: "Don't throw away ", post: ' plastic products. Take them with you and recycle them.', opts: ['reduced', 'single-use'], ans: 'single-use' },
+        { id: 4, pre: 'We try to ', post: ' human impact by asking you to stay in certain areas.', opts: ['minimise', 'sort'], ans: 'minimise' },
+        { id: 5, pre: 'If you have produced rubbish, please ', post: ' of it in the bins in the car park.', opts: ['collect', 'dispose'], ans: 'dispose' },
+        { id: 6, pre: 'We have stopped selling snacks in plastic packets in order to ', post: ' the environment.', opts: ['disturb', 'benefit'], ans: 'benefit' }
+      ];
+
+      // Ex 8A, 8B, 8C
+      const EX8A_ITEMS = [
+        { id: 1, pre: 'winds strong enough to ', root: '(TURN)', post: ' cars.', ans: ['overturn', 'over-turn'] },
+        { id: 2, pre: 'We might have to ', root: '(BUILD)', post: ' our homes so such winds cannot destroy their roofs.', ans: ['rebuild', 're-build'] },
+        { id: 3, pre: '', root: '(NEW)', post: ' energy sources, such as solar or wind power...', ans: ['renewable'] },
+        { id: 4, pre: 'nobody wants to live without them in ', root: '(STANDARD)', post: ' conditions...', ans: ['substandard', 'sub-standard'] },
+        { id: 5, pre: "It's obvious that our lifestyle is causing ", root: '(REPAIR)', post: ' damage to wildlife...', ans: ['irreparable'] },
+        { id: 6, pre: 'have a look at the number of ', root: '(DANGER)', post: ' species.', ans: ['endangered'] }
+      ];
+
+      const EX8B_ITEMS = [
+        { id: 1, clue: 'the opposite of ALLOW', ans: ['disallow'] },
+        { id: 2, clue: 'having many COLOURS', ans: ['multicoloured', 'multicolored'] },
+        { id: 3, clue: 'BEHAVE badly', ans: ['misbehave'] },
+        { id: 4, clue: 'PAID too little', ans: ['underpaid'] },
+        { id: 5, clue: 'in favour of DEMOCRACY', ans: ['pro-democracy', 'prodemocracy'] },
+        { id: 6, clue: 'WORK too much', ans: ['overwork'] },
+        { id: 7, clue: 'against NUCLEAR', ans: ['anti-nuclear', 'antinuclear'] },
+        { id: 8, clue: 'before the ELECTION', ans: ['pre-election', 'preelection'] },
+        { id: 9, clue: 'extremely SENSITIVE', ans: ['hypersensitive'] },
+        { id: 10, clue: 'not PERFECT', ans: ['imperfect'] }
+      ];
+
+      const EX8C_ITEMS = [
+        { id: 1, pre: 'behaving so ', boldWord: 'responsibly', post: '', ans: ['ir', 'ir-'] },
+        { id: 2, pre: 'remained ', boldWord: 'married', post: ' for 65 years', ans: ['un', 'un-'] },
+        { id: 3, pre: 'If you ', boldWord: 'cook', post: ' meat...', ans: ['under', 'under-'] },
+        { id: 4, pre: 'anti-virus programme has been ', boldWord: 'abled', post: '', ans: ['dis', 'dis-'] },
+        { id: 5, pre: 'criticised by ', boldWord: 'environmental', post: ' organisations', ans: ['pro', 'pro-'] },
+        { id: 6, pre: 'spreading ', boldWord: 'information', post: '', ans: ['mis', 'mis-'] }
+      ];
+
+      // Ex 9: 5 headings + 8 phrase gaps
+      const EX9_HEADINGS = ['Heatwaves', 'Thunderstorms', 'Tornadoes', 'Hurricanes / Tropical cyclones', 'Droughts'];
+      const EX9_PHRASES = [
+        'powerful windstorms',
+        'unbearably humid',
+        'water levels',
+        'flash floods',
+        'severe famine',
+        'water shortages',
+        'rapidly rotating',
+        'damage crops'
+      ];
+
+      const EX9_PARAGRAPHS = [
+        {
+          code: 'A',
+          headingAns: 'Heatwaves',
+          parts: [
+            'These are extended periods of unusually high temperatures. The heat may be ',
+            { gap: 1, ans: 'unbearably humid' },
+            '. This makes people feel that it’s even hotter than it is. Other times the heat may be very dry. These dry periods ',
+            { gap: 2, ans: 'damage crops' },
+            ' and cause health problems for many people.'
+          ]
+        },
+        {
+          code: 'B',
+          headingAns: 'Thunderstorms',
+          parts: [
+            'They involve strong winds accompanied by torrential rain and lightning. The relatively large amount of rainfall in a short period of time can cause ',
+            { gap: 3, ans: 'flash floods' },
+            '. This happens when the land can’t absorb the water quickly enough.'
+          ]
+        },
+        {
+          code: 'C',
+          headingAns: 'Tornadoes',
+          parts: [
+            'They appear as ',
+            { gap: 4, ans: 'rapidly rotating' },
+            ' columns of air moving along the ground at speeds between 180 and 450 kilometres an hour. These storms can cause severe structural damage where they strike.'
+          ]
+        },
+        {
+          code: 'D',
+          headingAns: 'Hurricanes / Tropical cyclones',
+          parts: [
+            'These are ',
+            { gap: 5, ans: 'powerful windstorms' },
+            ' that form over tropical oceans. Coastal regions along the Caribbean Sea and the Southwest Pacific Ocean are most at risk of these storms which regularly cause devastation on land, and are often followed by an extreme rise in ',
+            { gap: 6, ans: 'water levels' },
+            '. These storms are called typhoons in Southeast Asia.'
+          ]
+        },
+        {
+          code: 'E',
+          headingAns: 'Droughts',
+          parts: [
+            'They can last for days, months or even years. Below-average precipitation causes ',
+            { gap: 7, ans: 'water shortages' },
+            ', harms agriculture and often causes ',
+            { gap: 8, ans: 'severe famine' },
+            ' among the local population.'
+          ]
+        }
+      ];
+
+      // Ex 10: 10 gaps
+      const EX10_BANK = [
+        'biodiversity',
+        'deforestation',
+        'extinction',
+        'habitat',
+        'ivory',
+        'plants',
+        'poaching',
+        'species',
+        'tusks',
+        'wild'
+      ];
+
+      const EX10_ITEMS = [
+        {
+          id: 1,
+          nodes: [
+            'Items carved out of ',
+            { gap: 1, ans: 'ivory' },
+            ', the white, hard material from elephant ',
+            { gap: 2, ans: 'tusks' },
+            ', have been considered valuable throughout history. Although its trade is banned internationally, it still continues.'
+          ]
+        },
+        {
+          id: 2,
+          nodes: [
+            'The number of tigers living in the ',
+            { gap: 3, ans: 'wild' },
+            ' has dropped from 100,000 at the start of the 20th century to less than 4,000 today due to the continuing destruction of their natural ',
+            { gap: 4, ans: 'habitat' },
+            '.'
+          ]
+        },
+        {
+          id: 3,
+          nodes: [
+            'The continued ',
+            { gap: 5, ans: 'poaching' },
+            ' (illegal hunting and capturing of animals) threatens many of them with ',
+            { gap: 6, ans: 'extinction' },
+            '. In some parts of the world, it affects more animals than legal forms of hunting.'
+          ]
+        },
+        {
+          id: 4,
+          nodes: [
+            'According to some estimates, we are losing nearly 140 ',
+            { gap: 7, ans: 'species' },
+            ' of plants, animals and insects every day due to the ',
+            { gap: 8, ans: 'deforestation' },
+            " of the world's rainforests, where large areas are cleared to create farmland or space for construction."
+          ]
+        },
+        {
+          id: 5,
+          nodes: [
+            'In order to preserve ',
+            { gap: 9, ans: 'biodiversity' },
+            ', gene banks are used to store the genetic resources (seeds, frozen cuttings, etc.) of all key crop ',
+            { gap: 10, ans: 'plants' },
+            ' – which means these could be re-introduced after a regional and global agricultural crisis.'
+          ]
+        }
+      ];
+
+      // Ex 11: 10 definitions matching
+      const EX11_DEFS = [
+        { key: 'a', text: 'rain that contains chemicals from factory gases and destroys the environment' },
+        { key: 'b', text: 'a very large wave that causes a lot of damage' },
+        { key: 'c', text: 'a gas which people and animals breathe out from their lungs' },
+        { key: 'd', text: 'someone who has been affected by a bad situation or event' },
+        { key: 'e', text: 'an area of land where no people live and there are no buildings' },
+        { key: 'f', text: 'the disappearance of a species of animal or plant' },
+        { key: 'g', text: 'rain that falls fast and heavily' },
+        { key: 'h', text: 'a gas which blocks the ultraviolet radiation from the sun' },
+        { key: 'i', text: 'a large area of land where plants and animals are protected' },
+        { key: 'j', text: 'someone who is still alive in spite of experiencing a situation or event that could have killed him/her' }
+      ];
+
+      const EX11_TERMS = [
+        { id: 1, term: 'wilderness', ans: 'e' },
+        { id: 2, term: 'ozone', ans: 'h' },
+        { id: 3, term: 'victim', ans: 'd' },
+        { id: 4, term: 'survivor', ans: 'j' },
+        { id: 5, term: 'carbon dioxide', ans: 'c' },
+        { id: 6, term: 'nature reserve', ans: 'i' },
+        { id: 7, term: 'tsunami', ans: 'b' },
+        { id: 8, term: 'extinction', ans: 'f' },
+        { id: 9, term: 'acid rain', ans: 'a' },
+        { id: 10, term: 'downpour', ans: 'g' }
+      ];
+
+      // Ex 12A: 8 MCQs
+      const EX12A_ITEMS = [
+        { id: 1, opts: ['A. climate', 'B. soil', 'C. nature'], ans: 'A. climate' },
+        { id: 2, opts: ['A. freezing', 'B. warm', 'C. hot'], ans: 'B. warm' },
+        { id: 3, opts: ['A. dirt', 'B. atmosphere', 'C. ground'], ans: 'C. ground' },
+        { id: 4, opts: ['A. waves', 'B. hot', 'C. heatwaves'], ans: 'C. heatwaves' },
+        { id: 5, opts: ['A. dryness', 'B. droughts', 'C. showers'], ans: 'B. droughts' },
+        { id: 6, opts: ['A. hurricane', 'B. hail', 'C. flooding'], ans: 'C. flooding' },
+        { id: 7, opts: ['A. drops', 'B. drips', 'C. rises'], ans: 'C. rises' },
+        { id: 8, opts: ['A. in bloom', 'B. blossom', 'C. planted'], ans: 'A. in bloom' }
+      ];
+
+      // Ex 12B: 8 sentences with word bank
+      const EX12B_BANK = [
+        'damage',
+        'biodegradable',
+        'disaster',
+        'stung',
+        'protect',
+        'rise',
+        'extinct',
+        'dangerous',
+        'endangered',
+        'aware'
+      ];
+
+      const EX12B_ITEMS = [
+        { id: 1, pre: 'After a week of heavy rains and cold weather, there will be a ', post: ' in temperature next week.', ans: 'rise' },
+        { id: 2, pre: 'We can all ', post: ' the environment by using biodegradable packaging.', ans: 'protect' },
+        { id: 3, pre: 'If the pace of environmental destruction does not slow down, some animal species will become ', post: '.', ans: 'extinct' },
+        { id: 4, pre: 'Many birds and sea animals died in an environmental ', post: ' caused by a huge oil spill.', ans: 'disaster' },
+        { id: 5, pre: 'People worldwide are gradually becoming more ', post: ' of ecological problems.', ans: 'aware' },
+        { id: 6, pre: 'Certain animals, such as seals or sea turtles, are considered to be ', post: ' species and may soon die out.', ans: 'endangered' },
+        { id: 7, pre: 'The development of various industries is causing more and more ', post: ' to the environment.', ans: 'damage' },
+        { id: 8, pre: 'Being ', post: ' by a wasp can be very painful.', ans: 'stung' }
+      ];
+
+      let lastFocusedBankInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. HELPER CREATORS & RENDERERS
+      // =========================================================================
+      function makeTextInput(attrs, acceptedList, widthClass) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = `env-input ${widthClass || 'w-36'}`;
+        Object.entries(attrs).forEach(([k, v]) => {
+          inp.dataset[k] = v;
+        });
+        inp.dataset.accepted = JSON.stringify(acceptedList);
+
+        inp.addEventListener('focus', () => {
+          lastFocusedBankInput = inp;
+        });
+
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-correct', 'is-wrong');
+          const fb = wrap.querySelector('.feedback-slot');
+          if (fb) fb.innerHTML = '';
+          syncAllWordBanks();
+          updateFilledCount();
+        });
+
+        inp.addEventListener('dblclick', () => {
+          if (inp.value.trim()) {
+            inp.value = '';
+            inp.classList.remove('is-correct', 'is-wrong');
+            const fb = wrap.querySelector('.feedback-slot');
+            if (fb) fb.innerHTML = '';
+            syncAllWordBanks();
+            updateFilledCount();
+          }
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        wrap.append(inp, fb);
+        return wrap;
+      }
+
+      function makeSelect(attrs, optionsList, answerVal) {
+        const wrap = document.createElement('span');
+        wrap.className = 'inline-flex items-center flex-wrap align-middle';
+
+        const sel = document.createElement('select');
+        sel.className = 'env-select';
+        Object.entries(attrs).forEach(([k, v]) => {
+          sel.dataset[k] = v;
+        });
+        sel.dataset.answer = answerVal;
+
+        const def = document.createElement('option');
+        def.value = '';
+        def.textContent = 'Оберіть...';
+        sel.appendChild(def);
+
+        optionsList.forEach((opt) => {
+          const o = document.createElement('option');
+          if (typeof opt === 'string') {
+            o.value = opt;
+            o.textContent = opt;
+          } else {
+            o.value = opt.key;
+            o.textContent = `${opt.key}. ${opt.text}`;
+          }
+          sel.appendChild(o);
+        });
+
+        const fb = document.createElement('span');
+        fb.className = 'feedback-slot';
+
+        sel.addEventListener('change', () => {
+          sel.classList.remove('is-correct', 'is-wrong');
+          fb.innerHTML = '';
+          updateFilledCount();
+        });
+
+        wrap.append(sel, fb);
+        return wrap;
+      }
+
+      function renderWordBank(bankId, words, targetExAttr) {
+        const bank = document.getElementById(bankId);
+        bank.innerHTML = '';
+
+        words.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.dataset.word = word;
+          btn.className = 'word-chip px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-800 cursor-pointer';
+
+          btn.addEventListener('click', () => {
+            const inputs = Array.from(document.querySelectorAll(`input[data-ex="${targetExAttr}"]`));
+            let target = null;
+            if (lastFocusedBankInput && lastFocusedBankInput.dataset.ex === targetExAttr && document.activeElement === lastFocusedBankInput) {
+              target = lastFocusedBankInput;
+            } else {
+              target = inputs.find((i) => !i.value.trim()) || inputs[0];
+            }
+
+            if (target) {
+              target.value = word;
+              target.classList.remove('is-correct', 'is-wrong');
+              const fb = target.parentElement.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+
+              const nextEmpty = inputs.find((i) => !i.value.trim());
+              if (nextEmpty) {
+                nextEmpty.focus();
+                lastFocusedBankInput = nextEmpty;
+              } else {
+                lastFocusedBankInput = target;
+              }
+
+              syncAllWordBanks();
+              updateFilledCount();
+            }
+          });
+
+          bank.appendChild(btn);
+        });
+      }
+
+      function syncAllWordBanks() {
+        ['ex4', 'ex5', 'ex6', 'ex10', 'ex12b'].forEach((exCode) => {
+          const bankEl = document.getElementById(`${exCode}-wordbank`);
+          if (!bankEl) return;
+          const inputs = Array.from(document.querySelectorAll(`input[data-ex="${exCode}"]`));
+          const used = new Set(inputs.map((i) => normalize(i.value)).filter(Boolean));
+          bankEl.querySelectorAll('.word-chip').forEach((chip) => {
+            chip.classList.toggle('chip-used', used.has(normalize(chip.dataset.word)));
+          });
+        });
+      }
+
+      function renderEx1() {
+        const mcqWrap = document.getElementById('ex1-mcq-container');
+        mcqWrap.innerHTML = '';
+
+        EX1_MCQS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50/85 border border-slate-200/80 space-y-2.5';
+          card.dataset.ex1Mcq = String(item.id);
+
+          const title = document.createElement('div');
+          title.className = 'text-sm sm:text-base font-semibold text-slate-900';
+          title.innerHTML = `<span class="text-emerald-700 mr-1.5">${item.id}.</span>${item.question}<span class="feedback-slot"></span>`;
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+          item.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(item.id);
+            btn.dataset.val = opt;
+            btn.dataset.answer = item.answer;
+            btn.textContent = opt;
+            btn.className = 'mcq-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-700 hover:border-emerald-500 text-left cursor-pointer';
+
+            btn.addEventListener('click', () => {
+              grid.querySelectorAll('.mcq-btn').forEach((b) => b.classList.remove('selected', 'graded-correct', 'graded-wrong'));
+              btn.classList.add('selected');
+              const fb = card.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            grid.appendChild(btn);
+          });
+
+          card.append(title, grid);
+          mcqWrap.appendChild(card);
+        });
+
+        const sumWrap = document.getElementById('ex1-summary-container');
+        sumWrap.innerHTML = '';
+
+        EX1_SUMMARY.forEach((s) => {
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap items-center gap-1';
+          const num = document.createElement('strong');
+          num.className = 'text-emerald-700 mr-1';
+          num.textContent = `${s.id}.`;
+
+          const inp = makeTextInput({ ex: 'ex1_sum', id: String(s.id) }, s.accepted, 'w-48');
+          row.append(num, s.prefix, inp, s.suffix);
+          sumWrap.appendChild(row);
+        });
+      }
+
+      function renderEx2() {
+        const tbody = document.getElementById('ex2-table-body');
+        tbody.innerHTML = '';
+
+        EX2_TABLE_ROWS.forEach((r) => {
+          const tr = document.createElement('tr');
+
+          const td1 = document.createElement('td');
+          td1.className = 'border border-slate-200 px-3 py-2';
+          if (r.nounInput) {
+            td1.appendChild(makeTextInput({ ex: 'ex2_tbl', id: r.nounInput }, EX2_TABLE_ANSWERS[r.nounInput], 'w-32'));
+          } else {
+            td1.textContent = r.noun;
+          }
+
+          const td2 = document.createElement('td');
+          td2.className = 'border border-slate-200 px-3 py-2';
+          if (r.verbInput) {
+            td2.appendChild(makeTextInput({ ex: 'ex2_tbl', id: r.verbInput }, EX2_TABLE_ANSWERS[r.verbInput], 'w-32'));
+          } else {
+            td2.textContent = r.verb;
+          }
+
+          const td3 = document.createElement('td');
+          td3.className = 'border border-slate-200 px-3 py-2';
+          if (r.adjInput) {
+            td3.appendChild(makeTextInput({ ex: 'ex2_tbl', id: r.adjInput }, EX2_TABLE_ANSWERS[r.adjInput], 'w-32'));
+          } else {
+            td3.textContent = r.adj;
+          }
+
+          tr.append(td1, td2, td3);
+          tbody.appendChild(tr);
+        });
+
+        const colGrid = document.getElementById('ex2-collocations-grid');
+        colGrid.innerHTML = '';
+
+        EX2_COLLOCATIONS.forEach((c) => {
+          const box = document.createElement('div');
+          box.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center gap-1 text-sm';
+          const num = document.createElement('strong');
+          num.className = 'text-blue-700 mr-1';
+          num.textContent = `${c.id}.`;
+          const inp = makeTextInput({ ex: 'ex2_col', id: String(c.id) }, c.accepted, 'w-32');
+          box.append(num, c.prefix, inp, c.suffix);
+          colGrid.appendChild(box);
+        });
+
+        const qList = document.getElementById('ex2-questions-list');
+        qList.innerHTML = '';
+
+        EX2_QUESTIONS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+          const qText = document.createElement('span');
+          qText.className = 'text-sm text-slate-800 font-medium';
+          qText.innerHTML = `<strong class="text-blue-700 mr-1.5">${item.id}.</strong>${item.q}`;
+          const inp = makeTextInput({ ex: 'ex2_q', id: String(item.id) }, item.accepted, 'w-full sm:w-64');
+          row.append(qText, inp);
+          qList.appendChild(row);
+        });
+      }
+
+      function renderEx3() {
+        const mcqList = document.getElementById('ex3-mcq-list');
+        mcqList.innerHTML = '';
+
+        EX3_MCQS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 space-y-2';
+          card.dataset.ex3Mcq = String(item.id);
+
+          const head = document.createElement('div');
+          head.className = 'text-sm sm:text-base font-medium text-slate-900';
+          head.innerHTML = `<strong class="text-indigo-700 mr-1.5">${item.id}.</strong>${item.q}<span class="feedback-slot"></span>`;
+
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+
+          item.opts.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(item.id);
+            btn.dataset.val = opt;
+            btn.dataset.answer = item.ans;
+            btn.textContent = opt;
+            btn.className = 'mcq-btn px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-700 hover:border-indigo-500 text-left cursor-pointer';
+
+            btn.addEventListener('click', () => {
+              row.querySelectorAll('.mcq-btn').forEach((b) => b.classList.remove('selected', 'graded-correct', 'graded-wrong'));
+              btn.classList.add('selected');
+              const fb = card.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            row.appendChild(btn);
+          });
+
+          card.append(head, row);
+          mcqList.appendChild(card);
+        });
+
+        const adP = document.getElementById('ex3-ad-text');
+        adP.innerHTML = '';
+
+        const g = (id) => {
+          const item = EX3_AD_GAPS.find((x) => x.id === id);
+          return makeSelect({ ex: 'ex3_ad', id: String(id) }, item.opts, item.ans);
+        };
+
+        adP.append('The MegaSuck vacuum ');
+        adP.append(g(1));
+        adP.append(' doesn’t just work on your carpet! The powerful MegaSuck mechanism also clears the air in your home from vehicle exhaust ');
+        adP.append(g(2));
+        adP.append(', dangerous factory ');
+        adP.append(g(3));
+        adP.append(', unhealthy smog ');
+        adP.append(g(4));
+        adP.append(' and other forms of air pollution. It can also protect you from dust ');
+        adP.append(g(5));
+        adP.append('. Clean your house and help with environmental ');
+        adP.append(g(6));
+        adP.append('. You’ll never need to wear a face ');
+        adP.append(g(7));
+        adP.append(' in your home again! Only $250. Order today!!');
+      }
+
+      function renderEx4() {
+        renderWordBank('ex4-wordbank', EX4_BANK, 'ex4');
+        const art = document.getElementById('ex4-text');
+        art.innerHTML = '';
+
+        const inp = (n) => makeTextInput({ ex: 'ex4', id: String(n) }, [EX4_ANSWERS[n]], 'w-32');
+        const p = document.createElement('p');
+        p.append('When I lived in a city I was a teenager, and I really loved the hustle and bustle and the trendy shops where I bought clothes, shoes and books. I was also a big fan of the city’s vibrant ');
+        p.append(inp(2));
+        p.append(' and I went out dancing with my friends every Saturday. We lived in a tower ');
+        p.append(inp(3));
+        p.append(' where I knew most of my neighbours. However, as an adult I got tired of all the people. Suddenly it was too ');
+        p.append(inp(4));
+        p.append(' and noisy for me. So I got a job an hour outside the city in a village. I found a lovely ');
+        p.append(inp(5));
+        p.append(' little house – it’s so pretty! I’ve met new neighbours, so I still have that sense of ');
+        p.append(inp(6));
+        p.append(' which I had in the city. And when I look out of my window, I see fields, woods and the distant mountains – breathtaking ');
+        p.append(inp(7));
+        p.append(' instead of traffic and buildings!');
+        // Ensure gap 1 is also present and graded
+        const g1Span = document.createElement('span');
+        g1Span.className = 'block mt-2 text-xs text-slate-500';
+        g1Span.append('Ключове слово до «hustle and …» (пропуск 1): ');
+        g1Span.append(makeTextInput({ ex: 'ex4', id: '1' }, [EX4_ANSWERS[1]], 'w-28'));
+
+        art.append(p, g1Span);
+      }
+
+      function renderEx5() {
+        renderWordBank('ex5-wordbank', EX5_BANK, 'ex5');
+        const dlg = document.getElementById('ex5-dialogue');
+        dlg.innerHTML = '';
+
+        const inp = (n) => makeTextInput({ ex: 'ex5', id: String(n) }, [EX5_ANSWERS[n]], 'w-32');
+
+        const l1 = document.createElement('p');
+        l1.innerHTML = '<strong>Tobias:</strong> Lisa, did you just throw that plastic bottle on the ground? Don’t you know there are bins over there?';
+
+        const l2 = document.createElement('p');
+        l2.append(document.createElement('strong')).textContent = 'Lisa: ';
+        l2.lastChild.textContent = 'Lisa: ';
+        l2.append('Oh come on, Tobias! One bottle doesn’t make a difference. What ');
+        l2.append(inp(1));
+        l2.append(' will one bottle have?');
+
+        const l3 = document.createElement('p');
+        l3.append('Tobias: A huge one if you multiply it by a million! A million people like you who don’t behave in a ');
+        l3.append(inp(2));
+        l3.append(' way really harm the environment. Look – I usually ');
+        l3.append(inp(3));
+        l3.append(' my rubbish and recycle it, OK? I really believe in ');
+        l3.append(inp(4));
+        l3.append(' energy, too. My parents have got solar panels for example.');
+
+        const l4 = document.createElement('p');
+        l4.append('Tobias: Have they? I bet that really ');
+        l4.append(inp(5));
+        l4.append(' your electricity bills!');
+
+        const l5 = document.createElement('p');
+        l5.append('Lisa: Yes, it does, but we also avoid ');
+        l5.append(inp(6));
+        l5.append(' the environment by using solar power. Anyway – calm down! I’ll pick up my plastic bottle and be ');
+        l5.append(inp(7));
+        l5.append(' and ');
+        l5.append(inp(8));
+        l5.append(' of it over there in the plastic bin.');
+
+        dlg.append(l1, l2, l3, l4, l5);
+      }
+
+      function renderEx6() {
+        renderWordBank('ex6-wordbank', EX6_BANK, 'ex6');
+        const wrap = document.getElementById('ex6-sentences');
+        wrap.innerHTML = '';
+
+        EX6_SENTENCES.forEach((s) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+          const num = document.createElement('strong');
+          num.className = 'text-amber-700 mr-1';
+          num.textContent = `${s.id}.`;
+          row.append(num, s.pre, makeTextInput({ ex: 'ex6', id: String(s.id) }, [s.ans], 'w-32'), s.post);
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderChoiceList(containerId, items, exCode) {
+        const wrap = document.getElementById(containerId);
+        wrap.innerHTML = '';
+
+        items.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          row.dataset.choiceQ = `${exCode}_${item.id}`;
+
+          const text = document.createElement('div');
+          text.className = 'text-sm text-slate-800';
+          text.innerHTML = `<strong class="text-rose-700 mr-1.5">${item.id}.</strong>${item.pre}<span class="px-2 py-0.5 mx-0.5 rounded bg-white border border-slate-300 font-bold text-slate-400">...</span>${item.post}<span class="feedback-slot"></span>`;
+
+          const btns = document.createElement('div');
+          btns.className = 'flex items-center gap-2 shrink-0';
+
+          item.opts.forEach((opt) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.q = `${exCode}_${item.id}`;
+            b.dataset.val = opt;
+            b.dataset.answer = item.ans;
+            b.textContent = opt;
+            b.className = 'choice-pill px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:border-rose-500 cursor-pointer';
+
+            b.addEventListener('click', () => {
+              btns.querySelectorAll('.choice-pill').forEach((x) => x.classList.remove('selected', 'graded-correct', 'graded-wrong'));
+              b.classList.add('selected');
+              const fb = text.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            btns.appendChild(b);
+          });
+
+          row.append(text, btns);
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderEx8() {
+        const aWrap = document.getElementById('ex8a-container');
+        aWrap.innerHTML = '';
+
+        EX8A_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+          const num = document.createElement('strong');
+          num.className = 'text-purple-700 mr-1';
+          num.textContent = `${item.id}.`;
+          const rootTag = document.createElement('span');
+          rootTag.className = 'text-xs font-bold text-slate-500 mx-1';
+          rootTag.textContent = item.root;
+          row.append(num, item.pre, rootTag, makeTextInput({ ex: 'ex8a', id: String(item.id) }, item.ans, 'w-36'), item.post);
+          aWrap.appendChild(row);
+        });
+
+        const bWrap = document.getElementById('ex8b-container');
+        bWrap.innerHTML = '';
+
+        EX8B_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl bg-slate-50/85 border border-slate-200/80 flex items-center justify-between gap-2';
+          const lbl = document.createElement('span');
+          lbl.innerHTML = `<strong class="text-purple-700 mr-1.5">${item.id}.</strong>${item.clue}`;
+          card.append(lbl, makeTextInput({ ex: 'ex8b', id: String(item.id) }, item.ans, 'w-36'));
+          bWrap.appendChild(card);
+        });
+
+        const cWrap = document.getElementById('ex8c-container');
+        cWrap.innerHTML = '';
+
+        EX8C_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+          const num = document.createElement('strong');
+          num.className = 'text-purple-700 mr-1';
+          num.textContent = `${item.id}.`;
+          const boldSpan = document.createElement('strong');
+          boldSpan.className = 'text-slate-900 underline';
+          boldSpan.textContent = item.boldWord;
+          row.append(num, item.pre, makeTextInput({ ex: 'ex8c', id: String(item.id) }, item.ans, 'w-24'), boldSpan, item.post);
+          cWrap.appendChild(row);
+        });
+      }
+
+      function renderEx9() {
+        const wrap = document.getElementById('ex9-paragraphs');
+        wrap.innerHTML = '';
+
+        EX9_PARAGRAPHS.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'p-4 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-3';
+
+          const top = document.createElement('div');
+          top.className = 'flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70';
+
+          const badge = document.createElement('span');
+          badge.className = 'inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-600 text-white font-extrabold text-sm';
+          badge.textContent = p.code;
+
+          const hSel = makeSelect({ ex: 'ex9_head', id: p.code }, EX9_HEADINGS, p.headingAns);
+          top.append(badge, hSel);
+
+          const bodyP = document.createElement('p');
+          bodyP.className = 'text-sm sm:text-base text-slate-800 leading-loose';
+
+          p.parts.forEach((part) => {
+            if (typeof part === 'string') {
+              bodyP.append(part);
+            } else {
+              bodyP.append(makeSelect({ ex: 'ex9_phrase', id: String(part.gap) }, EX9_PHRASES, part.ans));
+            }
+          });
+
+          card.append(top, bodyP);
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderEx10() {
+        renderWordBank('ex10-wordbank', EX10_BANK, 'ex10');
+        const wrap = document.getElementById('ex10-items');
+        wrap.innerHTML = '';
+
+        EX10_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 leading-loose';
+          const num = document.createElement('strong');
+          num.className = 'text-emerald-700 mr-1.5';
+          num.textContent = `${item.id}.`;
+          row.appendChild(num);
+
+          item.nodes.forEach((n) => {
+            if (typeof n === 'string') {
+              row.append(n);
+            } else {
+              row.append(makeTextInput({ ex: 'ex10', id: String(n.gap) }, [n.ans], 'w-32'));
+            }
+          });
+
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderEx11() {
+        const wrap = document.getElementById('ex11-container');
+        wrap.innerHTML = '';
+
+        EX11_TERMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          const left = document.createElement('div');
+          left.className = 'text-sm sm:text-base font-semibold text-slate-900';
+          left.innerHTML = `<span class="text-cyan-700 mr-1.5">${item.id}.</span>${item.term}<span class="feedback-slot"></span>`;
+
+          const sel = makeSelect({ ex: 'ex11', id: String(item.id) }, EX11_DEFS, item.ans);
+          row.append(left, sel);
+          wrap.appendChild(row);
+        });
+      }
+
+      function renderEx12() {
+        const passage = document.getElementById('ex12a-passage');
+        passage.textContent =
+          'The combination of the pollution of the atmosphere by industrial emissions and the greenhouse effect is bringing about noticeable changes in the earth’s (1). In spring, for example, when one would expect the weather to be (2), there is frost on the (3) or it snows at the beginning of May, which happened a few years ago. Sometimes, long rainy spells are followed by unbearable (4) which cause serious (5). This often results in major crop failures. In many places, summers are cold and rainy, and the danger of (6) is always present. There are also winters, like the last one, when the temperature hardly ever (7) below zero, and many plants are already (8) in the middle of January. Unusual as it seems, it’s true!';
+
+        const qWrap = document.getElementById('ex12a-questions');
+        qWrap.innerHTML = '';
+
+        EX12A_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl bg-white border border-slate-200/80 space-y-2';
+          card.dataset.ex12Mcq = String(item.id);
+
+          const head = document.createElement('div');
+          head.className = 'text-xs font-bold text-slate-700';
+          head.innerHTML = `Пропуск ${item.id}<span class="feedback-slot"></span>`;
+
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap gap-1.5';
+
+          item.opts.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.q = String(item.id);
+            btn.dataset.val = opt;
+            btn.dataset.answer = item.ans;
+            btn.textContent = opt;
+            btn.className = 'mcq-btn px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 text-xs text-slate-700 hover:border-emerald-500 cursor-pointer';
+
+            btn.addEventListener('click', () => {
+              row.querySelectorAll('.mcq-btn').forEach((b) => b.classList.remove('selected', 'graded-correct', 'graded-wrong'));
+              btn.classList.add('selected');
+              const fb = head.querySelector('.feedback-slot');
+              if (fb) fb.innerHTML = '';
+              updateFilledCount();
+            });
+
+            row.appendChild(btn);
+          });
+
+          card.append(head, row);
+          qWrap.appendChild(card);
+        });
+
+        renderWordBank('ex12b-wordbank', EX12B_BANK, 'ex12b');
+        const bWrap = document.getElementById('ex12b-sentences');
+        bWrap.innerHTML = '';
+
+        EX12B_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/85 border border-slate-200/80 flex flex-wrap items-center gap-1';
+          const num = document.createElement('strong');
+          num.className = 'text-emerald-700 mr-1';
+          num.textContent = `${item.id}.`;
+          row.append(num, item.pre, makeTextInput({ ex: 'ex12b', id: String(item.id) }, [item.ans], 'w-32'), item.post);
+          bWrap.appendChild(row);
+        });
+      }
+
+      // =========================================================================
+      // 3. COUNTING, GRADING & SUMMARY (NO ANSWERS REVEALED)
+      // =========================================================================
+      function getTotalItemCount() {
+        const inputs = document.querySelectorAll('input[type="text"].env-input').length;
+        const selects = document.querySelectorAll('select.env-select').length;
+        const mcqGroups = EX1_MCQS.length + EX3_MCQS.length + EX12A_ITEMS.length;
+        const choiceGroups = EX7A_ITEMS.length + EX7B_ITEMS.length;
+        return inputs + selects + mcqGroups + choiceGroups;
+      }
+
+      function updateFilledCount() {
+        let filled = 0;
+
+        document.querySelectorAll('input[type="text"].env-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        document.querySelectorAll('select.env-select').forEach((sel) => {
+          if (sel.value) filled += 1;
+        });
+
+        [EX1_MCQS, EX3_MCQS, EX12A_ITEMS].forEach((group) => {
+          group.forEach((item) => {
+            if (document.querySelector(`.mcq-btn[data-q="${item.id}"].selected`)) {
+              filled += 1;
+            }
+          });
+        });
+
+        ['7a', '7b'].forEach((prefix) => {
+          const arr = prefix === '7a' ? EX7A_ITEMS : EX7B_ITEMS;
+          arr.forEach((item) => {
+            if (document.querySelector(`.choice-pill[data-q="${prefix}_${item.id}"].selected`)) {
+              filled += 1;
+            }
+          });
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearAllFeedback() {
+        document.querySelectorAll('.env-input, .env-select').forEach((el) => {
+          el.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.mcq-btn, .choice-pill').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.feedback-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function setBadge(slot, isRight, isEmpty) {
+        if (!slot) return;
+        if (isRight) {
+          slot.innerHTML = '<span class="status-badge ok">✓ Правильно</span>';
+        } else if (!isEmpty) {
+          slot.innerHTML = '<span class="status-badge err">✕ Неправильно</span>';
+        } else {
+          slot.innerHTML = '<span class="status-badge err">Не заповнено</span>';
+        }
+      }
+
+      function gradeTextInputs(selector) {
+        let pts = 0;
+        document.querySelectorAll(selector).forEach((inp) => {
+          const accepted = JSON.parse(inp.dataset.accepted || '[]');
+          const raw = inp.value.trim();
+          const norm = normalize(raw);
+          const isRight = norm.length > 0 && accepted.some((a) => normalize(a) === norm);
+          const slot = inp.parentElement ? inp.parentElement.querySelector('.feedback-slot') : null;
+
+          inp.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) pts += 1;
+          setBadge(slot, isRight, raw.length === 0);
+        });
+        return pts;
+      }
+
+      function gradeSelects(selector) {
+        let pts = 0;
+        document.querySelectorAll(selector).forEach((sel) => {
+          const expected = sel.dataset.answer;
+          const val = sel.value;
+          const isRight = val !== '' && val === expected;
+          const slot = sel.parentElement ? sel.parentElement.querySelector('.feedback-slot') : null;
+
+          sel.classList.add(isRight ? 'is-correct' : 'is-wrong');
+          if (isRight) pts += 1;
+          setBadge(slot, isRight, val === '');
+        });
+        return pts;
+      }
+
+      function gradeMcqGroup(items, containerId) {
+        let pts = 0;
+        items.forEach((item) => {
+          const selected = document.querySelector(`#${containerId} .mcq-btn[data-q="${item.id}"].selected`);
+          const chosen = selected ? selected.dataset.val : null;
+          const isRight = chosen === item.answer;
+          const card = document.querySelector(`#${containerId} > div[data-q="${item.id}"]`);
+          const slot = card ? card.querySelector('.feedback-slot') : null;
+
+          if (selected) {
+            selected.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+          if (isRight) pts += 1;
+          setBadge(slot, isRight, !chosen);
+        });
+        return pts;
+      }
+
+      function gradeChoiceGroup(items, prefix, containerId) {
+        let pts = 0;
+        items.forEach((item) => {
+          const qKey = `${prefix}_${item.id}`;
+          const selected = document.querySelector(`#${containerId} .choice-pill[data-q="${qKey}"].selected`);
+          const chosen = selected ? selected.dataset.val : null;
+          const isRight = chosen === item.ans;
+          const row = document.querySelector(`#${containerId} > div[data-choice-q="${qKey}"]`);
+          const slot = row ? row.querySelector('.feedback-slot') : null;
+
+          if (selected) {
+            selected.classList.add(isRight ? 'graded-correct' : 'graded-wrong');
+          }
+          if (isRight) pts += 1;
+          setBadge(slot, isRight, !chosen);
+        });
+        return pts;
+      }
+
+      function gradeAll() {
+        clearAllFeedback();
+
+        // Ex 1: 5 MCQ + 6 summary = 11
+        const ex1Score =
+          gradeMcqGroup(EX1_MCQS, 'ex1-mcq-container') +
+          gradeTextInputs('input[data-ex="ex1_sum"]');
+
+        // Ex 2: 4 table + 9 collocations + 6 questions = 19
+        const ex2Score =
+          gradeTextInputs('input[data-ex="ex2_tbl"]') +
+          gradeTextInputs('input[data-ex="ex2_col"]') +
+          gradeTextInputs('input[data-ex="ex2_q"]');
+
+        // Ex 3: 6 MCQ + 7 ad selects = 13
+        const ex3Score =
+          gradeMcqGroup(EX3_MCQS, 'ex3-mcq-list') +
+          gradeSelects('select[data-ex="ex3_ad"]');
+
+        // Ex 4: 7 gaps
+        const ex4Score = gradeTextInputs('input[data-ex="ex4"]');
+
+        // Ex 5: 8 gaps
+        const ex5Score = gradeTextInputs('input[data-ex="ex5"]');
+
+        // Ex 6: 6 gaps
+        const ex6Score = gradeTextInputs('input[data-ex="ex6"]');
+
+        // Ex 7: 8 + 6 = 14
+        const ex7Score =
+          gradeChoiceGroup(EX7A_ITEMS, '7a', 'ex7a-container') +
+          gradeChoiceGroup(EX7B_ITEMS, '7b', 'ex7b-container');
+
+        // Ex 8: 6 + 10 + 6 = 22
+        const ex8Score =
+          gradeTextInputs('input[data-ex="ex8a"]') +
+          gradeTextInputs('input[data-ex="ex8b"]') +
+          gradeTextInputs('input[data-ex="ex8c"]');
+
+        // Ex 9: 5 headings + 8 phrase selects = 13
+        const ex9Score =
+          gradeSelects('select[data-ex="ex9_head"]') +
+          gradeSelects('select[data-ex="ex9_phrase"]');
+
+        // Ex 10: 10 gaps
+        const ex10Score = gradeTextInputs('input[data-ex="ex10"]');
+
+        // Ex 11: 10 selects
+        const ex11Score = gradeSelects('select[data-ex="ex11"]');
+
+        // Ex 12: 8 MCQ + 8 wordbank inputs = 16
+        const ex12Score =
+          gradeMcqGroup(EX12A_ITEMS, 'ex12a-questions') +
+          gradeTextInputs('input[data-ex="ex12b"]');
+
+        const breakdown = [
+          { title: 'Вправа 1: Smog Tower', earned: ex1Score, max: 11 },
+          { title: 'Вправа 2: Word & Collocations', earned: ex2Score, max: 19 },
+          { title: 'Вправа 3: Vocab & MegaSuck', earned: ex3Score, max: 13 },
+          { title: 'Вправа 4: City vs. Village', earned: ex4Score, max: 7 },
+          { title: 'Вправа 5: Conversation', earned: ex5Score, max: 8 },
+          { title: 'Вправа 6: Complete Sentences', earned: ex6Score, max: 6 },
+          { title: 'Вправа 7: Disasters & Care', earned: ex7Score, max: 14 },
+          { title: 'Вправа 8: Prefixes & Roots', earned: ex8Score, max: 22 },
+          { title: 'Вправа 9: Extreme Weather', earned: ex9Score, max: 13 },
+          { title: 'Вправа 10: Wildlife', earned: ex10Score, max: 10 },
+          { title: 'Вправа 11: Definitions', earned: ex11Score, max: 10 },
+          { title: 'Вправа 12: Climate Change', earned: ex12Score, max: 16 }
+        ];
+
+        const totalEarned = breakdown.reduce((acc, b) => acc + b.earned, 0);
+        const totalMax = breakdown.reduce((acc, b) => acc + b.max, 0);
+        const pct = Math.round((totalEarned / totalMax) * 100);
+
+        showResultsPanel(totalEarned, totalMax, pct, breakdown);
+      }
+
+      function showResultsPanel(totalEarned, totalMax, pct, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${pct}%`;
+        document.getElementById('overall-progress-label').textContent = `${pct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+        let comment = 'Чудовий результат! Ви добре опрацювали лексику та теми довкілля і погоди.';
+        if (pct < 50) {
+          comment = 'Варто ще раз повторити лексику, префікси та екологічні поняття і спробувати виконати вправи уважніше.';
+        } else if (pct < 80) {
+          comment = 'Хороший результат! Зверніть увагу на пункти, позначені червоним, та спробуйте покращити бал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((b) => {
+          const itemPct = Math.round((b.earned / b.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-2.5';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${b.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-lg font-extrabold text-slate-900">${b.earned} / ${b.max}</span>
+                <span class="text-xs font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].env-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('select.env-select').forEach((sel) => {
+          sel.value = '';
+        });
+        document.querySelectorAll('.mcq-btn, .choice-pill').forEach((btn) => {
+          btn.classList.remove('selected', 'graded-correct', 'graded-wrong');
+        });
+        clearAllFeedback();
+        syncAllWordBanks();
+        lastFocusedBankInput = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderEx1();
+        renderEx2();
+        renderEx3();
+        renderEx4();
+        renderEx5();
+        renderEx6();
+        renderChoiceList('ex7a-container', EX7A_ITEMS, '7a');
+        renderChoiceList('ex7b-container', EX7B_ITEMS, '7b');
+        renderEx8();
+        renderEx9();
+        renderEx10();
+        renderEx11();
+        renderEx12();
+
+        const totalCount = getTotalItemCount();
+        document.getElementById('header-max-pts').textContent = `${totalCount} балів`;
+        document.getElementById('header-total-items').textContent = String(totalCount);
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

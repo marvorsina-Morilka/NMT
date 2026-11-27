@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>people h/w-1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#1C1917',
+            muted: '#57534E',
+            accent: '#9A3412',
+            accentSoft: '#FFEDD5',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .reading-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.14rem;
+      line-height: 1.9;
+    }
+
+    .gap-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.45rem;
+      padding: 0 0.4rem;
+      margin: 0 0.14rem;
+      border-radius: 0.45rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: #FFEDD5;
+      color: #9A3412;
+      border: 1px solid #FDBA74;
+      vertical-align: baseline;
+    }
+
+    .custom-select {
+      transition: all 0.15s ease;
+    }
+
+    .custom-select:focus {
+      outline: none;
+      border-color: #9A3412;
+      box-shadow: 0 0 0 3px rgba(154, 52, 18, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-orange-200 selection:text-orange-950">
+  <!-- Липка верхня панель навігації та лічильник відповідей -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-orange-800 text-white flex items-center justify-center font-extrabold text-sm shadow-2xs">
+          HW1
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">people h/w-1</h1>
+          <p class="text-xs text-stone-500">7 інтерактивних вправ з читання, лексики та граматики</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Навігація по вправах" class="hidden lg:flex items-center gap-1 text-xs font-medium">
+          <a href="#ex-1" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">1</a>
+          <a href="#ex-2" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">2</a>
+          <a href="#ex-3" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">3</a>
+          <a href="#ex-4" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">4</a>
+          <a href="#ex-5" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">5</a>
+          <a href="#ex-6" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">6</a>
+          <a href="#ex-7" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">7</a>
+        </nav>
+
+        <div class="px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-xs font-bold text-orange-950 flex items-center gap-1.5">
+          <span>Заповнено:</span>
+          <span id="answered-counter">0 / 34</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Вступна картка -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs">
+      <div class="space-y-1.5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-orange-900 bg-orange-100 px-3 py-1 rounded-full">
+          7 вправ • 34 бали максимум
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Виконайте всі вправи та натисніть «Перевірити» внизу</h2>
+        <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
+          Оберіть відповіді в усіх текстах і завданнях. Після натискання кнопки «Перевірити» ви побачите загальний бал, відсоток виконання та детальну розбивку по кожній з 7 вправ.
+        </p>
+      </div>
+    </section>
+
+    <!-- Контейнер для всіх вправ -->
+    <div id="exercises-container" class="space-y-8"></div>
+
+    <!-- Сповіщення про незаповнені поля або помилки -->
+    <div id="status-banner" class="hidden rounded-2xl p-4 border text-sm font-medium" role="alert"></div>
+
+    <!-- Блок кнопки перевірки та скидання в кінці -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-stone-900">Готові перевірити роботу?</h3>
+        <p class="text-sm text-stone-500">Натисніть «Перевірити», щоб отримати загальний бал, відсоток і розбивку по вправах.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="reset-btn"
+          type="button"
+          class="px-4 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          id="check-btn"
+          type="button"
+          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-orange-800 hover:bg-orange-900 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </section>
+
+    <!-- Підсумковий блок результатів -->
+    <section id="results-section" class="hidden bg-white rounded-2xl border-2 border-orange-800/35 p-6 sm:p-8 shadow-md space-y-6" aria-live="polite">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-stone-200 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-900 bg-orange-100 px-3 py-1 rounded-full">
+            Підсумок роботи
+          </span>
+          <h2 class="text-2xl font-extrabold text-stone-900 mt-2">Результати — people h/w-1</h2>
+          <p id="results-feedback" class="text-sm text-stone-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-5 bg-orange-50/90 border border-orange-200 rounded-2xl px-6 py-4 self-start lg:self-auto">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Загальний бал</div>
+            <div id="total-score-text" class="text-2xl sm:text-3xl font-extrabold text-stone-900">0 / 34</div>
+          </div>
+          <div class="h-11 w-px bg-orange-200"></div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Відсоток</div>
+            <div id="total-percent-text" class="text-2xl sm:text-3xl font-extrabold text-orange-900">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-stone-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400">
+    people h/w-1 • Інтерактивні вправи
+  </footer>
+
+  <script>
+    /**
+     * Безпечне екранування HTML-рядків.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Повна структура всіх 7 вправ на основі документа pleople h-w 1_compressed.pdf.
+     */
+    const EXERCISES = [
+      {
+        id: 'ex-1',
+        number: 1,
+        title: "Mother's Day",
+        instruction: 'Прочитайте текст та оберіть правильний варіант (A–D) для кожного пропуску (6–10).',
+        kind: 'mc-in-text',
+        paragraphs: [
+          "Mother's Day is one of the most widely <span class=\"gap-pill\">6</span> holidays in the world. In fact, Mother's Day is so popular that over 40 countries have made it an official holiday. In the US, as in many other countries, the <span class=\"gap-pill\">7</span> family gathers together to treat the mother to a special day of leisure. It is a chance for her to relax and have the household <span class=\"gap-pill\">8</span> done by someone else.",
+          "Many countries all over the world have their own unique Mother's Day <span class=\"gap-pill\">9</span>. In the UK, 'Mothering Day' celebrations date from the Middle Ages. In Ethiopia, Mother's Day is such an important holiday that the entire <span class=\"gap-pill\">10</span> family takes part in a celebration which lasts three days!"
+        ],
+        items: [
+          { num: 6, options: { A: 'partied', B: 'celebrated', C: 'hosted', D: 'applauded' }, answer: 'B' },
+          { num: 7, options: { A: 'immediate', B: 'near', C: 'related', D: 'relative' }, answer: 'A' },
+          { num: 8, options: { A: 'jobs', B: 'chores', C: 'works', D: 'devices' }, answer: 'B' },
+          { num: 9, options: { A: 'histories', B: 'cultures', C: 'traditions', D: 'reminders' }, answer: 'C' },
+          { num: 10, options: { A: 'removed', B: 'spread', C: 'distant', D: 'extended' }, answer: 'D' }
+        ]
+      },
+      {
+        id: 'ex-2',
+        number: 2,
+        title: 'Family',
+        instruction: 'Прочитайте текст про структуру сім’ї та оберіть правильний варіант (A–D) для пунктів 6–10.',
+        kind: 'mc-in-text',
+        paragraphs: [
+          'The basic concept of family structure refers to the organization of <span class="gap-pill">6</span> living together in a common <span class="gap-pill">7</span> such as parents and children. While the most typical family structure today consists of one or both parents living together with their <span class="gap-pill">8</span> children, in some societies larger, extended family groups continue to live together under one roof.',
+          'Within the family, interactions among family <span class="gap-pill">9</span> including roles, birth order, hierarchy and relationships of power are referred to as family dynamics. Psychologists and other experts believe that the nature of these dynamics, especially with regards to power structures and <span class="gap-pill">10</span> interactions between brothers and sisters are strong indicators of whether people will be able to develop the skills necessary to achieve successful relationships in the future.'
+        ],
+        items: [
+          { num: 6, options: { A: 'beliefs', B: 'individuals', C: 'societies', D: 'folks' }, answer: 'B' },
+          { num: 7, options: { A: 'housing', B: 'tenant', C: 'household', D: 'unit' }, answer: 'C' },
+          { num: 8, options: { A: 'biological', B: 'organic', C: 'exclusive', D: 'weaned' }, answer: 'A' },
+          { num: 9, options: { A: 'persons', B: 'relatives', C: 'members', D: 'participants' }, answer: 'C' },
+          { num: 10, options: { A: 'immediate', B: 'nuclear', C: 'parental', D: 'sibling' }, answer: 'D' }
+        ]
+      },
+      {
+        id: 'ex-3',
+        number: 3,
+        title: 'The right time to get married?',
+        instruction: 'Прочитайте текст та оберіть правильний варіант (A–D) для кожного пропуску (1–5).',
+        kind: 'mc-in-text',
+        paragraphs: [
+          'Nowadays, young people are waiting longer than ever before <span class="gap-pill">1</span> to get married. While there is <span class="gap-pill">2</span> perfect age to marry, it is often not until people reach thirty that they are able to make such a big commitment. Delaying marriage until their thirties <span class="gap-pill">3</span> people more time to develop personally and professionally. As a result, by the time they marry, they <span class="gap-pill">4</span> to provide financial stability for their partners and children. Also, because they are emotionally more mature, they may also find it <span class="gap-pill">5</span> to reach a compromise when it is necessary in their relationship.'
+        ],
+        items: [
+          { num: 1, options: { A: 'decide', B: 'decided', C: 'to decide', D: 'deciding' }, answer: 'C' },
+          { num: 2, options: { A: 'no', B: 'not', C: 'never', D: 'none' }, answer: 'A' },
+          { num: 3, options: { A: 'allowed', B: 'had allowed', C: 'allows', D: 'is allowing' }, answer: 'C' },
+          { num: 4, options: { A: 'can', B: 'are able', C: 'have', D: 'need' }, answer: 'B' },
+          { num: 5, options: { A: 'easily', B: 'easiest', C: 'easier', D: 'the easiest' }, answer: 'C' }
+        ]
+      },
+      {
+        id: 'ex-4',
+        number: 4,
+        title: 'Gretna Green',
+        instruction: 'Прочитайте текст про Гретна-Грін та доберіть відповідне речення (A–E) для кожного пропуску (1–3).',
+        kind: 'gapped-sentences',
+        paragraphs: [
+          "There's a really famous place for getting married in the UK. In fact, it's not only famous in the UK - people all over the world know about it. <span class=\"gap-pill\">1</span> Every year more than 10,000 people travel long distances to get married here. So, why is Gretna Green such a popular place to get married? It's quite simply because of its geography. If you travel from England to Scotland, it's the first village you come to after crossing the border.",
+          "A long time ago in England, young adults under 21 weren't allowed to get married if their parents didn't agree. <span class=\"gap-pill\">2</span> The result was that many young people in their late teens ran away to Scotland to get married. The first place they came to was Gretna Green. People say that Gretna first became popular in the 1770s when a new road made it easier for English people to travel there. <span class=\"gap-pill\">3</span> The ceremony took place in the blacksmith's house and the blacksmith performed the service.",
+          "Today the legal age for getting married in the two countries is still different. In England, if you are aged between 16 and 18, you need your parents' permission. In Scotland, however, you don't! The idea of running away to get married is very romantic and there are lots of stories about Gretna weddings in books and films."
+        ],
+        choices: {
+          A: 'Therefore, a lot of people these days are choosing to get married.',
+          B: 'In spite of this, the law on marriage was very strict.',
+          C: "In Gretna at that time, couples didn't get married in a church with a priest.",
+          D: "However, in Scotland the law was different and teenagers could get married without their parents' permission.",
+          E: 'The place in question is a little village in Scotland called Gretna Green.'
+        },
+        items: [
+          { num: 1, prompt: 'Пропуск (1) у першому абзаці', answer: 'E' },
+          { num: 2, prompt: 'Пропуск (2) у другому абзаці', answer: 'D' },
+          { num: 3, prompt: 'Пропуск (3) у другому абзаці', answer: 'C' }
+        ]
+      },
+      {
+        id: 'ex-5',
+        number: 5,
+        title: 'Wedding Traditions',
+        instruction: 'Прочитайте описи весільних традицій (1–6) та оберіть для кожної країни відповідну характеристику традиції.',
+        kind: 'traditions-match',
+        traditionOptions: {
+          MEXICO: '13 gold coins offered by the groom as a sign of trust',
+          TURKEY: 'Sad farewell turning joyful with drums, dancing, and breaking a jug',
+          JAPAN: 'Changing between Western formal outfits and traditional kimonos',
+          NIGERIA: 'Large community celebration with bright matching fabrics for close relatives',
+          UKRAINE: 'Traditional braided wedding bread (korovai) shared among guests',
+          VIETNAM: 'Red colour for luck and fireworks announcing the couple\'s arrival'
+        },
+        items: [
+          {
+            num: 1,
+            country: 'Mexico',
+            excerpt: 'Weddings in Mexico are an amazing mix of tradition and the latest international trends. One old custom that you still see today is that the groom offers the bride 13 gold coins during the church ceremony. This means that he trusts her with everything that is valuable and important to him.',
+            answer: 'MEXICO'
+          },
+          {
+            num: 2,
+            country: 'Turkey',
+            excerpt: "Traditional weddings in Turkey begin on a sad note, with the bride saying goodbye to her family and leaving her home. But that sad note soon turns joyful, as she is taken to her new home on a horse with the sound of drums and dancing in the street. When the couple arrives at the groom's home, his mother breaks a jug in front of the house as a symbol of leaving everything sad behind as they enter.",
+            answer: 'TURKEY'
+          },
+          {
+            num: 3,
+            country: 'Japan',
+            excerpt: 'Weddings in Japan have kept their ancient feel, though many Western traditions have now been added, such as rings and a wedding cake. For the bride and the groom, this means they have to change outfits several times throughout the ceremony, between the latest Western formal clothing and beautiful old-style Japanese kimonos, which are very expensive to rent and complicated to put on and take off.',
+            answer: 'JAPAN'
+          },
+          {
+            num: 4,
+            country: 'Nigeria',
+            excerpt: 'Traditional Nigerian weddings are community affairs where everyone is invited, and often many hundreds of people show up for the lively party afterwards. The couple chooses brightly coloured fabrics which are used to make wedding clothes for their close relatives. These clothes are so exceptional that Nigerian weddings have recently caught the attention of the international fashion world.',
+            answer: 'NIGERIA'
+          },
+          {
+            num: 5,
+            country: 'Ukraine',
+            excerpt: "A traditional Ukrainian wedding ties together two families, but the ceremony has changed a great deal over the years. Among the few things which haven't changed is the traditional braided wedding bread, the korovai, which is decorated with flowers, birds and a whole lot more, and is divided among the guests.",
+            answer: 'UKRAINE'
+          },
+          {
+            num: 6,
+            country: 'Vietnam',
+            excerpt: "In the villages of Vietnam, red is the colour that defines a couple's wedding day, and it is believed to bring luck. Fireworks are an important element as well. They announce the arrival of the groom at the house of the bride and the arrival of the couple at the house where they will live from then on. This transfer is at the heart of the tradition.",
+            answer: 'VIETNAM'
+          }
+        ]
+      },
+      {
+        id: 'ex-6',
+        number: 6,
+        title: "'Shift-parenting' & Working Hours Study",
+        instruction: 'Прочитайте статтю про «shift-parenting» та оберіть правильну відповідь (A–D) на запитання 1–5.',
+        kind: 'reading-mc',
+        paragraphs: [
+          "British couples have developed a system of 'shift-parenting' to cope with ever-longer working hours, according to a new study of how families are adapting to the demands of modern employers. Parents have learnt to fit their working hours around one another so that as one of them gets home, the other is able to leave for work. The study, by the National Centre for Social Research (NSCR), looked in detail at the hours and times worked by more than 1,000 families. Despite women's advances in the workplace, fathers remain less likely than mothers to be fully involved in bringing up their children.",
+          "Almost one-third are now working more than a 48-hour-week, with 12% clocking more than 60 hours per week. Almost half of working fathers found they didn't have enough time with their children, helping them read and do their homework. Based on a year-long project, the study – Happy families? Atypical work and its influence on family, by Ivana La Valle – finds unusual working hours becoming the norm.",
+          "The NSCR study highlights the demands placed on middle-class parents to work anti-social working hours. 'Shift-parenting' developed as a result of these demands. It enables both parents to pursue careers while spending some time with their offspring. It can, however, lead to couples communicating largely via notes stuck on the fridge door and dividing their lives into strictly scheduled chunks of work, family time and sleep. On some evenings they will be able to organise a nanny to do shifts with the children, enabling both parents to work late.",
+          "The study found that fathers were less able than mothers to reorganise their work lives around their children, said La Valle, explaining that professional men are 'very career-oriented, very highly motivated and working in environments where a long working-hours culture is very popular.' It also illustrates the radical changes that have taken place in the working life of British people, said Gary Cooper, Professor of Organisational Psychology and Health at the University of Lancaster. 'Britain used to be a nine-to-five culture,' he says. 'People have seen a major change in the quality of their lives. They are working longer hours with less balance between their work and their life.' However, there is evidence some fathers may no longer be willing to remain in the office late at the expense of spending time with their children."
+        ],
+        discussionPoints: [
+          'How do young people in Ukraine spend their free time?',
+          "How has a father's role in the family changed in recent years?",
+          'What makes a family happy?'
+        ],
+        items: [
+          {
+            num: 1,
+            prompt: 'What is true, according to the NCSR study?',
+            options: {
+              A: 'Fathers are not able to bring up their children.',
+              B: 'Fathers often sacrifice successful careers for their children.',
+              C: 'Mothers usually have more responsibility for bringing up their children than fathers.',
+              D: 'Both mothers and fathers bring up their children to an equal extent.'
+            },
+            answer: 'C'
+          },
+          {
+            num: 2,
+            prompt: 'According to the text, how can shift-parenting help parents?',
+            options: {
+              A: 'They can bring up their children in a better way.',
+              B: 'They can combine family life with a career.',
+              C: 'They can develop a closer relationship with their children.',
+              D: 'They can save money on babysitters.'
+            },
+            answer: 'B'
+          },
+          {
+            num: 3,
+            prompt: 'What does Professor Cooper point out?',
+            options: {
+              A: 'People can now enjoy a better quality of life.',
+              B: 'The number of professionally successful people has increased in the last twenty years.',
+              C: "Because of their demanding careers, many people don't have a normal personal life.",
+              D: 'People no longer pay attention to culture.'
+            },
+            answer: 'C'
+          },
+          {
+            num: 4,
+            prompt: 'What does the text offer readers?',
+            options: {
+              A: 'advice',
+              B: 'information',
+              C: 'instructions',
+              D: 'guidance'
+            },
+            answer: 'B'
+          },
+          {
+            num: 5,
+            prompt: 'What would be the best title for the text?',
+            options: {
+              A: 'Part-time parents',
+              B: 'Demanding parents',
+              C: 'Stay-at-home parents',
+              D: 'Tired parents'
+            },
+            answer: 'B'
+          }
+        ]
+      },
+      {
+        id: 'ex-7',
+        number: 7,
+        title: 'What are friends for?',
+        instruction: 'Прочитайте текст про дружбу та оберіть правильний варіант (A–D) на запитання 1–5.',
+        kind: 'reading-mc',
+        paragraphs: [
+          "To many teenagers, their most important relationship is not the one they might have with a boyfriend or girlfriend. It's their relationship with their friends. Indeed, most teenagers prefer to spend more time with their friends than with their family. But what does friendship mean?",
+          "There is a poem in Sanskrit, the classical language of India, which says that friendship must consist of the following elements: giving, taking, sharing secrets, knowing where your friends are, and giving and sharing food with them. This ancient definition seems like a very apt description. Shared interests and opinions are essential. It isn't easy to get on with someone who can't stand your taste in music or fashion.",
+          "Most of us have friends – but it's likely that only a few of them can be described as close friends. Robin Dunbar, a British professor of evolutionary psychology, believes that the maximum number of people we can have in our social group at one time is 150. Many of these are casual friends or acquaintances. We don't meet them very often, but we might invite them to a big party, for instance. But according to Dunbar – we don't normally have more than five close friends.",
+          "So who is a best friend? It is someone who's there for you when you're feeling miserable – to give you advice when you want it and to just listen when you need someone to talk to. It might be someone you have known all your life, or someone you've recently met. It might be someone you only see once a year, but when you do get together it feels like you saw him or her only last week. But can you have a best friend of the opposite sex? In theory, the answer should be yes, but in practice, things can get complicated!",
+          "These days, social networking sites offer many opportunities to get to know people online. These are usually people who are into the same things as you are (such as music and films), and can give you advice about the different issues you face. For some people, especially those who aren't so self-assured, making friends online is easier. Online friends aren't going to be as demanding as your friends from the real world might be. Moreover, if you get bored with a conversation online, or if someone's messages are getting on your nerves, you can just ignore them. On the other hand, it may not be realistic to expect your online friends to give you real support when you need it so a balance of online and real-world friends is probably ideal!"
+        ],
+        items: [
+          {
+            num: 1,
+            prompt: 'What does the Sanskrit poem describe?',
+            options: {
+              A: 'Why friendships were different in the past.',
+              B: 'Why sharing a meal is important.',
+              C: 'What the history of friendship is.',
+              D: 'What every friendship should have.'
+            },
+            answer: 'D'
+          },
+          {
+            num: 2,
+            prompt: 'What does the word acquaintances in paragraph 3 mean?',
+            options: {
+              A: 'people you do not know well',
+              B: 'people you are related to',
+              C: 'people you are very close to',
+              D: 'people you work with'
+            },
+            answer: 'A'
+          },
+          {
+            num: 3,
+            prompt: 'What should a true friend do, according to the text?',
+            options: {
+              A: 'Hide your secrets from other people.',
+              B: 'Always be ready to give you advice.',
+              C: 'Be there to help you whenever you feel miserable.',
+              D: 'Enjoy the same kind of music as you.'
+            },
+            answer: 'C'
+          },
+          {
+            num: 4,
+            prompt: 'According to the text, what is NOT TRUE about a best friend?',
+            options: {
+              A: 'You might have known them for a long time.',
+              B: "It isn't important to have grown up with them.",
+              C: "It's essential that you see them frequently.",
+              D: "You don't need to see them regularly."
+            },
+            answer: 'C'
+          },
+          {
+            num: 5,
+            prompt: 'What does the author say about online friends?',
+            options: {
+              A: "They are easier to make if you aren't confident.",
+              B: 'You have to share the same hobbies with them.',
+              C: "They will never judge you, even if you're boring.",
+              D: 'They are harder to ignore than friends in real life.'
+            },
+            answer: 'A'
+          }
+        ]
+      }
+    ];
+
+    // Стан вибраних відповідей та прапорець стану перевірки
+    const userAnswers = {};
+    let isChecked = false;
+
+    function getKey(exId, num) {
+      return `${exId}__${num}`;
+    }
+
+    function getTotalQuestions() {
+      return EXERCISES.reduce((acc, ex) => acc + ex.items.length, 0);
+    }
+
+    function updateAnsweredCounter() {
+      const total = getTotalQuestions();
+      let answered = 0;
+      EXERCISES.forEach((ex) => {
+        ex.items.forEach((item) => {
+          const val = userAnswers[getKey(ex.id, item.num)];
+          if (val && String(val).trim() !== '') {
+            answered += 1;
+          }
+        });
+      });
+      const el = document.getElementById('answered-counter');
+      if (el) el.textContent = `${answered} / ${total}`;
+    }
+
+    function showBanner(msg, type = 'warning') {
+      const banner = document.getElementById('status-banner');
+      if (!banner) return;
+      const styles = {
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        info: 'bg-sky-50 border-sky-200 text-sky-900'
+      };
+      banner.className = `rounded-2xl p-4 border text-sm font-medium ${styles[type] || styles.warning}`;
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('status-banner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.textContent = '';
+      }
+    }
+
+    function renderExerciseContent(ex) {
+      if (ex.kind === 'mc-in-text') {
+        const textHtml = ex.paragraphs
+          .map((p) => `<p class="reading-text text-stone-800 mb-4 last:mb-0">${p}</p>`)
+          .join('');
+
+        const cardsHtml = ex.items
+          .map((item) => {
+            const key = getKey(ex.id, item.num);
+            const selected = userAnswers[key] || '';
+            return `
+              <div id="card-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 transition">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-stone-700">Пункт ${item.num}</span>
+                  <span id="badge-${key}" class="text-xs font-bold hidden"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${Object.keys(item.options)
+                    .map((letter) => {
+                      const active = selected === letter;
+                      return `
+                        <button
+                          type="button"
+                          data-key="${key}"
+                          data-letter="${letter}"
+                          class="mc-btn text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition ${
+                            active
+                              ? 'bg-orange-800 text-white border-orange-800 shadow-2xs'
+                              : 'bg-white text-stone-800 border-stone-200 hover:border-orange-400 hover:bg-orange-50/60'
+                          }"
+                        >
+                          <span class="font-bold">${letter}.</span>
+                          <span class="truncate">${escapeHtml(item.options[letter])}</span>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6">
+            ${textHtml}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${cardsHtml}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'gapped-sentences') {
+        const textHtml = ex.paragraphs
+          .map((p) => `<p class="reading-text text-stone-800 mb-4 last:mb-0">${p}</p>`)
+          .join('');
+
+        const legendHtml = `
+          <div class="mb-5 p-4 rounded-xl bg-stone-50 border border-stone-200/80 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Варіанти речень (A–E):</div>
+            ${Object.entries(ex.choices)
+              .map(
+                ([letter, sentence]) => `
+                <div class="text-xs sm:text-sm text-stone-800">
+                  <span class="font-bold text-orange-900 mr-1.5">${letter}.</span>
+                  <span>${escapeHtml(sentence)}</span>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        `;
+
+        const selectsHtml = ex.items
+          .map((item) => {
+            const key = getKey(ex.id, item.num);
+            const current = userAnswers[key] || '';
+            return `
+              <div id="row-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+                <div>
+                  <div class="text-xs font-bold text-orange-900">Пропуск (${item.num})</div>
+                  <div class="text-sm font-medium text-stone-800">${escapeHtml(item.prompt)}</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <select
+                    id="sel-${key}"
+                    data-key="${key}"
+                    aria-label="${escapeHtml(item.prompt)}"
+                    class="custom-select rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-stone-900"
+                  >
+                    <option value="">Оберіть речення A–E...</option>
+                    ${Object.keys(ex.choices)
+                      .map(
+                        (letter) =>
+                          `<option value="${letter}" ${current === letter ? 'selected' : ''}>${letter}. ${escapeHtml(ex.choices[letter])}</option>`
+                      )
+                      .join('')}
+                  </select>
+                  <span id="badge-${key}" class="text-xs font-bold hidden shrink-0"></span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-5">
+            ${textHtml}
+          </div>
+          ${legendHtml}
+          <div class="space-y-3">
+            ${selectsHtml}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'traditions-match') {
+        const optionEntries = Object.entries(ex.traditionOptions);
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${ex.items
+              .map((item) => {
+                const key = getKey(ex.id, item.num);
+                const selectedCode = userAnswers[key] || '';
+                return `
+                  <div id="card-${key}" class="rounded-xl border border-stone-200 bg-[#FDFCFA] p-4 flex flex-col justify-between gap-4 transition">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-900 bg-orange-100 px-2.5 py-1 rounded-full">
+                          <span>${item.num}.</span>
+                          <span>${escapeHtml(item.country)}</span>
+                        </span>
+                        <span id="badge-${key}" class="text-xs font-bold hidden"></span>
+                      </div>
+                      <p class="text-sm text-stone-700 leading-relaxed">${escapeHtml(item.excerpt)}</p>
+                    </div>
+
+                    <div>
+                      <label for="sel-${key}" class="block text-xs font-semibold text-stone-600 mb-1.5">
+                        Оберіть традицію для ${escapeHtml(item.country)}:
+                      </label>
+                      <select
+                        id="sel-${key}"
+                        data-key="${key}"
+                        class="custom-select w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-stone-900"
+                      >
+                        <option value="">Оберіть традицію...</option>
+                        ${optionEntries
+                          .map(
+                            ([code, label]) =>
+                              `<option value="${code}" ${selectedCode === code ? 'selected' : ''}>${escapeHtml(label)}</option>`
+                          )
+                          .join('')}
+                      </select>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'reading-mc') {
+        const textHtml = ex.paragraphs
+          .map((p) => `<p class="reading-text text-stone-800 mb-4 last:mb-0">${p}</p>`)
+          .join('');
+
+        const discussionHtml = ex.discussionPoints
+          ? `
+            <div class="mt-5 pt-4 border-t border-stone-200/80">
+              <div class="text-xs font-bold uppercase tracking-wider text-orange-900 mb-2">Points for discussion</div>
+              <ul class="list-disc list-inside space-y-1 text-sm text-stone-700">
+                ${ex.discussionPoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+              </ul>
+            </div>
+          `
+          : '';
+
+        const questionsHtml = ex.items
+          .map((item) => {
+            const key = getKey(ex.id, item.num);
+            const selected = userAnswers[key] || '';
+            return `
+              <div id="card-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 transition">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <p class="text-sm sm:text-base font-semibold text-stone-900">
+                    <span class="text-orange-900 font-bold mr-1.5">${item.num}.</span>
+                    ${escapeHtml(item.prompt)}
+                  </p>
+                  <span id="badge-${key}" class="text-xs font-bold hidden shrink-0"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${Object.keys(item.options)
+                    .map((letter) => {
+                      const active = selected === letter;
+                      return `
+                        <button
+                          type="button"
+                          data-key="${key}"
+                          data-letter="${letter}"
+                          class="mc-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-start gap-2.5 cursor-pointer transition ${
+                            active
+                              ? 'bg-orange-800 text-white border-orange-800 shadow-2xs'
+                              : 'bg-white text-stone-800 border-stone-200 hover:border-orange-400 hover:bg-orange-50/60'
+                          }"
+                        >
+                          <span class="font-bold shrink-0">${letter}.</span>
+                          <span>${escapeHtml(item.options[letter])}</span>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6">
+            ${textHtml}
+            ${discussionHtml}
+          </div>
+          <div class="space-y-4">
+            ${questionsHtml}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderAllExercises() {
+      const container = document.getElementById('exercises-container');
+      if (!container) return;
+
+      container.innerHTML = EXERCISES.map(
+        (ex) => `
+          <article id="${ex.id}" class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-900">Вправа ${ex.number}</span>
+                <h2 class="text-xl font-bold text-stone-900">${escapeHtml(ex.title)}</h2>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-stone-700">
+                ${ex.items.length} балів
+              </span>
+            </div>
+            <p class="text-sm text-stone-600 mb-5">${escapeHtml(ex.instruction)}</p>
+            ${renderExerciseContent(ex)}
+          </article>
+        `
+      ).join('');
+
+      bindEvents();
+      updateAnsweredCounter();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.mc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isChecked) return;
+          const key = btn.getAttribute('data-key');
+          const letter = btn.getAttribute('data-letter');
+          userAnswers[key] = letter;
+
+          document.querySelectorAll(`.mc-btn[data-key="${key}"]`).forEach((sib) => {
+            const sibLetter = sib.getAttribute('data-letter');
+            const active = sibLetter === letter;
+            sib.className = `mc-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-start gap-2.5 cursor-pointer transition ${
+              active
+                ? 'bg-orange-800 text-white border-orange-800 shadow-2xs'
+                : 'bg-white text-stone-800 border-stone-200 hover:border-orange-400 hover:bg-orange-50/60'
+            }`;
+          });
+
+          hideBanner();
+          updateAnsweredCounter();
+        });
+      });
+
+      document.querySelectorAll('select.custom-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          if (isChecked) return;
+          const key = sel.getAttribute('data-key');
+          userAnswers[key] = sel.value;
+          hideBanner();
+          updateAnsweredCounter();
+        });
+      });
+    }
+
+    function checkAllExercises() {
+      try {
+        const totalQuestions = getTotalQuestions();
+        let unanswered = 0;
+
+        EXERCISES.forEach((ex) => {
+          ex.items.forEach((item) => {
+            const val = userAnswers[getKey(ex.id, item.num)];
+            if (!val || String(val).trim() === '') unanswered += 1;
+          });
+        });
+
+        if (unanswered > 0) {
+          showBanner(
+            `Заповнено не всі пункти (залишилось порожніх: ${unanswered} із ${totalQuestions}). Нижче показано поточний результат за виконані завдання.`,
+            'warning'
+          );
+        } else {
+          hideBanner();
+        }
+
+        isChecked = true;
+        let grandTotal = 0;
+        const breakdown = [];
+
+        EXERCISES.forEach((ex) => {
+          let exScore = 0;
+          const exMax = ex.items.length;
+
+          ex.items.forEach((item) => {
+            const key = getKey(ex.id, item.num);
+            const chosen = String(userAnswers[key] || '').trim();
+            const isCorrect = chosen !== '' && chosen === item.answer;
+            if (isCorrect) exScore += 1;
+
+            if (ex.kind === 'mc-in-text' || ex.kind === 'reading-mc') {
+              const card = document.getElementById(`card-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              document.querySelectorAll(`.mc-btn[data-key="${key}"]`).forEach((btn) => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:border-orange-400', 'hover:bg-orange-50/60');
+                const letter = btn.getAttribute('data-letter');
+                if (letter === chosen) {
+                  btn.className = `mc-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold flex items-start gap-2.5 ${
+                    isCorrect
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-rose-600 text-white border-rose-600'
+                  }`;
+                }
+              });
+
+              if (card) {
+                card.classList.remove('bg-stone-50/70', 'border-stone-200');
+                card.classList.add(
+                  isCorrect ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  isCorrect ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold shrink-0 ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = isCorrect ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            } else if (ex.kind === 'gapped-sentences') {
+              const row = document.getElementById(`row-${key}`);
+              const sel = document.getElementById(`sel-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              if (sel) {
+                sel.disabled = true;
+                sel.classList.remove('border-stone-300', 'bg-white');
+                sel.classList.add(
+                  isCorrect ? 'border-emerald-600' : 'border-rose-500',
+                  isCorrect ? 'bg-emerald-50' : 'bg-rose-50'
+                );
+              }
+              if (row) {
+                row.classList.remove('bg-stone-50/70', 'border-stone-200');
+                row.classList.add(
+                  isCorrect ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  isCorrect ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold shrink-0 ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = isCorrect ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            } else if (ex.kind === 'traditions-match') {
+              const card = document.getElementById(`card-${key}`);
+              const sel = document.getElementById(`sel-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              if (sel) {
+                sel.disabled = true;
+                sel.classList.remove('border-stone-300', 'bg-white');
+                sel.classList.add(
+                  isCorrect ? 'border-emerald-600' : 'border-rose-500',
+                  isCorrect ? 'bg-emerald-50' : 'bg-rose-50'
+                );
+              }
+              if (card) {
+                card.classList.remove('bg-[#FDFCFA]', 'border-stone-200');
+                card.classList.add(
+                  isCorrect ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  isCorrect ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = isCorrect ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            }
+          });
+
+          grandTotal += exScore;
+          const pct = exMax > 0 ? Math.round((exScore / exMax) * 100) : 0;
+          breakdown.push({
+            number: ex.number,
+            title: ex.title,
+            score: exScore,
+            max: exMax,
+            percent: pct
+          });
+        });
+
+        const totalPercent = totalQuestions > 0 ? Math.round((grandTotal / totalQuestions) * 100) : 0;
+
+        const scoreEl = document.getElementById('total-score-text');
+        const percentEl = document.getElementById('total-percent-text');
+        const feedbackEl = document.getElementById('results-feedback');
+        const gridEl = document.getElementById('breakdown-grid');
+        const sectionEl = document.getElementById('results-section');
+
+        if (scoreEl) scoreEl.textContent = `${grandTotal} / ${totalQuestions}`;
+        if (percentEl) percentEl.textContent = `${totalPercent}%`;
+
+        if (feedbackEl) {
+          if (totalPercent >= 90) {
+            feedbackEl.textContent = 'Відмінний результат! Ви чудово впоралися з текстами, лексикою та розумінням прочитаного.';
+          } else if (totalPercent >= 70) {
+            feedbackEl.textContent = 'Гарний результат! Перегляньте розбивку по вправах, щоб побачити сильні сторони та прогалини.';
+          } else if (totalPercent >= 50) {
+            feedbackEl.textContent = 'Непоганий результат — ви можете натиснути «Скинути» та спробувати ще раз.';
+          } else {
+            feedbackEl.textContent = 'Варто ще раз уважно прочитати тексти та виконати завдання повторно.';
+          }
+        }
+
+        if (gridEl) {
+          gridEl.innerHTML = breakdown
+            .map(
+              (b) => `
+              <div class="rounded-xl border border-stone-200 bg-stone-50/80 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-orange-900">Вправа ${b.number}</div>
+                  <div class="text-sm font-bold text-stone-900 mt-0.5">${escapeHtml(b.title)}</div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between text-sm font-extrabold text-stone-900 mb-1.5">
+                    <span>${b.score} / ${b.max}</span>
+                    <span class="text-xs font-bold text-orange-900">${b.percent}%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden">
+                    <div
+                      class="h-full rounded-full transition-all duration-500 ${
+                        b.percent >= 75 ? 'bg-emerald-600' : b.percent >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+                      }"
+                      style="width: ${b.percent}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        if (sectionEl) {
+          sectionEl.classList.remove('hidden');
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch (err) {
+        console.error(err);
+        showBanner('Сталася помилка під час підрахунку результатів. Спробуйте оновити сторінку.', 'warning');
+      }
+    }
+
+    function resetAllExercises() {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      isChecked = false;
+      hideBanner();
+
+      const sectionEl = document.getElementById('results-section');
+      if (sectionEl) sectionEl.classList.add('hidden');
+
+      renderAllExercises();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllExercises();
+
+      const checkBtn = document.getElementById('check-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      if (checkBtn) checkBtn.addEventListener('click', checkAllExercises);
+      if (resetBtn) resetBtn.addEventListener('click', resetAllExercises);
+    });
+  </script>
+</body>
+</html>
