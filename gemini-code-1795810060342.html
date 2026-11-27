@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovaGo — Підготовка до НМТ з англійської мови</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1e2430;
+      --muted: #5d6778;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 640px;
+      opacity: 0.92;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .topic-section {
+      margin-bottom: 32px;
+    }
+
+    .topic-title {
+      font-size: 1.25rem;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topic-count {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      border-color: var(--accent);
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+
+    .card-file {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .card-cta {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>НМТ з англійської мови — Каталог матеріалів</h1>
+    <p>Інтерактивні уроки, домашні завдання, тренажери та адвент-календарі в одному місці.</p>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Пошук за темою або назвою файлу..."
+        aria-label="Пошук за темою або назвою файлу"
+      />
+      <div class="filters" id="filterButtons"></div>
+    </div>
+
+    <div id="catalog"></div>
+    <div id="emptyState" class="empty-state">За вашим запитом нічого не знайдено.</div>
+  </main>
+
+  <script>
+    const TOPICS = [
+      {
+        id: "nmt-general",
+        title: "Загальні тренажери НМТ та Адвент-календар",
+        items: [
+          { title: "НМТ — Урок / Тренажер 1", file: "nmt_1.html" },
+          { title: "НМТ — Урок / Тренажер 3", file: "nmt_3.html" },
+          {
+            title: "НМТ Адвент-календар (5)",
+            file: "нмт-english-advent---5-адвент-календар---ПОТРІБНО-УТОЧНИТИ.html"
+          }
+        ]
+      },
+      {
+        id: "health",
+        title: "Health (Здоров'я)",
+        items: [
+          { title: "NMT Health — HW 2 (Interactive)", file: "NMT_Health_hw2_Interactive.html" },
+          { title: "NMT Health — HW 3 (Interactive)", file: "NMT_Health_hw3_Interactive.html" },
+          { title: "NMT Health — HW 4 (Interactive)", file: "NMT_Health_hw4_Interactive.html" },
+          { title: "NMT Health — HW 1", file: "nmt_health_1_hw.html" }
+        ]
+      },
+      {
+        id: "food",
+        title: "Food (Їжа)",
+        items: [
+          { title: "NMT Food — HW 1", file: "nmt_food_1_hw.html" },
+          { title: "NMT Food — HW 2", file: "nmt_food_2_hw.html" },
+          { title: "NMT Food — HW 3", file: "nmt_food_3_hw.html" }
+        ]
+      },
+      {
+        id: "cinema-culture",
+        title: "Cinema & Culture (Кіно та культура)",
+        items: [
+          { title: "Cinema — HW 1", file: "cinema_h_w_1.html" },
+          { title: "Cinema — HW 2", file: "cinema_h_w_2.html" },
+          { title: "Culture — Урок 1", file: "culture_urok_1.html" },
+          { title: "Culture — Урок 2", file: "culture_urok_2.html" },
+          { title: "Culture — Урок 3", file: "culture_urok_3.html" }
+        ]
+      },
+      {
+        id: "education",
+        title: "Education (Освіта)",
+        items: [
+          { title: "Education — HW 1", file: "education_h_w_1.html" },
+          { title: "Education — HW 2", file: "education_h_w_2.html" },
+          { title: "Education — HW 3", file: "education_h_w_3.html" },
+          { title: "Education — HW 4", file: "education_h_w_4.html" }
+        ]
+      },
+      {
+        id: "environment-house",
+        title: "Environment, Weather & House (Довкілля, погода та дім)",
+        items: [
+          { title: "Environment & Weather — HW 1", file: "environment_weather_h_w_1.html" },
+          { title: "Environment & Weather — HW 2", file: "environment_weather_h_w_2.html" },
+          { title: "Environment & Weather — HW 3", file: "environment_weather_h_w_3.html" },
+          { title: "House — HW 1", file: "house_h_w_1.html" },
+          { title: "House — HW 2", file: "house_h_w_2.html" },
+          { title: "House — HW 3", file: "house_h_w_3.html" }
+        ]
+      },
+      {
+        id: "tech-science",
+        title: "Internet, Science & Technology (Інтернет, наука й технології)",
+        items: [
+          { title: "Internet & Science — HW 1", file: "internet_science_h_w_1.html" },
+          { title: "Internet & Science — HW 2", file: "internet_science_h_w_2.html" },
+          { title: "Internet, Science & Technology — HW 1", file: "internet_science_technology_h_w_1.html" },
+          { title: "Internet, Science & Technology — HW 2", file: "internet_science_technology_h_w_2.html" }
+        ]
+      },
+      {
+        id: "job-people-shopping",
+        title: "Job, People & Shopping (Робота, люди та покупки)",
+        items: [
+          { title: "Job — HW 1", file: "job_h_w_1.html" },
+          { title: "Job — HW 2", file: "job_h_w_2.html" },
+          { title: "Job — HW 3", file: "job_h_w_3.html" },
+          { title: "People — HW 1", file: "people_h_w_1.html" },
+          { title: "People — HW 2", file: "people_h_w_2.html" },
+          { title: "People — HW 3", file: "people_h_w_3.html" },
+          { title: "Shopping — HW 1", file: "shopping_h_w_1.html" },
+          { title: "Shopping — HW 2", file: "shopping_h_w_2.html" },
+          { title: "Shopping — HW 3", file: "shopping_h_w_3.html" }
+        ]
+      },
+      {
+        id: "sport",
+        title: "Sport (Спорт)",
+        items: [
+          { title: "Sport — HW 1", file: "sport_h_w_1.html" },
+          { title: "Sport — HW 1 (копія / варіант 1)", file: "sport_h_w_1 (1).html" },
+          { title: "Sport — HW 2", file: "sport_h_w_2.html" },
+          { title: "Sport — HW 3", file: "sport_h_w_3.html" },
+          { title: "Sport — HW 1 (альтернативна назва)", file: "sport_hw_1.html" }
+        ]
+      },
+      {
+        id: "travel",
+        title: "Travel, Transport & Holiday (Подорожі, транспорт та відпочинок)",
+        items: [
+          { title: "Travel, Transport & Holiday — HW 1", file: "travel_transport_holiday_h_w_1.html" },
+          { title: "Travel, Transport & Holiday — HW 2", file: "travel_transport_holiday_h_w_2.html" },
+          { title: "Travel, Transport & Holiday — HW 3", file: "travel_transport_holiday_h_w_3.html" }
+        ]
+      }
+    ];
+
+    const catalogEl = document.getElementById("catalog");
+    const filterButtonsEl = document.getElementById("filterButtons");
+    const searchInputEl = document.getElementById("searchInput");
+    const emptyStateEl = document.getElementById("emptyState");
+
+    let activeTopic = "all";
+
+    function renderFilters() {
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "filter-btn active";
+      allBtn.textContent = "Усі теми";
+      allBtn.dataset.topic = "all";
+      filterButtonsEl.appendChild(allBtn);
+
+      TOPICS.forEach((topic) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn";
+        btn.textContent = topic.title.split(" (")[0];
+        btn.dataset.topic = topic.id;
+        filterButtonsEl.appendChild(btn);
+      });
+
+      filterButtonsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        activeTopic = btn.dataset.topic;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.topic === activeTopic);
+        });
+        renderCatalog();
+      });
+    }
+
+    function renderCatalog() {
+      const query = searchInputEl.value.trim().toLowerCase();
+      catalogEl.innerHTML = "";
+      let totalVisible = 0;
+
+      TOPICS.forEach((topic) => {
+        if (activeTopic !== "all" && topic.id !== activeTopic) return;
+
+        const filteredItems = topic.items.filter((item) => {
+          if (!query) return true;
+          return (
+            item.title.toLowerCase().includes(query) ||
+            item.file.toLowerCase().includes(query) ||
+            topic.title.toLowerCase().includes(query)
+          );
+        });
+
+        if (filteredItems.length === 0) return;
+        totalVisible += filteredItems.length;
+
+        const section = document.createElement("section");
+        section.className = "topic-section";
+
+        const heading = document.createElement("h2");
+        heading.className = "topic-title";
+        heading.innerHTML = `<span>${topic.title}</span><span class="topic-count">${filteredItems.length}</span>`;
+        section.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        filteredItems.forEach((item) => {
+          const card = document.createElement("a");
+          card.className = "card";
+          card.href = encodeURI(item.file);
+          card.innerHTML = `
+            <div>
+              <div class="card-title">${item.title}</div>
+              <div class="card-file">${item.file}</div>
+            </div>
+            <div class="card-cta">Відкрити матеріал →</div>
+          `;
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        catalogEl.appendChild(section);
+      });
+
+      emptyStateEl.style.display = totalVisible === 0 ? "block" : "none";
+    }
+
+    searchInputEl.addEventListener("input", renderCatalog);
+
+    renderFilters();
+    renderCatalog();
+  </script>
+</body>
+</html>
