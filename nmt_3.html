@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMT-3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF7F3',
+            surface: '#FFFFFF',
+            ink: '#1C1917',
+            muted: '#57534E',
+            nmt3: '#6D28D9',
+            nmt3Dark: '#4C1D95',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F3;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .reading-prose {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.13rem;
+      line-height: 1.9;
+    }
+
+    .gap-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.85rem;
+      height: 1.5rem;
+      padding: 0 0.45rem;
+      margin: 0 0.16rem;
+      border-radius: 0.45rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background-color: #EDE9FE;
+      color: #5B21B6;
+      border: 1px solid #C4B5FD;
+      vertical-align: baseline;
+    }
+
+    .control-select {
+      transition: all 0.15s ease;
+    }
+
+    .control-select:focus {
+      outline: none;
+      border-color: #6D28D9;
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-violet-200 selection:text-violet-950">
+  <!-- Липка верхня панель навігації та прогресу -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-violet-700 text-white flex items-center justify-center font-extrabold text-sm shadow-2xs">
+          NMT3
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">NMT-3</h1>
+          <p class="text-xs text-stone-500">Сертифікаційна робота з англійської мови • Reading та Use of English</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Навігація по завданнях" class="hidden xl:flex items-center gap-1.5 text-xs font-medium">
+          <a href="#task-1" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-violet-100 hover:text-violet-950 text-stone-700 transition">Task 1</a>
+          <a href="#task-2" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-violet-100 hover:text-violet-950 text-stone-700 transition">Task 2</a>
+          <a href="#task-3" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-violet-100 hover:text-violet-950 text-stone-700 transition">Task 3</a>
+          <a href="#task-4" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-violet-100 hover:text-violet-950 text-stone-700 transition">Task 4</a>
+          <a href="#task-5" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-violet-100 hover:text-violet-950 text-stone-700 transition">Task 5</a>
+          <a href="#task-6" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-violet-100 hover:text-violet-950 text-stone-700 transition">Task 6</a>
+        </nav>
+
+        <div class="px-3.5 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-xs font-bold text-violet-950 flex items-center gap-1.5">
+          <span>Заповнено:</span>
+          <span id="answered-counter">0 / 32</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Вступна картка -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs">
+      <div class="space-y-1.5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-violet-800 bg-violet-100 px-3 py-1 rounded-full">
+          6 завдань • 32 бали максимум
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Виконайте завдання (1–32) та натисніть «Перевірити» внизу</h2>
+        <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
+          Усі тексти, оголошення, запитання та варіанти відповідей подано відповідно до матеріалів сертифікаційної роботи. Після натискання кнопки «Перевірити» ви побачите загальний бал, відсоток виконання і детальну розбивку по кожному завданню.
+        </p>
+      </div>
+    </section>
+
+    <!-- Контейнер для завдань -->
+    <div id="tasks-container" class="space-y-8"></div>
+
+    <!-- Сповіщення про незаповнені пункти або помилки -->
+    <div id="status-banner" class="hidden rounded-2xl p-4 border text-sm font-medium" role="alert"></div>
+
+    <!-- Кнопки дій внизу -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-stone-900">Готові перевірити свою роботу?</h3>
+        <p class="text-sm text-stone-500">Натисніть «Перевірити», щоб побачити загальний бал, відсоток і розбивку по завданнях.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="reset-btn"
+          type="button"
+          class="px-4 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути / Спробувати ще раз
+        </button>
+        <button
+          id="check-btn"
+          type="button"
+          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-violet-700 hover:bg-violet-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </section>
+
+    <!-- Блок результатів після перевірки -->
+    <section id="results-section" class="hidden bg-white rounded-2xl border-2 border-violet-700/35 p-6 sm:p-8 shadow-md space-y-6" aria-live="polite">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-stone-200 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-800 bg-violet-100 px-3 py-1 rounded-full">
+            Підсумок роботи
+          </span>
+          <h2 class="text-2xl font-extrabold text-stone-900 mt-2">Результати — NMT-3</h2>
+          <p id="results-message" class="text-sm text-stone-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-5 bg-violet-50/90 border border-violet-200 rounded-2xl px-6 py-4 self-start lg:self-auto">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Загальний бал</div>
+            <div id="total-score-text" class="text-2xl sm:text-3xl font-extrabold text-stone-900">0 / 32</div>
+          </div>
+          <div class="h-11 w-px bg-violet-200"></div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Відсоток</div>
+            <div id="total-percent-text" class="text-2xl sm:text-3xl font-extrabold text-violet-800">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-stone-900 mb-4">Розбивка по завданнях</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400">
+    NMT-3 • Сертифікаційна робота з англійської мови
+  </footer>
+
+  <script>
+    /**
+     * Безпечне екранування спецсимволів HTML.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Нормалізація рядка для порівняння відповідей.
+     */
+    function norm(v) {
+      return String(v || '').trim().toUpperCase();
+    }
+
+    /**
+     * Повна структура 6 завдань з файлу `nmt-3.pdf` (32 бали максимум):
+     * - Task 1 (1–5): 5 оголошень та зіставлення з A–H (5 балів)
+     * - Task 2 (6–10): "Rags-to-Riches Story" (Howard Schultz & Starbucks), вибір A–D (5 балів)
+     * - Task 3 (11–16): "Nature's Strangest Plants" (11–16), зіставлення з A–H (6 балів)
+     * - Task 4 (17–22): "Nepal to Ban Solo Trekkers" (17–22), вибір з A–H (6 балів)
+     * - Task 5 (23–27): "True Friendship" (23–27), вибір A–D (5 балів)
+     * - Task 6 (28–32): "Moving Abroad" (28–32), вибір A–D (5 балів)
+     */
+    const TASKS = [
+      {
+        id: 'task-1',
+        number: 1,
+        section: 'Частина «ЧИТАННЯ» • Reading',
+        title: 'Task 1 — Advertisements Matching (1–5)',
+        instruction: 'Read the texts below. Match choices (A–H) to (1–5). There are three choices you do not need to use.',
+        kind: 'ads-ah',
+        choices: {
+          A: 'receive healthcare services',
+          B: 'buy a house',
+          C: 'do some gardening',
+          D: 'get employed',
+          E: 'shop for food',
+          F: 'take part in a competition',
+          G: 'have their house mended',
+          H: 'gain a degree'
+        },
+        ads: [
+          {
+            num: 1,
+            header: 'MAKE YOUR AMBITIONS A REALITY — Anglia Ruskin University, London',
+            body: 'Anglia Ruskin University, London, offers a range of Undergraduate & Postgraduate programmes and has been highly effective in helping students achieve successful careers. ARU London\'s idea is simple: Quality, Affordability, Employability. Contact: lca.anglia.ac.uk • 0207 400 6789 • enquiries@lca.anglia.ac.uk.'
+          },
+          {
+            num: 2,
+            header: 'WATERMELON EATING CONTEST',
+            body: 'Sponsored by the American Medical Student Association. Watermelon will be provided! Monday, April 10th, Aggie Park, 4 PM – 5 PM. Winner will receive a $25 gift card! Registration on Flywire.'
+          },
+          {
+            num: 3,
+            header: 'Want to Work or Settle Overseas? — Y-Axis Overseas Careers',
+            body: 'Countries: USA, UK, Canada, New Zealand, Australia, Denmark, Germany, Singapore, Ireland, Dubai, Europe, Hong Kong. Occupations in demand: IT, Engineers, Healthcare, Hospitality, Finance Accountants, Teachers, Trades, Sales & Marketing and Customer Service Professionals. Contact: 011-30854297 • cp@y-axis.com.'
+          },
+          {
+            num: 4,
+            header: 'We\'ve Got it Covered! — Roof & Gutter Repairs from just £25!',
+            body: 'New Roof Installation • All types of Flat Roofs & Guttering • UPVC Fascias, Soffits & Guttering • Chimney Work • Repointing • Roof & Gutter Repairs • Exterior Wall Coating • Gutter Cleaning • Moss Removal.'
+          },
+          {
+            num: 5,
+            header: 'Dental Concepts — Modern Dental Clinic in Whitchurch',
+            body: 'Offering a full range of advanced dental treatments: Smile Makeovers, Tooth Whitening, Invisible Braces, Porcelain Veneers, Dental Implants, Natural Coloured Fillings, Pain Free Dentistry, Facial Aesthetics. Register now for our last remaining NHS places. Call 01256 893517 or visit www.dental-concepts.com.'
+          }
+        ],
+        items: [
+          { num: 1, answer: 'H' },
+          { num: 2, answer: 'F' },
+          { num: 3, answer: 'D' },
+          { num: 4, answer: 'G' },
+          { num: 5, answer: 'A' }
+        ]
+      },
+      {
+        id: 'task-2',
+        number: 2,
+        section: 'Частина «ЧИТАННЯ» • Reading',
+        title: 'Task 2 — Rags-to-Riches Story (6–10)',
+        instruction: 'Read the text below. For questions (6–10) choose the correct answer (A, B, C or D).',
+        kind: 'mc-abcd',
+        passageTitle: 'Rags-to-Riches Story',
+        passageParagraphs: [
+          'Thirty years ago, Howard Schultz got into the coffee business with one goal in mind: to strengthen the personal relationship between people and their coffee. He\'s now responsible for Starbucks, one of the world\'s most beloved brands, and worth at least $3 billion as chairman and CEO of the Fortune 500 company. But it wasn\'t an easy path to the top. How did Schultz, who came from a working family, overcome misery and grow a small Seattle coffeehouse into the largest coffee chain on Earth?',
+          'Schultz was born on July 19, 1953, in Brooklyn, New York. When Schultz was 7 years old, his father broke his ankle while working as a truck driver delivering diapers. At the time, his father had no health insurance or worker\'s compensation, and the family was left with no income. In high school, Schultz played football and earned an athletic scholarship to Northern Michigan University. To pay for school, the communications major took out student loans and took up various jobs, including working as a bartender and even occasionally selling his blood.',
+          'After graduation in 1975, Schultz spent a year working at a ski lodge in Michigan waiting for inspiration. He finally landed a job in the sales training programme at Xerox. The work didn\'t come up to his expectations, so after three years he left to take a job at Hammarplast, a housewares business, where he became vice president and general manager. It was at Hammarplast that he first encountered Starbucks. The coffee shop had a few stores in Seattle and caught his attention when it ordered an unusually large number of coffeemakers. Intrigued, Schultz travelled to Seattle to meet the company\'s owners, Gerald Baldwin and Gordon Bowker. He was struck by the partners\' passion. A year later, Schultz persuaded Baldwin to hire him as the director of retail operations and marketing. At the time, Starbucks only had three stores, selling coffee for home use.',
+          'Schultz\'s career and Starbucks\' fate changed forever when the company sent him to an international show in Milan. While walking around the city, he encountered several espresso bars where owners knew their customers by name and served them drinks like cappuccinos and cafe lattes. Schultz realised the power of the personal relationship that people could have to coffee.',
+          'In 1985, Schultz left Starbucks after his ideas to cultivate an Italian-like experience for coffee-lovers was rejected by the founders. Schultz spent two years away from Starbucks, focused on opening his own coffee company Il Giornale replicating the coffee culture he\'d seen in Italy. In 1987, Il Giornale bought Starbucks for $3.8 million, and Schultz became CEO of Starbucks Corporation. At the time, there were six stores. America swiftly took a liking to Starbucks. In the last 28 years, Schultz has grown the coffeemaker to include more than 21,000 stores in 65 countries.',
+          'Throughout his career at Starbucks, Schultz has always prioritised his employees, who he calls "partners." Largely because of his father\'s experience when he was injured, Schultz offers all his employees (including part-time workers) complete health-care coverage as well as stock options. Last year the company announced it would pay for employees\' college tuition. Schultz also announced that Starbucks would hire 10,000 military veterans and their spouses.'
+        ],
+        items: [
+          {
+            num: 6,
+            question: 'Why did Howard Schultz start working in the coffee industry?',
+            options: {
+              A: 'He aimed to head a Fortune 500 coffee company.',
+              B: 'He was offered a job in a Seattle coffeehouse.',
+              C: 'He considered the coffee business profitable.',
+              D: 'He wanted to change people\'s attitude to coffee.'
+            },
+            answer: 'D'
+          },
+          {
+            num: 7,
+            question: 'What is stated in the text about Howard Schultz\'s background?',
+            options: {
+              A: 'He had to work with his father delivering goods.',
+              B: 'He lived modestly in his childhood and youth.',
+              C: 'He got to college due to his academic achievements.',
+              D: 'He started his career working as a football player.'
+            },
+            answer: 'B'
+          },
+          {
+            num: 8,
+            question: 'Which of the following is NOT TRUE of Howard Schultz\'s career?',
+            options: {
+              A: 'He was disappointed with his job at Xerox.',
+              B: 'He moved up the career ladder at Hammarplast.',
+              C: 'He became a partner of Seattle Starbucks\' owners.',
+              D: 'He spent a year in Michigan looking for ideas.'
+            },
+            answer: 'C'
+          },
+          {
+            num: 9,
+            question: 'What led Starbucks to its global success?',
+            options: {
+              A: 'the company\'s policy towards its customers',
+              B: 'use of high-quality coffeemaking equipment',
+              C: 'the employees\' passion and enthusiasm',
+              D: 'a wide choice of cappuccinos and cafe lattes'
+            },
+            answer: 'A'
+          },
+          {
+            num: 10,
+            question: 'What does the author say about Howard Schultz\'s treatment of his employees?',
+            options: {
+              A: 'He makes his employees arrange medical insurance.',
+              B: 'He offers his employees loans to go to college.',
+              C: 'He prefers having former military men as his employees.',
+              D: 'He believes his employees to be a crucial part of his business.'
+            },
+            answer: 'D'
+          }
+        ]
+      },
+      {
+        id: 'task-3',
+        number: 3,
+        section: 'Частина «ЧИТАННЯ» • Reading',
+        title: 'Task 3 — Nature\'s Strangest Plants (11–16)',
+        instruction: 'Read the texts below. Match choices (A–H) to (11–16). There are two choices you do not need to use.',
+        kind: 'plants-match',
+        passageTitle: 'Nature\'s Strangest Plants',
+        choices: {
+          A: 'is used in baking',
+          B: 'comes into blossom once a decade',
+          C: 'grows in size and number quickly',
+          D: 'used to deceive domestic animals',
+          E: 'was shot in a science fiction film',
+          F: 'catches insects for food',
+          G: 'has the name of its discoverer',
+          H: 'lets the trapped insects free'
+        },
+        plants: [
+          {
+            num: 11,
+            name: 'Hydnora',
+            text: 'This plant looks like it might belong in a fictional planet in a sci-fi movie. The Hydnora grows completely underground except for the flower. Many beetles have been attracted into its depths by its unpleasant smell. Don\'t worry, it doesn\'t eat the beetles. It just keeps them until the flower is completely mature. Then the flower opens and all the beetles go into the world. The Hydnora\'s fruit takes two years to mature underground and is similar in taste to a potato.'
+          },
+          {
+            num: 12,
+            name: 'Vegetable Sheep',
+            text: 'Its name truly says it all, this plant looks like a sheep. It\'s a cushion plant that has many small, very woolly leaves packed as tightly as possible. This plant survives in the harsh, rocky areas of New Zealand because its woolly leaves hold water like a sponge, prevent water being lost through drying winds, and it keeps the plant growing even with very little rainfall. The legend suggests that when Englishmen first arrived in New Zealand, their sheepdogs were so misled by these species that they actually tried to chase and herd them!'
+          },
+          {
+            num: 13,
+            name: 'Welwitschia',
+            text: 'Welwitschia, called after the Austrian botanist who was the first to describe it, is a living fossil found in the deserts of Namibia and Angola. Its close relatives have gone extinct, and its distant relatives include pines, spruces, and firs. It has one very short trunk and two leaves – only two, no matter how old it is. They live from 400 to 1,500 or even 2,000 years! So, the one you can come across will probably be alive when your great-great-great-grandkids are alive.'
+          },
+          {
+            num: 14,
+            name: 'Venus Flytrap',
+            text: 'Not many plants eat things other than sunlight. And even fewer are capable of quick movement. This makes the Venus Flytrap seem like it might be from another planet or something. Actually it\'s from marshy areas of North and South Carolina, where the soil is poor in nutrients. From time to time the plant needs a snack. So, how does it eat? Well, with special hairs. When two hairs are touched within 20 seconds of each other the trap closes quickly. Then they do their best to prevent the beetles and spiders from escaping.'
+          },
+          {
+            num: 15,
+            name: 'Elephant Foot Yam',
+            text: 'The Elephant Foot Yam is one of the ugliest flowers in the world and, to accompany it, has one of the worst scents you can imagine. It only blooms when mature and even so it doesn\'t bloom every year. Flowers last only about 5 days. During this phase the plant generates heat which can be felt if you stick your hand inside the flower. In some cultures it is cultivated as a delicacy. It can also be ground into flour for making bread.'
+          },
+          {
+            num: 16,
+            name: 'Corpse Flower',
+            text: 'The Corpse Flower has a strong unpleasant smell which helps prevent it from being eaten. Despite it the plant is still a very rare one and looks like it belongs in the movie Avatar. Hardly any of these plants exist in cultivation, and their blooms are rare and unpredictable, occurring once every 10 years. The plant is not actually one big flower, it\'s thousands upon thousands of little male and female flowers, and may weigh up to 90 kg. The flowers produce oils, while the centre collects heat.'
+          }
+        ],
+        items: [
+          { num: 11, answer: 'H' },
+          { num: 12, answer: 'D' },
+          { num: 13, answer: 'G' },
+          { num: 14, answer: 'F' },
+          { num: 15, answer: 'A' },
+          { num: 16, answer: 'B' }
+        ]
+      },
+      {
+        id: 'task-4',
+        number: 4,
+        section: 'Частина «ЧИТАННЯ» • Reading',
+        title: 'Task 4 — Nepal to Ban Solo Trekkers (17–22)',
+        instruction: 'Read the text below. Choose from (A–H) the one which best fits each space (17–22). There are two choices you do not need to use.',
+        kind: 'text-gaps-ah',
+        passageTitle: 'Nepal to Ban Solo Trekkers',
+        choices: {
+          A: 'that won\'t affect tourists\' arrivals',
+          B: 'and your surroundings',
+          C: 'as a requirement for travellers',
+          D: 'where independent travel is forbidden',
+          E: 'and international backpackers',
+          F: 'at least one government-approved guide',
+          G: 'that you hire a guide or porter',
+          H: 'as a safe destination for tourists'
+        },
+        paragraphs: [
+          'Trekking in the Himalayas is extremely popular. There\'s nothing quite like walking on your own with nothing but you <span class="gap-pill">17</span> to keep you company. However, things are about to change as Nepal plans to introduce a ban on solo trekking.',
+          'The Nepalese government plans to introduce a new law in September stating that all tourists trekking in the country must have <span class="gap-pill">18</span> Before, it was always suggested <span class="gap-pill">19</span> but it\'s never been compulsory for independent backpackers and travellers. The move by the Nepalese government comes about after a couple of recent attacks on hikers in the Himalayas.',
+          'Mohan Lamsal, general secretary of Trekking Agencies Association of Nepal (TAAN), said: "The decision will help promote Nepal in the other countries at a time when international media are questioning the safety of foreigners in Nepal."',
+          'The new requirement will cost backpackers and travellers $10 per day, which, TAAN Treasurer Anjan Thapa said, is "a very nominal amount <span class="gap-pill">20</span>',
+          'The situation is similar in neighbouring Bhutan, <span class="gap-pill">21</span> by the government and all travellers must book through a tour company. That country is looking to expand <span class="gap-pill">22</span> which adds another step into the trip planning process.'
+        ],
+        items: [
+          { num: 17, answer: 'B' },
+          { num: 18, answer: 'F' },
+          { num: 19, answer: 'G' },
+          { num: 20, answer: 'A' },
+          { num: 21, answer: 'D' },
+          { num: 22, answer: 'C' }
+        ]
+      },
+      {
+        id: 'task-5',
+        number: 5,
+        section: 'Частина «ВИКОРИСТАННЯ МОВИ» • Use of English',
+        title: 'Task 5 — True Friendship (23–27)',
+        instruction: 'Read the text below. For questions (23–27) choose the correct answer (A, B, C or D).',
+        kind: 'uoe-abcd',
+        passageTitle: 'True Friendship',
+        passageTemplate:
+          'My wife Olga is still in <span class="gap-pill">23</span> with the head girl of her high school, who lives in the Midlands and <span class="gap-pill">24</span> with us when in London. Another occasional house <span class="gap-pill">25</span> is a man I met while we were serving Queen and country as National Servicemen in the 1950s. A horse-racing fan, he persuaded me some years ago to share ownership of a thoroughbred racehorse. It was a sensationally poor <span class="gap-pill">26</span> but such are the bonds of friendship that we still see each other <span class="gap-pill">27</span> and without a feeling of anger. True friendship means taking the rough with the smooth.',
+        items: [
+          {
+            num: 23,
+            options: { A: 'hand', B: 'keep', C: 'reach', D: 'touch' },
+            answer: 'D'
+          },
+          {
+            num: 24,
+            options: { A: 'stands', B: 'shares', C: 'stays', D: 'spends' },
+            answer: 'C'
+          },
+          {
+            num: 25,
+            options: { A: 'guest', B: 'stranger', C: 'companion', D: 'citizen' },
+            answer: 'A'
+          },
+          {
+            num: 26,
+            options: { A: 'contribution', B: 'benefit', C: 'investment', D: 'profit' },
+            answer: 'C'
+          },
+          {
+            num: 27,
+            options: { A: 'hardly', B: 'regularly', C: 'recently', D: 'generally' },
+            answer: 'B'
+          }
+        ]
+      },
+      {
+        id: 'task-6',
+        number: 6,
+        section: 'Частина «ВИКОРИСТАННЯ МОВИ» • Use of English',
+        title: 'Task 6 — Moving Abroad (28–32)',
+        instruction: 'Read the text below. For questions (28–32) choose the correct answer (A, B, C or D).',
+        kind: 'uoe-abcd',
+        passageTitle: 'Moving Abroad',
+        passageTemplate:
+          'If the kids <span class="gap-pill">28</span> mum and dad are, too. That\'s why when it comes to moving abroad, families that do not live in their own country say a welcoming environment for their children is at the top of the list of must-haves. Moving abroad can be both exciting and scary for children, but it <span class="gap-pill">29</span> out by the unparalleled exposure to new cultures for the entire family, said Kate Berger, a psychologist in Amsterdam, <span class="gap-pill">30</span> specialises in expatriate children. Children living abroad develop skills that make them <span class="gap-pill">31</span> than their friends living at home. "These kids usually develop a skillset that makes them uniquely <span class="gap-pill">32</span> for leadership positions and they are often more open-minded than their peers", said Berger.',
+        items: [
+          {
+            num: 28,
+            options: { A: 'are happy', B: 'will be happy', C: 'were happy', D: 'happy' },
+            answer: 'A'
+          },
+          {
+            num: 29,
+            options: { A: 'is balancing', B: 'balances', C: 'is balanced', D: 'balanced' },
+            answer: 'C'
+          },
+          {
+            num: 30,
+            options: { A: 'which', B: 'where', C: 'what', D: 'who' },
+            answer: 'D'
+          },
+          {
+            num: 31,
+            options: { A: 'more adaptable', B: 'much adaptable', C: 'adaptable', D: 'the most adaptable' },
+            answer: 'A'
+          },
+          {
+            num: 32,
+            options: { A: 'qualifying', B: 'qualified', C: 'qualifier', D: 'qualification' },
+            answer: 'B'
+          }
+        ]
+      }
+    ];
+
+    // Стан відповідей користувача та прапорець перевірки
+    const userAnswers = {};
+    let isChecked = false;
+
+    function getKey(taskId, num) {
+      return `${taskId}__${num}`;
+    }
+
+    function getMaxPoints() {
+      return TASKS.reduce((sum, t) => sum + t.items.length, 0);
+    }
+
+    function getAnsweredCount() {
+      let c = 0;
+      TASKS.forEach((t) => {
+        t.items.forEach((it) => {
+          if (userAnswers[getKey(t.id, it.num)]) c += 1;
+        });
+      });
+      return c;
+    }
+
+    function updateCounter() {
+      const el = document.getElementById('answered-counter');
+      if (el) el.textContent = `${getAnsweredCount()} / ${getMaxPoints()}`;
+    }
+
+    function showBanner(msg, type = 'warning') {
+      const el = document.getElementById('status-banner');
+      if (!el) return;
+      const styles = {
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        info: 'bg-sky-50 border-sky-200 text-sky-900'
+      };
+      el.className = `rounded-2xl p-4 border text-sm font-medium ${styles[type] || styles.warning}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      const el = document.getElementById('status-banner');
+      if (el) {
+        el.classList.add('hidden');
+        el.textContent = '';
+      }
+    }
+
+    function buildSelectOptions(choicesObj, selectedVal) {
+      return Object.entries(choicesObj)
+        .map(([letter, text]) => {
+          const sel = selectedVal === letter ? 'selected' : '';
+          return `<option value="${escapeHtml(letter)}" ${sel}>${escapeHtml(letter)}. ${escapeHtml(text)}</option>`;
+        })
+        .join('');
+    }
+
+    function renderTaskBody(task) {
+      if (task.kind === 'ads-ah') {
+        const legend = `
+          <div class="mb-6 p-4 rounded-xl bg-violet-50/75 border border-violet-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-900 mb-2.5">Choices (A–H):</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs sm:text-sm text-stone-800">
+              ${Object.entries(task.choices)
+                .map(
+                  ([letter, desc]) => `
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-extrabold text-violet-800">${letter}.</span>
+                    <span>${escapeHtml(desc)}</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        const cards = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${task.ads
+              .map((ad) => {
+                const k = getKey(task.id, ad.num);
+                const val = userAnswers[k] || '';
+                return `
+                  <div id="item-${k}" class="rounded-xl border border-stone-200 bg-stone-50/75 p-4 flex flex-col justify-between gap-4 transition">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-violet-800 bg-violet-100 px-2.5 py-0.5 rounded-full">
+                          Text ${ad.num}
+                        </span>
+                        <span id="badge-${k}" class="text-xs font-extrabold hidden"></span>
+                      </div>
+                      <h3 class="text-sm font-bold text-stone-900 mb-1.5">${escapeHtml(ad.header)}</h3>
+                      <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${escapeHtml(ad.body)}</p>
+                    </div>
+                    <div>
+                      <label for="sel-${k}" class="block text-xs font-semibold text-stone-600 mb-1">Match (${ad.num}):</label>
+                      <select
+                        id="sel-${k}"
+                        data-key="${k}"
+                        class="control-select match-sel w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-stone-900"
+                      >
+                        <option value="">Choose A–H...</option>
+                        ${buildSelectOptions(task.choices, val)}
+                      </select>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${legend}${cards}`;
+      }
+
+      if (task.kind === 'mc-abcd') {
+        const passage = `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6 space-y-3.5">
+            <h3 class="text-lg font-bold text-stone-900">${escapeHtml(task.passageTitle)}</h3>
+            ${task.passageParagraphs.map((p) => `<p class="reading-prose text-stone-800">${p}</p>`).join('')}
+          </div>
+        `;
+
+        const questions = `
+          <div class="space-y-4">
+            ${task.items
+              .map((it) => {
+                const k = getKey(task.id, it.num);
+                const val = userAnswers[k] || '';
+                return `
+                  <div id="item-${k}" class="rounded-xl border border-stone-200 bg-stone-50/75 p-4 transition">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <p class="text-sm sm:text-base font-semibold text-stone-900">
+                        <span class="font-extrabold text-violet-800 mr-1.5">${it.num}.</span>
+                        ${escapeHtml(it.question)}
+                      </p>
+                      <span id="badge-${k}" class="text-xs font-extrabold hidden shrink-0"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${Object.entries(it.options)
+                        .map(([letter, optText]) => {
+                          const active = val === letter;
+                          return `
+                            <button
+                              type="button"
+                              data-key="${k}"
+                              data-val="${letter}"
+                              class="opt-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition ${
+                                active
+                                  ? 'bg-violet-700 text-white border-violet-700 shadow-2xs'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-violet-400 hover:bg-violet-50/50'
+                              }"
+                            >
+                              <span class="font-bold">${letter}.</span>
+                              <span>${escapeHtml(optText)}</span>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${passage}${questions}`;
+      }
+
+      if (task.kind === 'plants-match') {
+        const legend = `
+          <div class="mb-6 p-4 rounded-xl bg-violet-50/75 border border-violet-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-900 mb-2.5">Choices (A–H):</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs sm:text-sm text-stone-800">
+              ${Object.entries(task.choices)
+                .map(
+                  ([letter, desc]) => `
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-extrabold text-violet-800">${letter}.</span>
+                    <span>${escapeHtml(desc)}</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        const plantsList = `
+          <div class="space-y-4">
+            ${task.plants
+              .map((pl) => {
+                const k = getKey(task.id, pl.num);
+                const val = userAnswers[k] || '';
+                return `
+                  <div id="item-${k}" class="rounded-xl border border-stone-200 bg-[#FDFCFA] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4 transition">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 mb-1.5">
+                        <span class="gap-pill">${pl.num}</span>
+                        <h3 class="text-base font-bold text-stone-900">${escapeHtml(pl.name)}</h3>
+                        <span id="badge-${k}" class="text-xs font-extrabold hidden"></span>
+                      </div>
+                      <p class="reading-prose text-stone-800">${escapeHtml(pl.text)}</p>
+                    </div>
+                    <div class="lg:w-64 shrink-0">
+                      <label for="sel-${k}" class="block text-xs font-semibold text-stone-600 mb-1">Match (${pl.num}):</label>
+                      <select
+                        id="sel-${k}"
+                        data-key="${k}"
+                        class="control-select match-sel w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-stone-900"
+                      >
+                        <option value="">Choose A–H...</option>
+                        ${buildSelectOptions(task.choices, val)}
+                      </select>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${legend}${plantsList}`;
+      }
+
+      if (task.kind === 'text-gaps-ah') {
+        const legend = `
+          <div class="mb-6 p-4 rounded-xl bg-violet-50/75 border border-violet-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-900 mb-2.5">Choices (A–H):</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-800">
+              ${Object.entries(task.choices)
+                .map(
+                  ([letter, desc]) => `
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-extrabold text-violet-800 shrink-0">${letter}.</span>
+                    <span>${escapeHtml(desc)}</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        const passage = `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6 space-y-3.5">
+            <h3 class="text-lg font-bold text-stone-900">${escapeHtml(task.passageTitle)}</h3>
+            ${task.paragraphs.map((p) => `<p class="reading-prose text-stone-800">${p}</p>`).join('')}
+          </div>
+        `;
+
+        const gapsGrid = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${task.items
+              .map((it) => {
+                const k = getKey(task.id, it.num);
+                const val = userAnswers[k] || '';
+                return `
+                  <div id="item-${k}" class="rounded-xl border border-stone-200 bg-stone-50/75 p-3.5 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <label for="sel-${k}" class="text-xs font-extrabold text-violet-800">Gap ${it.num}</label>
+                      <span id="badge-${k}" class="text-xs font-extrabold hidden"></span>
+                    </div>
+                    <select
+                      id="sel-${k}"
+                      data-key="${k}"
+                      class="control-select match-sel w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-stone-900"
+                    >
+                      <option value="">Choose A–H...</option>
+                      ${buildSelectOptions(task.choices, val)}
+                    </select>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${legend}${passage}${gapsGrid}`;
+      }
+
+      if (task.kind === 'uoe-abcd') {
+        const passage = `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6">
+            <h3 class="text-lg font-bold text-stone-900 mb-2">${escapeHtml(task.passageTitle)}</h3>
+            <p class="reading-prose text-stone-800">${task.passageTemplate}</p>
+          </div>
+        `;
+
+        const questions = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            ${task.items
+              .map((it) => {
+                const k = getKey(task.id, it.num);
+                const val = userAnswers[k] || '';
+                return `
+                  <div id="item-${k}" class="rounded-xl border border-stone-200 bg-stone-50/75 p-3.5 transition">
+                    <div class="flex items-center justify-between gap-1 mb-2.5">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-violet-800">Gap ${it.num}</span>
+                      <span id="badge-${k}" class="text-xs font-extrabold hidden"></span>
+                    </div>
+                    <div class="space-y-1.5">
+                      ${Object.entries(it.options)
+                        .map(([letter, word]) => {
+                          const active = val === letter;
+                          return `
+                            <button
+                              type="button"
+                              data-key="${k}"
+                              data-val="${letter}"
+                              class="opt-btn w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition ${
+                                active
+                                  ? 'bg-violet-700 text-white border-violet-700 shadow-2xs'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-violet-400 hover:bg-violet-50/50'
+                              }"
+                            >
+                              <span class="font-bold">${letter}.</span>
+                              <span>${escapeHtml(word)}</span>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${passage}${questions}`;
+      }
+
+      return '';
+    }
+
+    function renderAllTasks() {
+      const container = document.getElementById('tasks-container');
+      if (!container) return;
+
+      container.innerHTML = TASKS.map(
+        (t) => `
+          <article id="${t.id}" class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-violet-800">${escapeHtml(t.section)}</span>
+                <h2 class="text-xl font-bold text-stone-900">${escapeHtml(t.title)}</h2>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-stone-700">
+                ${t.items.length} балів
+              </span>
+            </div>
+            <p class="text-sm text-stone-600 mb-5">${escapeHtml(t.instruction)}</p>
+            ${renderTaskBody(t)}
+          </article>
+        `
+      ).join('');
+
+      bindTaskEvents();
+      updateCounter();
+    }
+
+    function bindTaskEvents() {
+      document.querySelectorAll('.match-sel').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          if (isChecked) return;
+          const k = sel.getAttribute('data-key');
+          userAnswers[k] = sel.value;
+          hideBanner();
+          updateCounter();
+        });
+      });
+
+      document.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isChecked) return;
+          const k = btn.getAttribute('data-key');
+          const v = btn.getAttribute('data-val');
+          userAnswers[k] = v;
+
+          document.querySelectorAll(`.opt-btn[data-key="${k}"]`).forEach((sib) => {
+            const sibVal = sib.getAttribute('data-val');
+            const active = sibVal === v;
+            sib.className = `${
+              sib.className.includes('w-full')
+                ? 'opt-btn w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition'
+                : 'opt-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition'
+            } ${
+              active
+                ? 'bg-violet-700 text-white border-violet-700 shadow-2xs'
+                : 'bg-white text-stone-800 border-stone-200 hover:border-violet-400 hover:bg-violet-50/50'
+            }`;
+          });
+
+          hideBanner();
+          updateCounter();
+        });
+      });
+    }
+
+    function evaluateWork() {
+      try {
+        const totalMax = getMaxPoints();
+        const unanswered = totalMax - getAnsweredCount();
+
+        if (unanswered > 0) {
+          showBanner(
+            `Заповнено не всі пункти (залишилось незаповнених: ${unanswered} із ${totalMax}). Нижче показано поточний результат за виконані завдання.`,
+            'warning'
+          );
+        } else {
+          hideBanner();
+        }
+
+        isChecked = true;
+        let grandTotal = 0;
+        const breakdown = [];
+
+        TASKS.forEach((task) => {
+          let taskScore = 0;
+          const taskMax = task.items.length;
+
+          task.items.forEach((it) => {
+            const k = getKey(task.id, it.num);
+            const chosen = userAnswers[k] || '';
+            const correct = chosen !== '' && norm(chosen) === norm(it.answer);
+            if (correct) taskScore += 1;
+
+            const box = document.getElementById(`item-${k}`);
+            const badge = document.getElementById(`badge-${k}`);
+            const sel = document.getElementById(`sel-${k}`);
+
+            if (sel) {
+              sel.disabled = true;
+              sel.classList.remove('border-stone-300', 'bg-white');
+              sel.classList.add(
+                correct ? 'border-emerald-600' : 'border-rose-500',
+                correct ? 'bg-emerald-50' : 'bg-rose-50',
+                correct ? 'text-emerald-950' : 'text-rose-950'
+              );
+            }
+
+            document.querySelectorAll(`.opt-btn[data-key="${k}"]`).forEach((btn) => {
+              btn.disabled = true;
+              btn.classList.remove('cursor-pointer', 'hover:border-violet-400', 'hover:bg-violet-50/50');
+              const btnVal = btn.getAttribute('data-val');
+              if (btnVal === chosen) {
+                btn.classList.remove('bg-violet-700', 'border-violet-700', 'text-white');
+                btn.classList.add(
+                  correct ? 'bg-emerald-600' : 'bg-rose-600',
+                  correct ? 'border-emerald-600' : 'border-rose-600',
+                  'text-white'
+                );
+              }
+            });
+
+            if (box) {
+              box.classList.remove('bg-stone-50/75', 'bg-[#FDFCFA]', 'border-stone-200');
+              box.classList.add(
+                correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                correct ? 'border-emerald-300' : 'border-rose-300'
+              );
+            }
+
+            if (badge) {
+              badge.classList.remove('hidden');
+              badge.className = `text-xs font-extrabold ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+              badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+            }
+          });
+
+          grandTotal += taskScore;
+          const pct = taskMax > 0 ? Math.round((taskScore / taskMax) * 100) : 0;
+          breakdown.push({
+            number: task.number,
+            title: `Task ${task.number}`,
+            fullTitle: task.title,
+            score: taskScore,
+            max: taskMax,
+            percent: pct
+          });
+        });
+
+        const totalPct = totalMax > 0 ? Math.round((grandTotal / totalMax) * 100) : 0;
+
+        const scoreEl = document.getElementById('total-score-text');
+        const percentEl = document.getElementById('total-percent-text');
+        const msgEl = document.getElementById('results-message');
+        const gridEl = document.getElementById('breakdown-grid');
+        const sectionEl = document.getElementById('results-section');
+
+        if (scoreEl) scoreEl.textContent = `${grandTotal} / ${totalMax}`;
+        if (percentEl) percentEl.textContent = `${totalPct}%`;
+
+        if (msgEl) {
+          if (totalPct >= 85) {
+            msgEl.textContent = 'Чудовий результат! Ви впевнено виконуєте завдання з читання та використання мови формату НМТ.';
+          } else if (totalPct >= 65) {
+            msgEl.textContent = 'Гарний результат! Перегляньте розбивку по кожному завданню, щоб побачити деталі виконання.';
+          } else if (totalPct >= 45) {
+            msgEl.textContent = 'Непоганий результат — натисніть «Скинути / Спробувати ще раз», щоб потренуватися повторно.';
+          } else {
+            msgEl.textContent = 'Варто ще раз уважно прочитати тексти та правила і спробувати виконати завдання знову.';
+          }
+        }
+
+        if (gridEl) {
+          gridEl.innerHTML = breakdown
+            .map(
+              (b) => `
+              <div class="rounded-xl border border-stone-200 bg-stone-50/80 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-violet-800">${escapeHtml(b.title)}</div>
+                  <div class="text-sm font-bold text-stone-900 mt-0.5">${escapeHtml(b.fullTitle)}</div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between text-sm font-extrabold text-stone-900 mb-1.5">
+                    <span>${b.score} / ${b.max}</span>
+                    <span class="text-xs font-bold text-violet-800">${b.percent}%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+                    <div
+                      class="h-full rounded-full transition-all duration-500 ${
+                        b.percent >= 75 ? 'bg-emerald-600' : b.percent >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+                      }"
+                      style="width: ${b.percent}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        if (sectionEl) {
+          sectionEl.classList.remove('hidden');
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch (err) {
+        console.error(err);
+        showBanner('Виникла помилка під час перевірки. Спробуйте оновити сторінку.', 'warning');
+      }
+    }
+
+    function resetWork() {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      isChecked = false;
+      hideBanner();
+
+      const sectionEl = document.getElementById('results-section');
+      if (sectionEl) sectionEl.classList.add('hidden');
+
+      renderAllTasks();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllTasks();
+
+      const checkBtn = document.getElementById('check-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      if (checkBtn) checkBtn.addEventListener('click', evaluateWork);
+      if (resetBtn) resetBtn.addEventListener('click', resetWork);
+    });
+  </script>
+</body>
+</html>
