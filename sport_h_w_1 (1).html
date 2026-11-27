@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport h-w 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f7;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.65;
+    }
+
+    .blank-input {
+      display: inline-block;
+      min-width: 7.5rem;
+      max-width: 100%;
+      padding: 0.2rem 0.6rem;
+      margin: 0 0.15rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.5rem;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .word-chip {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    .word-chip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .pill-option input:checked + span {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .pill-option.graded-correct input:checked + span,
+    .pill-option.graded-correct span {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .pill-option.graded-wrong input:checked + span {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+      text-decoration: line-through;
+    }
+
+    .choice-btn.selected {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .choice-btn.graded-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+      font-weight: 700;
+    }
+
+    .choice-btn.graded-wrong {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+    }
+
+    .correction-tag {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20">
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-sm">
+            🏆
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Sport h-w 1
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Інтерактивне домашнє завдання з англійської мови • Максимум: <strong class="text-slate-700">54 бали</strong>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="live-progress-badge" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200">
+          Заповнено: <span id="filled-count">0</span> / 54
+        </div>
+        <button
+          type="button"
+          id="top-check-btn"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-10">
+    <!-- =========================================================
+         TASK 1: FIFA World Cup Trophy (19 points total; 1 given, 18 interactive)
+    ========================================================== -->
+    <section aria-labelledby="task1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md mb-1.5">
+            Завдання 1
+          </span>
+          <h2 id="task1-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Complete the text with the missing words (FIFA World Cup Trophy)
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Впишіть пропущені слова у текст або натисніть на слово з банку слів, щоб підставити його в активне поле.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          19 балів
+        </span>
+      </div>
+
+      <!-- Word Bank for Task 1 -->
+      <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+          Word bank
+        </div>
+        <div id="task1-wordbank" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Task 1 Text Body -->
+      <div class="mt-6 space-y-4 text-slate-800 text-base">
+        <p>
+          1. The modern FIFA World Cup trophy was
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 mx-0.5">
+            designed
+          </span>
+          by Silvio Gazzaniga, an Italian goldsmith and
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">2.</strong>
+            <input type="text" data-ex="task1" data-q="2" class="blank-input w-32" placeholder="word..." aria-label="Gap 2" />
+            <span class="correction-slot"></span>
+          </span>.
+          Weighing 6 kg, the award was created after Brazil won the tournament three
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">3.</strong>
+            <input type="text" data-ex="task1" data-q="3" class="blank-input w-28" placeholder="word..." aria-label="Gap 3" />
+            <span class="correction-slot"></span>
+          </span>
+          and earned the right to
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">4.</strong>
+            <input type="text" data-ex="task1" data-q="4" class="blank-input w-28" placeholder="word..." aria-label="Gap 4" />
+            <span class="correction-slot"></span>
+          </span>
+          the Jules Rimet cup in 1970. The trophy stands 36 centimetres
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">5.</strong>
+            <input type="text" data-ex="task1" data-q="5" class="blank-input w-28" placeholder="word..." aria-label="Gap 5" />
+            <span class="correction-slot"></span>
+          </span>
+          and is cast in 18-carat gold. Its design—two human
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">6.</strong>
+            <input type="text" data-ex="task1" data-q="6" class="blank-input w-32" placeholder="word..." aria-label="Gap 6" />
+            <span class="correction-slot"></span>
+          </span>
+          triumphantly lifting Planet Earth—captures football’s global, unifying
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">7.</strong>
+            <input type="text" data-ex="task1" data-q="7" class="blank-input w-32" placeholder="word..." aria-label="Gap 7" />
+            <span class="correction-slot"></span>
+          </span>.
+        </p>
+
+        <p>
+          World football’s governing
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">8.</strong>
+            <input type="text" data-ex="task1" data-q="8" class="blank-input w-28" placeholder="word..." aria-label="Gap 8" />
+            <span class="correction-slot"></span>
+          </span>,
+          FIFA, received 53
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">9.</strong>
+            <input type="text" data-ex="task1" data-q="9" class="blank-input w-32" placeholder="word..." aria-label="Gap 9" />
+            <span class="correction-slot"></span>
+          </span>
+          for a new trophy before opting for Gazzaniga’s design in 1971. “The
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">10.</strong>
+            <input type="text" data-ex="task1" data-q="10" class="blank-input w-28" placeholder="word..." aria-label="Gap 10" />
+            <span class="correction-slot"></span>
+          </span>
+          understood right away that it was a very
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">11.</strong>
+            <input type="text" data-ex="task1" data-q="11" class="blank-input w-36" placeholder="word..." aria-label="Gap 11" />
+            <span class="correction-slot"></span>
+          </span>
+          cup, and it was easy to lift,” Gazzaniga’s son Giorgio
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">12.</strong>
+            <input type="text" data-ex="task1" data-q="12" class="blank-input w-28" placeholder="word..." aria-label="Gap 12" />
+            <span class="correction-slot"></span>
+          </span>.
+        </p>
+
+        <p>
+          Unlike its predecessor, the modern World Cup trophy is never awarded
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">13.</strong>
+            <input type="text" data-ex="task1" data-q="13" class="blank-input w-36" placeholder="word..." aria-label="Gap 13" />
+            <span class="correction-slot"></span>
+          </span>
+          to any nation.
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">14.</strong>
+            <input type="text" data-ex="task1" data-q="14" class="blank-input w-32" placeholder="word..." aria-label="Gap 14" />
+            <span class="correction-slot"></span>
+          </span>
+          get their hands on the
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">15.</strong>
+            <input type="text" data-ex="task1" data-q="15" class="blank-input w-32" placeholder="word..." aria-label="Gap 15" />
+            <span class="correction-slot"></span>
+          </span>
+          during the post-match award ceremony before being presented with a gold-plated
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">16.</strong>
+            <input type="text" data-ex="task1" data-q="16" class="blank-input w-32" placeholder="word..." aria-label="Gap 16" />
+            <span class="correction-slot"></span>
+          </span>
+          to keep.
+        </p>
+
+        <p>
+          One notable replica was
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">17.</strong>
+            <input type="text" data-ex="task1" data-q="17" class="blank-input w-28" placeholder="word..." aria-label="Gap 17" />
+            <span class="correction-slot"></span>
+          </span>
+          to Nelson Mandela ahead of the 2010 World Cup in South Africa—the only time an individual has ever received an official
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">18.</strong>
+            <input type="text" data-ex="task1" data-q="18" class="blank-input w-32" placeholder="word..." aria-label="Gap 18" />
+            <span class="correction-slot"></span>
+          </span>.
+          Even touching the original is a rare
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-blue-700">19.</strong>
+            <input type="text" data-ex="task1" data-q="19" class="blank-input w-32" placeholder="word..." aria-label="Gap 19" />
+            <span class="correction-slot"></span>
+          </span>
+          reserved for very few people, including heads of state, tournament winners, and FIFA officials.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WORKSHEET 2: Sports Vocabulary, Phrasal Verbs & Word Formation
+    ========================================================== -->
+    <div class="space-y-6">
+      <div class="px-1">
+        <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Worksheet 2</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">
+          Sports Vocabulary, Phrasal Verbs &amp; Word Formation
+        </h2>
+      </div>
+
+      <!-- Exercise 1 (5 points: 1 given + 4 interactive = 5 pts) -->
+      <section aria-labelledby="w2-ex1-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1">
+              Worksheet 2 • Exercise 1
+            </span>
+            <h3 id="w2-ex1-heading" class="text-lg font-bold text-slate-900">
+              Complete the text with the words from the box
+            </h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+            5 балів
+          </span>
+        </div>
+
+        <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            Word bank
+          </div>
+          <div id="w2ex1-wordbank" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <p class="mt-5 text-slate-800 text-base">
+          1. It was the day of the final! Last year’s winning
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 mx-0.5">
+            team
+          </span>
+          were hungry for another victory, but so were their
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-indigo-700">2.</strong>
+            <input type="text" data-ex="w2ex1" data-q="2" class="blank-input w-32" placeholder="word..." aria-label="Ex 1 Gap 2" />
+            <span class="correction-slot"></span>
+          </span>.
+          Having performed remarkably well throughout the season, they entered the match as clear
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-indigo-700">3.</strong>
+            <input type="text" data-ex="w2ex1" data-q="3" class="blank-input w-32" placeholder="word..." aria-label="Ex 1 Gap 3" />
+            <span class="correction-slot"></span>
+          </span>
+          to win. Both sides walked onto the field while their
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-indigo-700">4.</strong>
+            <input type="text" data-ex="w2ex1" data-q="4" class="blank-input w-32" placeholder="word..." aria-label="Ex 1 Gap 4" />
+            <span class="correction-slot"></span>
+          </span>
+          shouted last-minute tactical directions from the sidelines. After the captains shook hands in the middle of the pitch, the
+          <span class="inline-flex items-center flex-wrap">
+            <strong class="mr-1 text-indigo-700">5.</strong>
+            <input type="text" data-ex="w2ex1" data-q="5" class="blank-input w-32" placeholder="word..." aria-label="Ex 1 Gap 5" />
+            <span class="correction-slot"></span>
+          </span>
+          blew the whistle and the game was underway!
+        </p>
+      </section>
+
+      <!-- Exercise 2 (6 points) -->
+      <section aria-labelledby="w2-ex2-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1">
+              Worksheet 2 • Exercise 2
+            </span>
+            <h3 id="w2-ex2-heading" class="text-lg font-bold text-slate-900">
+              Choose the correct phrasal verb in each sentence
+            </h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+            6 балів
+          </span>
+        </div>
+
+        <div id="w2-ex2-list" class="mt-5 space-y-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Exercise 3 (6 points) -->
+      <section aria-labelledby="w2-ex3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1">
+              Worksheet 2 • Exercise 3
+            </span>
+            <h3 id="w2-ex3-heading" class="text-lg font-bold text-slate-900">
+              Complete each gap with the correct form of the word in brackets
+            </h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+            6 балів
+          </span>
+        </div>
+
+        <div id="w2-ex3-list" class="mt-5 space-y-4 text-slate-800">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Exercise 4 (8 points) -->
+      <section aria-labelledby="w2-ex4-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md mb-1">
+              Worksheet 2 • Exercise 4
+            </span>
+            <h3 id="w2-ex4-heading" class="text-lg font-bold text-slate-900">
+              Complete the sentences with the correct form of go, do, or play
+            </h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+            8 балів
+          </span>
+        </div>
+
+        <div id="w2-ex4-list" class="mt-5 space-y-4 text-slate-800">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         WORKSHEET 3: Origins of Modern Sports (Reading & Comprehension - 10 points)
+    ========================================================== -->
+    <section aria-labelledby="w3-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1">
+            Worksheet 3 • Reading &amp; Comprehension
+          </span>
+          <h2 id="w3-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+            Origins of Modern Sports
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Прочитайте тексти A, B та C і визначте, який вид спорту відповідає кожному твердженню (1–10).
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+          10 балів
+        </span>
+      </div>
+
+      <!-- Reading Summary Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
+          <div class="inline-block px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-bold mb-2">
+            Text A
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Rugby (A public school product)</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            This form of football originated in nineteenth-century England and took its name from Rugby School, where it was reputedly invented. Although early versions of football allowed players to catch as well as kick the ball, running with it in hand was largely prohibited. According to a well-known 1823 legend, a student named William Webb Ellis picked up the ball during a match and ran toward the opposing goal line—an infraction that inspired a distinct version of the game later known as Rugby Football, separate from Association Football (soccer).
+          </p>
+        </article>
+
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
+          <div class="inline-block px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-bold mb-2">
+            Text B
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Basketball (A Canadian invention)</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            In 1891, Canadian physical education instructor James Naismith was asked at the YMCA training school in Springfield, Massachusetts, to create an indoor winter sport to keep students active and entertained. Loosely inspired by a childhood game called Duck on a Rock, he published the rules of basketball in January 1892, using peach baskets mounted on gym walls. Despite Naismith’s initial doubts, the sport spread rapidly across YMCA gyms, though it was briefly banned from some facilities for being too rough before iron hoops and open-ended nets were introduced.
+          </p>
+        </article>
+
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
+          <div class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold mb-2">
+            Text C
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-2">Baseball (An all-American sport)</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            In 1905, sportswriter Henry Chadwick suggested that baseball had evolved from the English game of rounders. Rejecting any foreign origin, sports executive Albert Spalding formed the Mills Commission to investigate the game’s roots. Based on a letter from mining engineer Abner Graves, the commission officially declared that US army officer Abner Doubleday had invented baseball in Cooperstown in 1839—a claim later questioned by historians.
+          </p>
+        </article>
+      </div>
+
+      <!-- Comprehension Task Questions -->
+      <div class="pt-2">
+        <h3 class="text-base font-bold text-slate-900 mb-3">
+          Comprehension Task: Which sport (A — Rugby, B — Basketball, or C — Baseball)...
+        </h3>
+        <div id="w3-comp-list" class="space-y-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUBMIT & RESET CONTROLS
+    ========================================================== -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900">Готові перевірити роботу?</p>
+        <p class="text-sm text-slate-500">
+          Після натискання кнопки ви побачите загальний бал, відсоток виконання та детальну розбивку по кожній вправі.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          id="reset-btn"
+          class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          type="button"
+          id="check-btn"
+          class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          Перевірити та підрахувати бали
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         RESULTS & BREAKDOWN PANEL (Hidden until graded)
+    ========================================================== -->
+    <section id="results-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600/20 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-2">
+            Результати перевірки
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Підсумок роботи «Sport h-w 1»</h2>
+          <p id="result-comment" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="px-5 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+            <div class="text-xs font-semibold uppercase text-blue-700">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">0 / 54</div>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold uppercase text-emerald-700">Відсоток</div>
+            <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-slate-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. ANSWER KEY & EXERCISE DATA (Total = 19 + 5 + 6 + 6 + 8 + 10 = 54 pts)
+      // =========================================================================
+      const TASK1_WORD_BANK = [
+        'tall', 'replica', 'privilege', 'designed', 'permanently',
+        'champions', 'sculptor', 'original', 'keep', 'spirit',
+        'gifted', 'figures', 'proposals', 'jury', 'version',
+        'times', 'photogenic', 'body', 'said'
+      ];
+
+      // Item 1 is already given in the text ("designed" = 1 pt earned automatically).
+      // Items 2..19 are interactive inputs (18 interactive items + 1 pre-filled = 19 pts).
+      const TASK1_ANSWERS = {
+        2: ['sculptor'],
+        3: ['times'],
+        4: ['keep'],
+        5: ['tall'],
+        6: ['figures'],
+        7: ['spirit'],
+        8: ['body'],
+        9: ['proposals'],
+        10: ['jury'],
+        11: ['photogenic'],
+        12: ['said'],
+        13: ['permanently'],
+        14: ['champions'],
+        15: ['original'],
+        16: ['version'],
+        17: ['gifted'],
+        18: ['replica'],
+        19: ['privilege']
+      };
+
+      const W2_EX1_WORD_BANK = ['coaches', 'favourites', 'opponents', 'referee', 'team'];
+
+      // Item 1 ("team") is pre-filled (1 pt). Items 2..5 are interactive (4 pts). Total = 5 pts.
+      const W2_EX1_ANSWERS = {
+        2: ['opponents'],
+        3: ['favourites', 'favorites'],
+        4: ['coaches'],
+        5: ['referee']
+      };
+
+      // Worksheet 2, Exercise 2 (6 points)
+      const W2_EX2_ITEMS = [
+        {
+          id: 1,
+          before: 'Our girls are trailing by two points, yet there is still enough time to ',
+          after: ' in the second half.',
+          options: ['drop out', 'catch up'],
+          answer: 'catch up'
+        },
+        {
+          id: 2,
+          before: 'We felt slightly nervous about ',
+          after: ' last year’s champions in the opening match.',
+          options: ['taking on', 'giving up'],
+          answer: 'taking on'
+        },
+        {
+          id: 3,
+          before: 'As soon as Jerry and I started playing volleyball, the entire group ',
+          after: '.',
+          options: ['caught up', 'joined in'],
+          answer: 'joined in'
+        },
+        {
+          id: 4,
+          before: 'Unfortunately, Eva came down with the flu and had to ',
+          after: ' of the competition at the last moment.',
+          options: ['put off', 'drop out'],
+          answer: 'drop out'
+        },
+        {
+          id: 5,
+          before: 'You must keep one rule in mind while training: never ',
+          after: '.',
+          options: ['give up', 'catch up'],
+          answer: 'give up'
+        },
+        {
+          id: 6,
+          before: 'Don’t ',
+          after: ' seeing a doctor about that swollen ankle—it might be fractured.',
+          options: ['take on', 'put off'],
+          answer: 'put off'
+        }
+      ];
+
+      // Worksheet 2, Exercise 3 (6 points)
+      const W2_EX3_ITEMS = [
+        {
+          id: 1,
+          before: 'Last week’s ',
+          promptWord: 'lost',
+          after: ' came as a huge shock to everyone, as we had expected to win comfortably.',
+          accepted: ['loss']
+        },
+        {
+          id: 2,
+          before: 'Howard’s ',
+          promptWord: 'perform',
+          after: ' at yesterday’s match was superb and helped us secure a five-point victory.',
+          accepted: ['performance']
+        },
+        {
+          id: 3,
+          before: 'Fortunately for our squad, the star player’s ',
+          promptWord: 'injure',
+          after: ' is not serious, so he will only miss a couple of fixtures.',
+          accepted: ['injury']
+        },
+        {
+          id: 4,
+          before: 'The Jackson brothers are fiercely ',
+          promptWord: 'compete',
+          after: ' both on and off the playing field.',
+          accepted: ['competitive']
+        },
+        {
+          id: 5,
+          before: 'There is no evening practice tonight—save your ',
+          promptWord: 'strong',
+          after: ' for tomorrow’s decisive game.',
+          accepted: ['strength']
+        },
+        {
+          id: 6,
+          before: 'Hosting the regional youth basketball tournament required considerable ',
+          promptWord: 'prepare',
+          after: ' from both students and staff.',
+          accepted: ['preparation']
+        }
+      ];
+
+      // Worksheet 2, Exercise 4 (8 points)
+      const W2_EX4_ITEMS = [
+        {
+          id: 1,
+          before: 'Hey, do you want to ',
+          after: ' skateboarding this weekend?',
+          accepted: ['go']
+        },
+        {
+          id: 2,
+          before: 'I used to ',
+          after: ' karate when I was younger, and I genuinely enjoyed it.',
+          accepted: ['do']
+        },
+        {
+          id: 3,
+          before: 'Has Mary ',
+          after: ' horse-riding again? She seems to love spending time at the stables!',
+          accepted: ['gone']
+        },
+        {
+          id: 4,
+          before: 'Why don’t we ',
+          after: ' squash after lunch?',
+          accepted: ['play']
+        },
+        {
+          id: 5,
+          before: 'Last summer, my friends and I ',
+          after: ' windsurfing every chance we got.',
+          accepted: ['went']
+        },
+        {
+          id: 6,
+          before: 'I think Jeff ',
+          after: ' skiing in the mountains with his family next weekend.',
+          accepted: ['is going', "'s going", '’s going']
+        },
+        {
+          id: 7,
+          before: 'You ',
+          after: ' water polo, don’t you? I would love to learn—could you teach me?',
+          accepted: ['play']
+        },
+        {
+          id: 8,
+          before: 'It certainly helps to have long legs if you want to ',
+          after: ' the high jump.',
+          accepted: ['do']
+        }
+      ];
+
+      // Worksheet 3 Comprehension Task (10 points)
+      const W3_COMP_ITEMS = [
+        { id: 1, text: 'was invented to keep young people entertained?', answer: 'B' },
+        { id: 2, text: 'might have been based on an English game?', answer: 'C' },
+        { id: 3, text: 'had a special group of experts set up to uncover its origins?', answer: 'C' },
+        { id: 4, text: 'is supposed to have resulted from one player breaking the rules?', answer: 'A' },
+        { id: 5, text: 'was later prohibited by the organisation where it was invented?', answer: 'B' },
+        { id: 6, text: 'was not intended to be played outside?', answer: 'B' },
+        { id: 7, text: 'was officially declared to have been invented by a member of the armed forces?', answer: 'C' },
+        { id: 8, text: 'was named after the place where it was reputedly first played?', answer: 'A' },
+        { id: 9, text: 'was far more successful than its inventor expected?', answer: 'B' },
+        { id: 10, text: 'was almost certainly first played in England?', answer: 'A' }
+      ];
+
+      // Track last focused text input so word bank clicks insert smoothly
+      let lastFocusedInput = null;
+
+      function normalize(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[’']/g, "'")
+          .replace(/\s+/g, ' ');
+      }
+
+      // =========================================================================
+      // 2. RENDER INTERACTIVE ELEMENTS
+      // =========================================================================
+      function renderWordBank(containerId, words, exName) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        words.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.dataset.word = word;
+          btn.className = 'word-chip px-3 py-1 rounded-lg bg-white border border-slate-300 text-sm font-medium text-slate-800 shadow-2xs cursor-pointer';
+          btn.addEventListener('click', () => {
+            // Find target input in the same exercise
+            let target = null;
+            if (
+              lastFocusedInput &&
+              lastFocusedInput.dataset.ex === exName &&
+              !lastFocusedInput.disabled
+            ) {
+              target = lastFocusedInput;
+            } else {
+              const inputs = Array.from(document.querySelectorAll(`input[data-ex="${exName}"]`));
+              target = inputs.find((inp) => !inp.value.trim()) || inputs[0];
+            }
+            if (target) {
+              target.value = word;
+              target.focus();
+              lastFocusedInput = target;
+              updateFilledCount();
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderW2Ex2() {
+        const list = document.getElementById('w2-ex2-list');
+        list.innerHTML = '';
+        W2_EX2_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col gap-2.5';
+
+          const sentence = document.createElement('div');
+          sentence.className = 'text-slate-800 text-base';
+          sentence.innerHTML = `<strong class="text-indigo-700 mr-1.5">${item.id}.</strong>${item.before}<span class="font-semibold text-slate-400">[ ... ]</span>${item.after}<span class="correction-slot"></span>`;
+
+          const pillsWrap = document.createElement('div');
+          pillsWrap.className = 'flex flex-wrap items-center gap-2.5 pl-4';
+
+          item.options.forEach((opt) => {
+            const label = document.createElement('label');
+            label.className = 'pill-option cursor-pointer select-none';
+            label.dataset.q = item.id;
+            label.dataset.opt = opt;
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `w2ex2_q${item.id}`;
+            radio.value = opt;
+            radio.className = 'sr-only';
+            radio.addEventListener('change', updateFilledCount);
+
+            const pill = document.createElement('span');
+            pill.className = 'inline-block px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:border-indigo-400 transition';
+            pill.textContent = opt;
+
+            label.appendChild(radio);
+            label.appendChild(pill);
+            pillsWrap.appendChild(label);
+          });
+
+          row.appendChild(sentence);
+          row.appendChild(pillsWrap);
+          list.appendChild(row);
+        });
+      }
+
+      function renderW2Ex3() {
+        const list = document.getElementById('w2-ex3-list');
+        list.innerHTML = '';
+        W2_EX3_ITEMS.forEach((item) => {
+          const div = document.createElement('p');
+          div.className = 'text-base leading-relaxed';
+          div.innerHTML = `
+            <strong class="text-indigo-700 mr-1">${item.id}.</strong>
+            ${item.before}
+            <input type="text" data-ex="w2ex3" data-q="${item.id}" class="blank-input w-36" placeholder="form..." aria-label="Ex 3 item ${item.id}" />
+            <span class="text-sm font-semibold text-slate-500 mx-0.5">(${item.promptWord})</span>
+            ${item.after}
+            <span class="correction-slot"></span>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      function renderW2Ex4() {
+        const list = document.getElementById('w2-ex4-list');
+        list.innerHTML = '';
+        W2_EX4_ITEMS.forEach((item) => {
+          const div = document.createElement('p');
+          div.className = 'text-base leading-relaxed';
+          div.innerHTML = `
+            <strong class="text-indigo-700 mr-1">${item.id}.</strong>
+            ${item.before}
+            <input type="text" data-ex="w2ex4" data-q="${item.id}" class="blank-input w-36" placeholder="go / do / play..." aria-label="Ex 4 item ${item.id}" />
+            ${item.after}
+            <span class="correction-slot"></span>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      function renderW3Comprehension() {
+        const list = document.getElementById('w3-comp-list');
+        list.innerHTML = '';
+        W3_COMP_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          row.dataset.q = item.id;
+
+          const qText = document.createElement('div');
+          qText.className = 'text-sm sm:text-base text-slate-800 flex-1';
+          qText.innerHTML = `<strong class="text-teal-700 mr-1.5">${item.id}.</strong> ${item.text}<span class="correction-slot"></span>`;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'flex items-center gap-2 shrink-0';
+
+          ['A', 'B', 'C'].forEach((letter) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = letter;
+            btn.dataset.q = item.id;
+            btn.dataset.choice = letter;
+            btn.className = 'choice-btn w-10 h-10 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:border-teal-500 transition cursor-pointer';
+            btn.addEventListener('click', () => {
+              // Deselect siblings for this question
+              btnGroup.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateFilledCount();
+            });
+            btnGroup.appendChild(btn);
+          });
+
+          row.appendChild(qText);
+          row.appendChild(btnGroup);
+          list.appendChild(row);
+        });
+      }
+
+      // =========================================================================
+      // 3. PROGRESS TRACKING & GRADING LOGIC
+      // =========================================================================
+      function updateFilledCount() {
+        // Pre-filled items: Task 1 #1 ("designed") + W2 Ex 1 #1 ("team") = 2 points
+        let filled = 2;
+
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          if (inp.value.trim().length > 0) filled += 1;
+        });
+
+        W2_EX2_ITEMS.forEach((item) => {
+          if (document.querySelector(`input[name="w2ex2_q${item.id}"]:checked`)) {
+            filled += 1;
+          }
+        });
+
+        W3_COMP_ITEMS.forEach((item) => {
+          if (document.querySelector(`.choice-btn[data-q="${item.id}"].selected`)) {
+            filled += 1;
+          }
+        });
+
+        document.getElementById('filled-count').textContent = filled;
+      }
+
+      function clearGradingStyles() {
+        document.querySelectorAll('.blank-input').forEach((inp) => {
+          inp.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.pill-option').forEach((pill) => {
+          pill.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.correction-slot').forEach((slot) => {
+          slot.innerHTML = '';
+        });
+      }
+
+      function gradeAll() {
+        clearGradingStyles();
+
+        // 1. Task 1 (19 pts: 1 pre-filled + 18 interactive)
+        let task1Score = 1;
+        Object.entries(TASK1_ANSWERS).forEach(([qNum, validList]) => {
+          const input = document.querySelector(`input[data-ex="task1"][data-q="${qNum}"]`);
+          const slot = input ? input.parentElement.querySelector('.correction-slot') : null;
+          const userVal = normalize(input ? input.value : '');
+          const isRight = validList.some((ans) => normalize(ans) === userVal);
+
+          if (isRight) {
+            task1Score += 1;
+            input.classList.add('is-correct');
+          } else {
+            input.classList.add('is-wrong');
+            if (slot) {
+              slot.innerHTML = `<span class="correction-tag">→ ${validList[0]}</span>`;
+            }
+          }
+        });
+
+        // 2. Worksheet 2, Exercise 1 (5 pts: 1 pre-filled + 4 interactive)
+        let w2Ex1Score = 1;
+        Object.entries(W2_EX1_ANSWERS).forEach(([qNum, validList]) => {
+          const input = document.querySelector(`input[data-ex="w2ex1"][data-q="${qNum}"]`);
+          const slot = input ? input.parentElement.querySelector('.correction-slot') : null;
+          const userVal = normalize(input ? input.value : '');
+          const isRight = validList.some((ans) => normalize(ans) === userVal);
+
+          if (isRight) {
+            w2Ex1Score += 1;
+            input.classList.add('is-correct');
+          } else {
+            input.classList.add('is-wrong');
+            if (slot) {
+              slot.innerHTML = `<span class="correction-tag">→ ${validList[0]}</span>`;
+            }
+          }
+        });
+
+        // 3. Worksheet 2, Exercise 2 (6 pts)
+        let w2Ex2Score = 0;
+        W2_EX2_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="w2ex2_q${item.id}"]:checked`);
+          const selectedVal = checked ? checked.value : null;
+          const isRight = selectedVal === item.answer;
+
+          const labels = document.querySelectorAll(`.pill-option[data-q="${item.id}"]`);
+          labels.forEach((lbl) => {
+            const optVal = lbl.dataset.opt;
+            if (optVal === item.answer) {
+              lbl.classList.add('graded-correct');
+            } else if (selectedVal === optVal && !isRight) {
+              lbl.classList.add('graded-wrong');
+            }
+          });
+
+          const row = labels[0]?.closest('.flex-col');
+          const slot = row ? row.querySelector('.correction-slot') : null;
+          if (isRight) {
+            w2Ex2Score += 1;
+          } else if (slot) {
+            slot.innerHTML = `<span class="correction-tag">→ ${item.answer}</span>`;
+          }
+        });
+
+        // 4. Worksheet 2, Exercise 3 (6 pts)
+        let w2Ex3Score = 0;
+        W2_EX3_ITEMS.forEach((item) => {
+          const input = document.querySelector(`input[data-ex="w2ex3"][data-q="${item.id}"]`);
+          const slot = input ? input.parentElement.querySelector('.correction-slot') : null;
+          const userVal = normalize(input ? input.value : '');
+          const isRight = item.accepted.some((ans) => normalize(ans) === userVal);
+
+          if (isRight) {
+            w2Ex3Score += 1;
+            input.classList.add('is-correct');
+          } else {
+            input.classList.add('is-wrong');
+            if (slot) {
+              slot.innerHTML = `<span class="correction-tag">→ ${item.accepted[0]}</span>`;
+            }
+          }
+        });
+
+        // 5. Worksheet 2, Exercise 4 (8 pts)
+        let w2Ex4Score = 0;
+        W2_EX4_ITEMS.forEach((item) => {
+          const input = document.querySelector(`input[data-ex="w2ex4"][data-q="${item.id}"]`);
+          const slot = input ? input.parentElement.querySelector('.correction-slot') : null;
+          const userVal = normalize(input ? input.value : '');
+          const isRight = item.accepted.some((ans) => normalize(ans) === userVal);
+
+          if (isRight) {
+            w2Ex4Score += 1;
+            input.classList.add('is-correct');
+          } else {
+            input.classList.add('is-wrong');
+            if (slot) {
+              slot.innerHTML = `<span class="correction-tag">→ ${item.accepted[0]}</span>`;
+            }
+          }
+        });
+
+        // 6. Worksheet 3 Comprehension (10 pts)
+        let w3CompScore = 0;
+        W3_COMP_ITEMS.forEach((item) => {
+          const selectedBtn = document.querySelector(`.choice-btn[data-q="${item.id}"].selected`);
+          const chosen = selectedBtn ? selectedBtn.dataset.choice : null;
+          const isRight = chosen === item.answer;
+
+          const row = document.querySelector(`#w3-comp-list > div[data-q="${item.id}"]`);
+          const slot = row ? row.querySelector('.correction-slot') : null;
+
+          row.querySelectorAll('.choice-btn').forEach((btn) => {
+            const letter = btn.dataset.choice;
+            if (letter === item.answer) {
+              btn.classList.add('graded-correct');
+            } else if (chosen === letter && !isRight) {
+              btn.classList.add('graded-wrong');
+            }
+          });
+
+          if (isRight) {
+            w3CompScore += 1;
+          } else if (slot) {
+            slot.innerHTML = `<span class="correction-tag">→ ${item.answer}</span>`;
+          }
+        });
+
+        // Totals & Breakdown
+        const breakdown = [
+          { title: 'Task 1: FIFA World Cup Trophy', earned: task1Score, max: 19 },
+          { title: 'Worksheet 2 • Ex. 1 (Word Box)', earned: w2Ex1Score, max: 5 },
+          { title: 'Worksheet 2 • Ex. 2 (Phrasal Verbs)', earned: w2Ex2Score, max: 6 },
+          { title: 'Worksheet 2 • Ex. 3 (Word Formation)', earned: w2Ex3Score, max: 6 },
+          { title: 'Worksheet 2 • Ex. 4 (Go / Do / Play)', earned: w2Ex4Score, max: 8 },
+          { title: 'Worksheet 3 (Origins Comprehension)', earned: w3CompScore, max: 10 }
+        ];
+
+        const totalEarned = breakdown.reduce((acc, b) => acc + b.earned, 0);
+        const totalMax = breakdown.reduce((acc, b) => acc + b.max, 0);
+        const percent = Math.round((totalEarned / totalMax) * 100);
+
+        renderResultsPanel(totalEarned, totalMax, percent, breakdown);
+      }
+
+      function renderResultsPanel(totalEarned, totalMax, percent, breakdown) {
+        const panel = document.getElementById('results-panel');
+        document.getElementById('total-score-display').textContent = `${totalEarned} / ${totalMax}`;
+        document.getElementById('percentage-display').textContent = `${percent}%`;
+
+        let comment = 'Чудовий результат! Ви добре засвоїли лексику та тексти.';
+        if (percent < 50) {
+          comment = 'Варто ще раз переглянути правила та тексти і спробувати виконати вправи уважніше.';
+        } else if (percent < 80) {
+          comment = 'Хороший результат! Зверніть увагу на виділені виправлення, щоб закріпити матеріал.';
+        }
+        document.getElementById('result-comment').textContent = comment;
+
+        const grid = document.getElementById('breakdown-grid');
+        grid.innerHTML = '';
+
+        breakdown.forEach((item) => {
+          const itemPct = Math.round((item.earned / item.max) * 100);
+          const barColor =
+            itemPct >= 80 ? 'bg-emerald-500' : itemPct >= 50 ? 'bg-blue-600' : 'bg-amber-500';
+
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-semibold text-slate-500">${item.title}</div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span class="text-xl font-extrabold text-slate-900">${item.earned} / ${item.max}</span>
+                <span class="text-sm font-bold text-slate-700">${itemPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${itemPct}%"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+          radio.checked = false;
+        });
+        document.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.classList.remove('selected');
+        });
+        clearGradingStyles();
+        lastFocusedInput = null;
+        document.getElementById('results-panel').classList.add('hidden');
+        updateFilledCount();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 4. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        renderWordBank('task1-wordbank', TASK1_WORD_BANK, 'task1');
+        renderWordBank('w2ex1-wordbank', W2_EX1_WORD_BANK, 'w2ex1');
+        renderW2Ex2();
+        renderW2Ex3();
+        renderW2Ex4();
+        renderW3Comprehension();
+
+        document.querySelectorAll('input[type="text"].blank-input').forEach((inp) => {
+          inp.addEventListener('focus', () => {
+            lastFocusedInput = inp;
+          });
+          inp.addEventListener('input', updateFilledCount);
+        });
+
+        document.getElementById('check-btn').addEventListener('click', gradeAll);
+        document.getElementById('top-check-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+
+        updateFilledCount();
+      });
+    })();
+  </script>
+</body>
+</html>

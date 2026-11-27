@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport h-w 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Visual states for graded controls */
+    .graded-correct {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #14532d !important;
+    }
+    .graded-wrong {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
+    .mc-option input:checked + span {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    .mc-option.graded-correct-pill input:checked + span {
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #16a34a !important;
+    }
+    .mc-option.graded-wrong-pill input:checked + span {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #dc2626 !important;
+    }
+    .word-chip.active-target {
+      background-color: #eef2ff;
+      border-color: #4f46e5;
+      color: #3730a3;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen font-sans">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100 mb-1">
+          <span>B2 Practice</span>
+          <span>•</span>
+          <span>Sports &amp; Reading</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Sport h-w 2</h1>
+      </div>
+
+      <div class="flex items-center gap-3 self-start sm:self-auto bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+        <span class="text-slate-600 font-medium">Виконано / Answered:</span>
+        <span id="answered-count" class="font-bold text-slate-900">0</span>
+        <span class="text-slate-400">/</span>
+        <span id="total-count" class="font-semibold text-slate-700">16</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <!-- ==================== EXERCISE 1: FILL IN THE SENTENCES ==================== -->
+    <section id="sec-fill" aria-labelledby="fill-heading" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Вправа 1 • Exercise 1</span>
+          <h2 id="fill-heading" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+            Fill In the Sentences with a Correct Word
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Впишіть слово вручну або натисніть на поле і оберіть слово з банку слів нижче.
+            <span class="text-slate-500">(Type in the blank or focus a blank and click a word in the bank.)</span>
+          </p>
+        </div>
+        <span id="badge-fill" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0">
+          0 / 8
+        </span>
+      </div>
+
+      <!-- Word Bank -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            Word Bank / Банк слів:
+          </span>
+          <span id="active-blank-indicator" class="text-xs font-medium text-brand-700 bg-brand-50 border border-brand-100 px-2.5 py-0.5 rounded-full">
+            Активне поле: речення #1
+          </span>
+        </div>
+        <div id="word-bank-container" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 8 Sentences Container -->
+      <div id="fill-sentences-container" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== READING PASSAGE & MULTIPLE-CHOICE EXERCISES ==================== -->
+    <section id="sec-reading" aria-labelledby="reading-heading" class="space-y-6">
+      <!-- Passage Card -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+            <span>Reading Passage</span>
+            <span>•</span>
+            <span>B2 Level</span>
+          </div>
+          <h2 id="reading-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Doping in Sport: What Is It and How Is It Being Tackled?
+          </h2>
+        </div>
+
+        <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+          <h3 class="text-lg font-bold text-slate-900 pt-1">What Is Doping?</h3>
+          <p>
+            Doping means athletes taking illegal substances to improve their performances. There are five classes of banned drugs, the most common of which are stimulants and hormones. There are health risks involved in taking them and they are banned by sports’ governing bodies.
+          </p>
+          <p>
+            The use of stimulants and strength-building substances in sport is held to date back as far as Ancient Greece, but it was during the 1920s that restrictions about drug use in sport were first thought necessary. In 1928 the International Association of Athletics Federations (IAAF)—athletics’ world governing body—became the first international sports federation to ban doping.
+          </p>
+          <p>
+            The general trend among authorities and sporting organizations over the past several decades has been to strictly regulate the use of drugs in sport. The use of drugs to enhance performance is considered unethical, and therefore prohibited, by most international sports organizations.
+          </p>
+          <p>
+            Furthermore, athletes (or athletic programs) taking explicit measures to evade detection exacerbate the ethical violation with overt deception and cheating. The reasons for the ban are mainly the health risks of performance-enhancing drugs, the equality of opportunity for athletes, and the exemplary effect of drug-free sport for the public. Anti-doping authorities state that using performance-enhancing drugs goes against the “spirit of sport”.
+          </p>
+          <p>
+            In 1966, the world governing bodies for cycling and football were the first to introduce doping tests in their respective world championships, with the first Olympic testing coming in 1968, at the Winter Games in Grenoble and Summer Games in Mexico. By the 1970s, most international federations had introduced drug-testing.
+          </p>
+
+          <h3 class="text-lg font-bold text-slate-900 pt-2">Famous Doping Cases</h3>
+          <p>
+            Ben Johnson was probably the world’s highest-profile drugs cheat. Johnson had won the 100m in a world record of 9.79 seconds. The Canadian sprinter tested positive for anabolic steroids at the 1988 Olympic Games in Seoul. He was subsequently stripped of his gold medal and sent home in disgrace.
+          </p>
+          <p>
+            British sprinter Dwain Chambers was banned from competition for two years in 2004 after being found guilty of taking the anabolic steroid THG, while compatriot Linford Christie, a former sprint champion, was suspended from athletics in 1999 after failing a drugs test.
+          </p>
+          <p>
+            A major drug scandal at the 1998 Tour de France underlined the need for an independent international agency to set standards in anti-doping work. The World Anti-Doping Agency (Wada) was established the following year. In January 2013, the retired American cyclist Lance Armstrong admitted to doping in an interview with Oprah Winfrey, and was stripped of his seven Tour de France wins and banned from sport for life.
+          </p>
+          <p>
+            In December 2017, a German TV documentary alleged as many as 99% of Russian athletes were guilty of doping, although the Russian Athletics Federation described the allegations as “lies”.
+          </p>
+          <p>
+            Since then, there have been numerous further allegations of doping in athletics.
+          </p>
+        </div>
+      </article>
+
+      <!-- Exercise 1: Reading Comprehension (5 MC questions) -->
+      <article id="ex-mc1" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Вправа 2 • Multiple-Choice (B2)</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+              Exercise 1. Choose the correct option (A, B, C, or D) according to the text.
+            </h3>
+          </div>
+          <span id="badge-mc1" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0">
+            0 / 5
+          </span>
+        </div>
+        <div id="mc1-container" class="space-y-4"></div>
+      </article>
+
+      <!-- Exercise 2: Vocabulary in Context (3 MC questions) -->
+      <article id="ex-mc2" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Вправа 3 • Vocabulary in Context (B2)</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+              Exercise 2. Vocabulary in Context (Choose A, B, C, or D)
+            </h3>
+          </div>
+          <span id="badge-mc2" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0">
+            0 / 3
+          </span>
+        </div>
+        <div id="mc2-container" class="space-y-4"></div>
+      </article>
+    </section>
+
+    <!-- Action Buttons -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button
+        type="button"
+        id="check-btn"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-sm transition cursor-pointer"
+      >
+        <span>Перевірити</span>
+        <span class="text-indigo-200 font-medium text-sm">(Check Answers)</span>
+      </button>
+
+      <button
+        type="button"
+        id="reset-btn"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-700 font-semibold text-base border border-slate-300 transition cursor-pointer"
+      >
+        <span>Скинути</span>
+        <span class="text-slate-500 font-normal text-sm">(Reset)</span>
+      </button>
+    </div>
+
+    <!-- Results & Exercise Breakdown Panel -->
+    <section id="results-panel" aria-live="polite" class="hidden bg-white rounded-2xl border-2 border-brand-200 shadow-lg p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Результати перевірки • Grading Summary</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Загальний результат</h2>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="bg-brand-50 border border-brand-100 rounded-2xl px-5 py-3 text-center">
+            <div class="text-xs font-semibold text-brand-700 uppercase">Загальний бал</div>
+            <div id="total-score-display" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0 / 16</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-100 rounded-2xl px-5 py-3 text-center">
+            <div class="text-xs font-semibold text-emerald-700 uppercase">Відсоток</div>
+            <div id="total-percent-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-semibold text-slate-600">
+          <span>Загальна точність / Overall Accuracy</span>
+          <span id="overall-bar-label">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="overall-progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Exercise Breakdown Cards -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Розбивка по вправах / Breakdown by Exercise</h3>
+        <div id="breakdown-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500">
+    Sport h-w 2 — Interactive English Practice
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // DATA
+      // =========================================================================
+
+      const WORD_BANK = [
+        'Competitive',
+        'accurate',
+        'co-operative',
+        'daring',
+        'graceful',
+        'careful',
+        'determined',
+        'courageous',
+      ];
+
+      const FILL_SENTENCES = [
+        {
+          id: 'fill-1',
+          num: 1,
+          before: 'A footballer needs to be ',
+          after: ' to play as a part of a team.',
+          accepted: ['co-operative'],
+        },
+        {
+          id: 'fill-2',
+          num: 2,
+          before: 'A person needs to be ',
+          after: ' to try sky surfing because it’s quite a dangerous sport.',
+          accepted: ['daring', 'courageous'],
+        },
+        {
+          id: 'fill-3',
+          num: 3,
+          before: 'An archer needs to be ',
+          after: ' to hit the centre of the target.',
+          accepted: ['accurate'],
+        },
+        {
+          id: 'fill-4',
+          num: 4,
+          before: 'A long distance runner needs to be ',
+          after: ' to finish the race because they get very tired.',
+          accepted: ['determined'],
+        },
+        {
+          id: 'fill-5',
+          num: 5,
+          before: 'A racing driver needs to be very ',
+          after: ' because he has to drive very fast and take a lot of risks.',
+          accepted: ['courageous', 'daring'],
+        },
+        {
+          id: 'fill-6',
+          num: 6,
+          before: 'You need to be ',
+          after: ' when you are rock climbing because you could fall and seriously injure yourself.',
+          accepted: ['careful'],
+        },
+        {
+          id: 'fill-7',
+          num: 7,
+          before: 'A successful sports person has to be ',
+          after: ' and do their best to beat other athletes.',
+          accepted: ['competitive'],
+        },
+        {
+          id: 'fill-8',
+          num: 8,
+          before: 'An ice-skater needs to be ',
+          after: ' so that they can glide across the ice with style and ease.',
+          accepted: ['graceful'],
+        },
+      ];
+
+      const MC_EX1 = [
+        {
+          id: 'mc1-1',
+          num: 1,
+          question: 'Which two types of banned drugs are mentioned as the most common?',
+          options: {
+            A: 'Painkillers and antibiotics',
+            B: 'Stimulants and hormones',
+            C: 'Steroids and vitamins',
+            D: 'Sedatives and caffeine',
+          },
+          answer: 'B',
+        },
+        {
+          id: 'mc1-2',
+          num: 2,
+          question: 'When did the first international sports federation (the IAAF) introduce a ban on doping?',
+          options: {
+            A: 'In Ancient Greece',
+            B: 'In the 1920s, specifically 1928',
+            C: 'In 1966',
+            D: 'In 1999',
+          },
+          answer: 'B',
+        },
+        {
+          id: 'mc1-3',
+          num: 3,
+          question: 'Which sports’ world governing bodies introduced doping tests in their world championships first, in 1966?',
+          options: {
+            A: 'Athletics and swimming',
+            B: 'Cycling and football',
+            C: 'Tennis and basketball',
+            D: 'Boxing and rowing',
+          },
+          answer: 'B',
+        },
+        {
+          id: 'mc1-4',
+          num: 4,
+          question: 'What happened to Ben Johnson after testing positive for anabolic steroids at the 1988 Seoul Olympics?',
+          options: {
+            A: 'He was allowed to keep his medal after paying a fine.',
+            B: 'He lost his gold medal and was sent home in disgrace.',
+            C: 'He was banned from sport for life in 1988.',
+            D: 'He blamed a German TV documentary.',
+          },
+          answer: 'B',
+        },
+        {
+          id: 'mc1-5',
+          num: 5,
+          question: 'What directly highlighted the need for an independent global anti-doping body, leading to Wada’s creation in 1999?',
+          options: {
+            A: 'The 1968 Winter Games in Grenoble',
+            B: 'Dwain Chambers’s 2004 ban for THG',
+            C: 'A major drug scandal at the 1998 Tour de France',
+            D: 'Lance Armstrong’s 2013 interview with Oprah Winfrey',
+          },
+          answer: 'C',
+        },
+      ];
+
+      const MC_EX2 = [
+        {
+          id: 'mc2-1',
+          num: 1,
+          question: 'In the text, the word “exacerbate” in "taking explicit measures to evade detection exacerbate the ethical violation" is closest in meaning to:',
+          options: {
+            A: 'resolve',
+            B: 'worsen',
+            C: 'prevent',
+            D: 'conceal',
+          },
+          answer: 'B',
+        },
+        {
+          id: 'mc2-2',
+          num: 2,
+          question: 'Which word from the text means “to avoid or escape from being caught or noticed”?',
+          options: {
+            A: 'evade',
+            B: 'strip',
+            C: 'allege',
+            D: 'underline',
+          },
+          answer: 'A',
+        },
+        {
+          id: 'mc2-3',
+          num: 3,
+          question: 'In the sentence "The use of drugs to enhance performance is considered unethical", “enhance” means:',
+          options: {
+            A: 'replace',
+            B: 'improve',
+            C: 'measure',
+            D: 'delay',
+          },
+          answer: 'B',
+        },
+      ];
+
+      let activeFillInputId = 'fill-1';
+
+      // =========================================================================
+      // HELPERS
+      // =========================================================================
+
+      function normalize(value) {
+        return (value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      function setActiveBlank(inputId, sentenceNum) {
+        activeFillInputId = inputId;
+        const indicator = document.getElementById('active-blank-indicator');
+        if (indicator) {
+          indicator.textContent = `Активне поле: речення #${sentenceNum}`;
+        }
+        document.querySelectorAll('.fill-blank-input').forEach((inp) => {
+          inp.classList.toggle('ring-2', inp.id === inputId);
+          inp.classList.toggle('ring-brand-500', inp.id === inputId);
+        });
+      }
+
+      // =========================================================================
+      // RENDERING
+      // =========================================================================
+
+      function renderWordBank() {
+        const bankEl = document.getElementById('word-bank-container');
+        bankEl.innerHTML = '';
+
+        WORD_BANK.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = word;
+          btn.className =
+            'word-chip px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-800 hover:border-brand-500 hover:bg-brand-50 transition cursor-pointer';
+          btn.addEventListener('click', () => {
+            const targetInput = document.getElementById(activeFillInputId) || document.getElementById('fill-1');
+            if (targetInput) {
+              targetInput.value = word;
+              targetInput.classList.remove('graded-correct', 'graded-wrong');
+              targetInput.focus();
+              updateProgress();
+            }
+          });
+          bankEl.appendChild(btn);
+        });
+      }
+
+      function renderFillSentences() {
+        const container = document.getElementById('fill-sentences-container');
+        container.innerHTML = '';
+
+        FILL_SENTENCES.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-slate-800 leading-relaxed';
+          row.innerHTML = `
+            <span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>
+            <span>${item.before}</span>
+            <input
+              type="text"
+              id="${item.id}"
+              data-sentence-num="${item.num}"
+              autocomplete="off"
+              placeholder="type or pick word"
+              class="fill-blank-input inline-block w-36 sm:w-44 mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <span>${item.after}</span>
+          `;
+          container.appendChild(row);
+        });
+
+        document.querySelectorAll('.fill-blank-input').forEach((inp) => {
+          inp.addEventListener('focus', () => {
+            setActiveBlank(inp.id, inp.dataset.sentenceNum);
+          });
+        });
+
+        setActiveBlank('fill-1', 1);
+      }
+
+      function renderMcList(items, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+
+        items.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3';
+
+          const optionsHtml = ['A', 'B', 'C', 'D']
+            .map((letter) => {
+              const optId = `${item.id}-${letter}`;
+              const labelText = item.options[letter];
+              return `
+                <label for="${optId}" class="mc-option block cursor-pointer">
+                  <input type="radio" id="${optId}" name="${item.id}" value="${letter}" class="sr-only" />
+                  <span class="flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 hover:border-brand-400 transition">
+                    <strong class="font-bold text-brand-700 shrink-0">${letter}.</strong>
+                    <span class="font-medium">${labelText}</span>
+                  </span>
+                </label>
+              `;
+            })
+            .join('');
+
+          card.innerHTML = `
+            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
+              <span class="text-slate-500 mr-1.5">${item.num}.</span>
+              ${item.question}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-mc-group="${item.id}">
+              ${optionsHtml}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // PROGRESS & GRADING
+      // =========================================================================
+
+      function updateProgress() {
+        let answered = 0;
+
+        FILL_SENTENCES.forEach((item) => {
+          const el = document.getElementById(item.id);
+          if (el && el.value.trim() !== '') answered++;
+        });
+
+        [...MC_EX1, ...MC_EX2].forEach((item) => {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          if (checked) answered++;
+        });
+
+        const total = FILL_SENTENCES.length + MC_EX1.length + MC_EX2.length;
+        document.getElementById('answered-count').textContent = String(answered);
+        document.getElementById('total-count').textContent = String(total);
+      }
+
+      function clearFeedback() {
+        document.querySelectorAll('.graded-correct, .graded-wrong').forEach((el) => {
+          el.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.graded-correct-pill, .graded-wrong-pill').forEach((el) => {
+          el.classList.remove('graded-correct-pill', 'graded-wrong-pill');
+        });
+      }
+
+      function styleMcGroup(groupId, isCorrect) {
+        const group = document.querySelector(`[data-mc-group="${groupId}"]`);
+        if (!group) return;
+        group.querySelectorAll('label.mc-option').forEach((pill) => {
+          pill.classList.remove('graded-correct-pill', 'graded-wrong-pill');
+        });
+        const checked = group.querySelector('input[type="radio"]:checked');
+        if (checked) {
+          const pill = checked.closest('label.mc-option');
+          if (pill) {
+            pill.classList.add(isCorrect ? 'graded-correct-pill' : 'graded-wrong-pill');
+          }
+        } else if (!isCorrect) {
+          group.querySelectorAll('label.mc-option').forEach((pill) => {
+            pill.classList.add('graded-wrong-pill');
+          });
+        }
+      }
+
+      function gradeExercises() {
+        clearFeedback();
+
+        // 1. Fill in the Sentences (8 items)
+        let fillScore = 0;
+        FILL_SENTENCES.forEach((item) => {
+          const el = document.getElementById(item.id);
+          const val = normalize(el ? el.value : '');
+          const isCorrect = item.accepted.some((ans) => normalize(ans) === val);
+          if (isCorrect) fillScore++;
+          if (el) {
+            el.classList.add(isCorrect ? 'graded-correct' : 'graded-wrong');
+          }
+        });
+
+        // 2. Reading Comprehension - Exercise 1 (5 items)
+        let mc1Score = 0;
+        MC_EX1.forEach((item) => {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          const isCorrect = Boolean(checked && checked.value === item.answer);
+          if (isCorrect) mc1Score++;
+          styleMcGroup(item.id, isCorrect);
+        });
+
+        // 3. Vocabulary in Context - Exercise 2 (3 items)
+        let mc2Score = 0;
+        MC_EX2.forEach((item) => {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          const isCorrect = Boolean(checked && checked.value === item.answer);
+          if (isCorrect) mc2Score++;
+          styleMcGroup(item.id, isCorrect);
+        });
+
+        const breakdown = [
+          {
+            key: 'fill',
+            badgeId: 'badge-fill',
+            title: 'Fill in the Sentences',
+            subtitle: 'Вправа 1 • Заповнення пропусків',
+            score: fillScore,
+            total: FILL_SENTENCES.length,
+          },
+          {
+            key: 'mc1',
+            badgeId: 'badge-mc1',
+            title: 'Reading Comprehension (Ex. 1)',
+            subtitle: 'Вправа 2 • Розуміння тексту (B2)',
+            score: mc1Score,
+            total: MC_EX1.length,
+          },
+          {
+            key: 'mc2',
+            badgeId: 'badge-mc2',
+            title: 'Vocabulary in Context (Ex. 2)',
+            subtitle: 'Вправа 3 • Лексика в контексті (B2)',
+            score: mc2Score,
+            total: MC_EX2.length,
+          },
+        ];
+
+        const totalScore = fillScore + mc1Score + mc2Score;
+        const totalQuestions = FILL_SENTENCES.length + MC_EX1.length + MC_EX2.length;
+        const totalPct = totalQuestions > 0 ? Math.round((totalScore / totalQuestions) * 100) : 0;
+
+        document.getElementById('total-score-display').textContent = `${totalScore} / ${totalQuestions}`;
+        document.getElementById('total-percent-display').textContent = `${totalPct}%`;
+        document.getElementById('overall-bar-label').textContent = `${totalPct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${totalPct}%`;
+
+        const cardsContainer = document.getElementById('breakdown-cards');
+        cardsContainer.innerHTML = '';
+
+        breakdown.forEach((item) => {
+          const pct = item.total > 0 ? Math.round((item.score / item.total) * 100) : 0;
+
+          const badge = document.getElementById(item.badgeId);
+          if (badge) {
+            badge.textContent = `${item.score} / ${item.total} (${pct}%)`;
+            badge.className =
+              pct >= 80
+                ? 'text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0'
+                : pct >= 50
+                ? 'text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 shrink-0'
+                : 'text-xs font-bold px-3 py-1.5 rounded-full bg-rose-100 text-rose-800 shrink-0';
+          }
+
+          const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="text-xs font-medium text-slate-500">${item.subtitle}</div>
+              <div class="font-bold text-slate-900 text-sm sm:text-base mt-0.5">${item.title}</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-extrabold text-slate-900">${item.score} / ${item.total}</span>
+                <span class="text-sm font-bold text-brand-700">${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+          cardsContainer.appendChild(card);
+        });
+
+        const panel = document.getElementById('results-panel');
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('.fill-blank-input').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('input[type="radio"]').forEach((rad) => {
+          rad.checked = false;
+        });
+
+        clearFeedback();
+
+        document.getElementById('badge-fill').textContent = `0 / ${FILL_SENTENCES.length}`;
+        document.getElementById('badge-fill').className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0';
+
+        document.getElementById('badge-mc1').textContent = `0 / ${MC_EX1.length}`;
+        document.getElementById('badge-mc1').className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0';
+
+        document.getElementById('badge-mc2').textContent = `0 / ${MC_EX2.length}`;
+        document.getElementById('badge-mc2').className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 shrink-0';
+
+        document.getElementById('results-panel').classList.add('hidden');
+        setActiveBlank('fill-1', 1);
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // INIT
+      // =========================================================================
+
+      function init() {
+        renderWordBank();
+        renderFillSentences();
+        renderMcList(MC_EX1, 'mc1-container');
+        renderMcList(MC_EX2, 'mc2-container');
+
+        updateProgress();
+
+        document.addEventListener('input', updateProgress);
+        document.addEventListener('change', updateProgress);
+        document.getElementById('check-btn').addEventListener('click', gradeExercises);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

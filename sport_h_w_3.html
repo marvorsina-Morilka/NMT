@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport h-w 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Cozy visual feedback states for graded controls */
+    .graded-correct {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #14532d !important;
+    }
+    .graded-wrong {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
+    .choice-pill input:checked + span {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    .choice-pill.graded-correct-pill input:checked + span {
+      background-color: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #16a34a !important;
+    }
+    .choice-pill.graded-wrong-pill input:checked + span {
+      background-color: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #dc2626 !important;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased min-h-screen font-sans">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-2xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100 mb-1">
+          <span>Інтерактивний тренажер</span>
+          <span>•</span>
+          <span>Sports Idioms &amp; Grammar</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Sport h-w 3</h1>
+      </div>
+
+      <div class="flex items-center gap-3 self-start sm:self-auto bg-stone-100 px-3.5 py-2 rounded-xl border border-stone-200 text-sm">
+        <span class="text-slate-600 font-medium">Заповнено / Answered:</span>
+        <span id="answered-count" class="font-bold text-slate-900">0</span>
+        <span class="text-slate-400">/</span>
+        <span id="total-items-count" class="font-semibold text-slate-700">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <!-- ==================== SECTION 1: SPORTS IDIOMS ==================== -->
+    <section aria-labelledby="sec-idioms-title" class="space-y-6">
+      <div class="bg-gradient-to-r from-brand-600 to-indigo-700 text-white rounded-2xl p-6 shadow-sm">
+        <p class="text-xs uppercase tracking-wider font-semibold text-indigo-200 mb-1">Розділ 1 • Section 1</p>
+        <h2 id="sec-idioms-title" class="text-xl sm:text-2xl font-bold">SPORTS IDIOMS</h2>
+        <p class="text-indigo-100 text-sm mt-1">
+          Виконайте Завдання 1–4. Після натискання кнопки «Перевірити» внизу з’явиться загальний бал, відсоток та розбивка по кожній вправі.
+        </p>
+      </div>
+
+      <!-- Task One -->
+      <article id="ex-task1" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Завдання 1 • Match Idioms</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              Task One. Match the idioms with the definitions. Write the letter.
+            </h3>
+          </div>
+          <span id="badge-task1" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 5
+          </span>
+        </div>
+
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 text-sm text-slate-700 space-y-1.5">
+          <div class="font-semibold text-slate-900 mb-1">Definitions (a–e):</div>
+          <div><span class="font-bold text-brand-700">a.</span> start something - a process or activity</div>
+          <div><span class="font-bold text-brand-700">b.</span> To be the most successful</div>
+          <div><span class="font-bold text-brand-700">c.</span> to act unfairly or say something hurtful</div>
+          <div><span class="font-bold text-brand-700">d.</span> to act too early without thinking</div>
+          <div><span class="font-bold text-brand-700">e.</span> very close in a competition</div>
+        </div>
+
+        <div id="task1-container" class="divide-y divide-stone-100"></div>
+      </article>
+
+      <!-- Task Two -->
+      <article id="ex-task2" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Завдання 2 • Idioms in Context</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              Task Two. Read the sentences and choose the correct idiom from Task One.
+            </h3>
+          </div>
+          <span id="badge-task2" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 5
+          </span>
+        </div>
+        <div id="task2-container" class="space-y-4"></div>
+      </article>
+
+      <!-- Task Three -->
+      <article id="ex-task3" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Завдання 3 • Missing Words</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              Task Three. Read the sentences and choose the missing words to form the phrase.
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Впишіть пропущене слово англійською мовою у кожне речення.</p>
+          </div>
+          <span id="badge-task3" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 5
+          </span>
+        </div>
+        <div id="task3-container" class="space-y-3"></div>
+      </article>
+
+      <!-- Task Four -->
+      <article id="ex-task4" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Завдання 4 • Situations &amp; Phrases</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              Task Four. Look at the picture and choose the correct phrase.
+            </h3>
+          </div>
+          <span id="badge-task4" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 5
+          </span>
+        </div>
+        <div id="task4-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </article>
+    </section>
+
+    <!-- ==================== SECTION 2: VOCABULARY & GRAMMAR PRACTICE ==================== -->
+    <section aria-labelledby="sec-vocab-title" class="space-y-6">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl p-6 shadow-sm">
+        <p class="text-xs uppercase tracking-wider font-semibold text-emerald-100 mb-1">Розділ 2 • Section 2</p>
+        <h2 id="sec-vocab-title" class="text-xl sm:text-2xl font-bold">Vocabulary &amp; Grammar Practice</h2>
+        <p class="text-emerald-100 text-sm mt-1">
+          Виконайте вправи A, B, C, E та F. Усі бали автоматично підрахуються після натискання «Перевірити».
+        </p>
+      </div>
+
+      <!-- Part A -->
+      <article id="ex-partA" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Вправа A • Word Boxes</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              A. Complete using the correct form of the words in the box.
+            </h3>
+          </div>
+          <span id="badge-partA" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 13
+          </span>
+        </div>
+
+        <!-- Box 1 -->
+        <div class="space-y-3">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-stone-100 border border-stone-200 rounded-xl px-3.5 py-2 text-sm">
+            <span class="font-bold text-slate-800">Box 1:</span>
+            <span class="font-mono text-brand-700 font-semibold">course, court, pitch, ring, rink, track</span>
+          </div>
+          <div id="partA-box1-container" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Box 2 -->
+        <div class="space-y-3 pt-3 border-t border-stone-100">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-stone-100 border border-stone-200 rounded-xl px-3.5 py-2 text-sm">
+            <span class="font-bold text-slate-800">Box 2:</span>
+            <span class="font-mono text-brand-700 font-semibold">beat, win, score</span>
+          </div>
+          <div id="partA-box2-container" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="space-y-3 pt-3 border-t border-stone-100">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-stone-100 border border-stone-200 rounded-xl px-3.5 py-2 text-sm">
+            <span class="font-bold text-slate-800">Box 3:</span>
+            <span class="font-mono text-brand-700 font-semibold">bat, stick, rod, racket</span>
+          </div>
+          <div id="partA-box3-container" class="space-y-2.5"></div>
+        </div>
+      </article>
+
+      <!-- Part B -->
+      <article id="ex-partB" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Вправа B • Word Choice</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              B. Circle the correct word or phrase.
+            </h3>
+          </div>
+          <span id="badge-partB" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 10
+          </span>
+        </div>
+        <div id="partB-container" class="space-y-3"></div>
+      </article>
+
+      <!-- Part C -->
+      <article id="ex-partC" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Вправа C • Key Word Transformation</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              C. Phrasal verbs. Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.
+            </h3>
+          </div>
+          <span id="badge-partC" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 6
+          </span>
+        </div>
+        <div id="partC-container" class="space-y-3.5"></div>
+      </article>
+
+      <!-- Part E -->
+      <article id="ex-partE" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Вправа E • Multiple Choice</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              E. Choose the correct answer. Write A, B, C, or D.
+            </h3>
+          </div>
+          <span id="badge-partE" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 14
+          </span>
+        </div>
+        <div id="partE-container" class="space-y-3.5"></div>
+      </article>
+
+      <!-- Part F -->
+      <article id="ex-partF" class="bg-white rounded-2xl border border-stone-200 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Вправа F • Sentence Matching</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">
+              F. Match to make sentences.
+            </h3>
+          </div>
+          <span id="badge-partF" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0">
+            0 / 7
+          </span>
+        </div>
+        <div id="partF-container" class="space-y-3"></div>
+      </article>
+    </section>
+
+    <!-- Action Controls -->
+    <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button
+        type="button"
+        id="check-answers-btn"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-xs transition cursor-pointer"
+      >
+        <span>Перевірити</span>
+        <span class="text-indigo-200 font-medium text-sm">(Check)</span>
+      </button>
+
+      <button
+        type="button"
+        id="reset-btn"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 active:scale-[0.99] text-slate-700 font-semibold text-base border border-stone-300 transition cursor-pointer"
+      >
+        <span>Скинути</span>
+        <span class="text-slate-500 font-normal text-sm">(Reset)</span>
+      </button>
+    </div>
+
+    <!-- Results Summary Panel (Appears only after clicking Перевірити) -->
+    <section id="results-panel" aria-live="polite" class="hidden bg-white rounded-2xl border-2 border-brand-200 shadow-md p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-stone-100 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Підсумок перевірки • Grading Results</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Ваш результат</h2>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="bg-brand-50 border border-brand-100 rounded-2xl px-5 py-3 text-center">
+            <div class="text-xs font-semibold text-brand-700 uppercase">Загальний бал</div>
+            <div id="total-score-text" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0 / 0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-100 rounded-2xl px-5 py-3 text-center">
+            <div class="text-xs font-semibold text-emerald-700 uppercase">Відсоток</div>
+            <div id="total-percent-text" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Accuracy Bar -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-semibold text-slate-600">
+          <span>Загальна успішність / Overall Percentage</span>
+          <span id="progress-label">0%</span>
+        </div>
+        <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden border border-stone-200">
+          <div id="overall-progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown by Exercise -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Розбивка по вправах / Breakdown by Exercise</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500">
+    Sport h-w 3 — Інтерактивні вправи з англійської мови
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // EXERCISE DATA
+      // =========================================================================
+
+      const TASK1_ITEMS = [
+        {
+          id: 't1-1',
+          idiom: 'hit below the belt',
+          answer: 'c',
+          options: [
+            { value: 'a', label: 'a. start something - a process or activity' },
+            { value: 'b', label: 'b. To be the most successful' },
+            { value: 'c', label: 'c. to act unfairly or say something hurtful' },
+            { value: 'd', label: 'd. to act too early without thinking' },
+            { value: 'e', label: 'e. very close in a competition' },
+          ],
+        },
+        {
+          id: 't1-2',
+          idiom: 'get the ball rolling',
+          answer: 'a',
+          options: [
+            { value: 'a', label: 'a. start something - a process or activity' },
+            { value: 'b', label: 'b. To be the most successful' },
+            { value: 'c', label: 'c. to act unfairly or say something hurtful' },
+            { value: 'd', label: 'd. to act too early without thinking' },
+            { value: 'e', label: 'e. very close in a competition' },
+          ],
+        },
+        {
+          id: 't1-3',
+          idiom: 'take the lead',
+          answer: 'b',
+          options: [
+            { value: 'a', label: 'a. start something - a process or activity' },
+            { value: 'b', label: 'b. To be the most successful' },
+            { value: 'c', label: 'c. to act unfairly or say something hurtful' },
+            { value: 'd', label: 'd. to act too early without thinking' },
+            { value: 'e', label: 'e. very close in a competition' },
+          ],
+        },
+        {
+          id: 't1-4',
+          idiom: 'neck and neck',
+          answer: 'e',
+          options: [
+            { value: 'a', label: 'a. start something - a process or activity' },
+            { value: 'b', label: 'b. To be the most successful' },
+            { value: 'c', label: 'c. to act unfairly or say something hurtful' },
+            { value: 'd', label: 'd. to act too early without thinking' },
+            { value: 'e', label: 'e. very close in a competition' },
+          ],
+        },
+        {
+          id: 't1-5',
+          idiom: 'jump the gun',
+          answer: 'd',
+          options: [
+            { value: 'a', label: 'a. start something - a process or activity' },
+            { value: 'b', label: 'b. To be the most successful' },
+            { value: 'c', label: 'c. to act unfairly or say something hurtful' },
+            { value: 'd', label: 'd. to act too early without thinking' },
+            { value: 'e', label: 'e. very close in a competition' },
+          ],
+        },
+      ];
+
+      const TASK1_IDIOM_CHOICES = [
+        'hit below the belt',
+        'get the ball rolling',
+        'take the lead',
+        'neck and neck',
+        'jump the gun',
+      ];
+
+      const TASK2_ITEMS = [
+        {
+          id: 't2-1',
+          num: 1,
+          before: 'That comment about her weight was really ',
+          after: '.',
+          answer: 'hit below the belt',
+        },
+        {
+          id: 't2-2',
+          num: 2,
+          before: "Let's ",
+          after: ' by doing some brainstorming.',
+          answer: 'get the ball rolling',
+        },
+        {
+          id: 't2-3',
+          num: 3,
+          before: 'The two runners were ',
+          after: ' until the finish line.',
+          answer: 'neck and neck',
+        },
+        {
+          id: 't2-4',
+          num: 4,
+          before: "If we buy now, we'll be ",
+          after: ' before the bank even approves the loan.',
+          answer: 'jump the gun',
+        },
+        {
+          id: 't2-5',
+          num: 5,
+          before: 'Our company has ',
+          after: ' in online sales.',
+          answer: 'take the lead',
+        },
+      ];
+
+      const TASK3_ITEMS = [
+        {
+          id: 't3-1',
+          num: 1,
+          before: "We're almost done - we're down (or on) the ",
+          after: ' stretch.',
+          accepted: ['home'],
+        },
+        {
+          id: 't3-2',
+          num: 2,
+          before: "She's really ",
+          after: ' the ball when it comes to solving problems.',
+          accepted: ['on'],
+        },
+        {
+          id: 't3-3',
+          num: 3,
+          before: 'He thinks she\'s ',
+          after: ' of his league.',
+          accepted: ['out'],
+        },
+        {
+          id: 't3-4',
+          num: 4,
+          before: 'She beat me to the punch and ',
+          after: ' in her proposal first.',
+          accepted: ['hand', 'handed'],
+        },
+        {
+          id: 't3-5',
+          num: 5,
+          before: "I'm hoping to stay ",
+          after: ' of the game this time.',
+          accepted: ['ahead'],
+        },
+      ];
+
+      const TASK4_ITEMS = [
+        {
+          id: 't4-1',
+          num: 1,
+          icon: '🏀',
+          prompt: 'Basketball player dunking the ball into the hoop',
+          options: ['take the lead', 'score'],
+          answer: 'score',
+        },
+        {
+          id: 't4-2',
+          num: 2,
+          icon: '🏁',
+          prompt: 'Runner breaking the finish tape on a track',
+          options: ['cross the finish line', 'finish neck and neck'],
+          answer: 'cross the finish line',
+        },
+        {
+          id: 't4-3',
+          num: 3,
+          icon: '⏱️',
+          prompt: 'Runner starting ahead of the signal / leaning forward on the track',
+          options: ['jump the gun', 'get off to a flying start'],
+          answer: 'jump the gun',
+        },
+        {
+          id: 't4-4',
+          num: 4,
+          icon: '🎾',
+          prompt: 'Tennis player getting hit in the face by a tennis ball',
+          options: ['hit below the belt', 'take a blow'],
+          answer: 'take a blow',
+        },
+        {
+          id: 't4-5',
+          num: 5,
+          icon: '🪑',
+          prompt: 'Player sitting on the bench looking frustrated',
+          options: ['on the sidelines', 'out of the game'],
+          answer: 'on the sidelines',
+        },
+      ];
+
+      const PART_A_BOX1 = [
+        { id: 'pa-1', num: 1, before: 'We used to go skating at the ice ', after: ' every Saturday.', accepted: ['rink'] },
+        { id: 'pa-2', num: 2, before: 'Keith had never seen such a large golf ', after: ' until he went to Scotland.', accepted: ['course'] },
+        { id: 'pa-3', num: 3, before: 'We all met at the basketball ', after: ' at half past three.', accepted: ['court'] },
+        { id: 'pa-4', num: 4, before: "It's called a boxing ", after: ", but it's actually square!", accepted: ['ring'] },
+        { id: 'pa-5', num: 5, before: 'For the 800 metres race, you have to run round the ', after: ' twice.', accepted: ['track'] },
+        { id: 'pa-6', num: 6, before: 'The football match had to be called off because the ', after: ' was flooded.', accepted: ['pitch'] },
+      ];
+
+      const PART_A_BOX2 = [
+        {
+          id: 'pa-7',
+          num: 7,
+          segments: [
+            { type: 'text', value: 'Our team was ' },
+            { type: 'blank', blankId: 'pa-7a', accepted: ['winning', 'led'] },
+            { type: 'text', value: ' until half time, but in the second half the other team ' },
+            { type: 'blank', blankId: 'pa-7b', accepted: ['scored'] },
+            { type: 'text', value: ' three goals, and so they ' },
+            { type: 'blank', blankId: 'pa-7c', accepted: ['beat'] },
+            { type: 'text', value: ' us. But it was a great match!' },
+          ],
+        },
+      ];
+
+      const PART_A_BOX3 = [
+        { id: 'pa-8', num: 8, before: 'Adrian got a new fishing ', after: ' for his birthday.', accepted: ['rod'] },
+        { id: 'pa-9', num: 9, before: 'Can I borrow your tennis ', after: '?', accepted: ['racket'] },
+        { id: 'pa-10', num: 10, before: 'Why are hockey ', after: ' such a strange shape?', accepted: ['sticks'] },
+        { id: 'pa-11', num: 11, before: "I'd spend hours putting linseed oil on my cricket ", after: ' to keep the wood strong.', accepted: ['bat'] },
+      ];
+
+      const PART_B_ITEMS = [
+        { id: 'pb-1', num: 1, before: 'The ', after: " blew the whistle and the most important football match I've ever played began.", options: ['umpire', 'referee'], answer: 'referee' },
+        { id: 'pb-2', num: 2, before: "We used to play rugby in the winter term, football in the spring term, and we'd do ", after: ' and swimming in the summer term.', options: ['athletics', 'sport'], answer: 'athletics' },
+        { id: 'pb-3', num: 3, before: 'Do you fancy a ', after: ' of cards?', options: ['game', 'play'], answer: 'game' },
+        { id: 'pb-4', num: 4, before: "I only do magic tricks for fun. I've never thought of becoming ", after: ' magician.', options: ['an amateur', 'a professional'], answer: 'a professional' },
+        { id: 'pb-5', num: 5, before: 'The play was so boring, we walked out during ', after: '.', options: ['half time', 'the interval'], answer: 'the interval' },
+        { id: 'pb-6', num: 6, before: 'Coventry City ', after: ' 3-3 with Sunderland in the match last Saturday.', options: ['equalled', 'drew'], answer: 'drew' },
+        { id: 'pb-7', num: 7, before: " who watched last week's programme will remember we were looking at the history of baseball.", prefixBeforeNum: true, options: ['Spectators', 'Viewers'], answer: 'Viewers' },
+        { id: 'pb-8', num: 8, before: 'We got through to the ', after: ', but then lost to Cirencester.', options: ['final', 'finale'], answer: 'final' },
+        { id: 'pb-9', num: 9, before: 'Most people prefer films which have a happy ', after: '.', options: ['end', 'ending'], answer: 'ending' },
+        { id: 'pb-10', num: 10, before: 'Would all ', after: ' please make their way to the starting line?', options: ['opponents', 'competitors'], answer: 'competitors' },
+      ];
+
+      const PART_C_ITEMS = [
+        {
+          id: 'pc-1',
+          num: 1,
+          firstSentence: "I don't know how you can stand getting up so early to go to the pool.",
+          keyword: 'put',
+          beforeGap: "I don't know how you can ",
+          afterGap: ' getting up so early to go to the pool.',
+          accepted: ['put up with'],
+        },
+        {
+          id: 'pc-2',
+          num: 2,
+          firstSentence: "I've finally started sorting out my postcard collection.",
+          keyword: 'round',
+          beforeGap: "I've finally ",
+          afterGap: ' sorting out my postcard collection.',
+          accepted: ['got round to'],
+        },
+        {
+          id: 'pc-3',
+          num: 3,
+          firstSentence: 'What did you do at the weekend?',
+          keyword: 'get',
+          beforeGap: 'What did you ',
+          afterGap: ' at the weekend?',
+          accepted: ['get up to'],
+        },
+        {
+          id: 'pc-4',
+          num: 4,
+          firstSentence: "I'm not so keen on skiing now I've discovered snowboarding.",
+          keyword: 'gone',
+          beforeGap: "I've ",
+          afterGap: ' skiing since I discovered snowboarding.',
+          accepted: ['gone off'],
+        },
+        {
+          id: 'pc-5',
+          num: 5,
+          firstSentence: "Why do you continue to have riding lessons if you can't afford them?",
+          keyword: 'on',
+          beforeGap: 'Why do you ',
+          afterGap: " having riding lessons if you can't afford them?",
+          accepted: ['keep on'],
+        },
+        {
+          id: 'pc-6',
+          num: 6,
+          firstSentence: "We can't delay the match any longer.",
+          keyword: 'put',
+          beforeGap: "We can't ",
+          afterGap: ' any longer.',
+          accepted: ['put off the match', 'put the match off'],
+        },
+      ];
+
+      const PART_E_ITEMS = [
+        { id: 'pe-1', num: 1, before: "Why don't you ", after: " a go? It's not difficult!", choices: { A: 'make', B: 'have', C: 'do', D: 'set' }, answer: 'B' },
+        { id: 'pe-2', num: 2, before: "Carl wasn't very good at mountain climbing as he's afraid of ", after: '.', choices: { A: 'highs', B: 'highness', C: 'heights', D: 'height' }, answer: 'C' },
+        { id: 'pe-3', num: 3, before: "There's little ", after: ' of our getting into the final.', choices: { A: 'opportunity', B: 'chance', C: 'luck', D: 'fortune' }, answer: 'B' },
+        { id: 'pe-4', num: 4, before: 'Rachel is mad ', after: ' the Eurovision Song Contest.', choices: { A: 'from', B: 'against', C: 'for', D: 'about' }, answer: 'D' },
+        { id: 'pe-5', num: 5, before: 'Just ', after: " your best - that's all anyone can ask of you.", choices: { A: 'do', B: 'make', C: 'be', D: 'have' }, answer: 'A' },
+        { id: 'pe-6', num: 6, before: "It's ", after: ' time you learned to swim.', choices: { A: 'big', B: 'tall', C: 'high', D: 'far' }, answer: 'C' },
+        { id: 'pe-7', num: 7, before: 'Grandma ', after: ' a lot of pleasure from gardening.', choices: { A: 'does', B: 'has', C: 'makes', D: 'gets' }, answer: 'D' },
+        { id: 'pe-8', num: 8, before: '', after: " your time - don't rush.", choices: { A: 'Tell', B: 'Find', C: 'Spend', D: 'Take' }, answer: 'D' },
+        { id: 'pe-9', num: 9, before: 'Each player takes it ', after: ' turn to roll the dice.', choices: { A: 'on', B: 'in', C: 'at', D: 'to' }, answer: 'B' },
+        { id: 'pe-10', num: 10, before: 'Time ', after: " so quickly when you're doing something enjoyable.", choices: { A: 'takes', B: 'spends', C: 'passes', D: 'finds' }, answer: 'C' },
+        { id: 'pe-11', num: 11, before: 'Our new coach is popular ', after: ' the whole team.', choices: { A: 'for', B: 'to', C: 'by', D: 'with' }, answer: 'D' },
+        { id: 'pe-12', num: 12, before: "She'd ", after: ' hours lying on her bed, reading.', choices: { A: 'spend', B: 'take', C: 'make', D: 'pass' }, answer: 'A' },
+        { id: 'pe-13', num: 13, before: "He'd been planning to leave the team the ", after: ' time, and hadn\'t told anyone.', choices: { A: 'complete', B: 'whole', C: 'total', D: 'full' }, answer: 'B' },
+        { id: 'pe-14', num: 14, before: "I'm not siding ", after: ' her because she\'s my sister, but because she\'s right.', choices: { A: 'from', B: 'for', C: 'to', D: 'with' }, answer: 'D' },
+      ];
+
+      const PART_F_ITEMS = [
+        { id: 'pf-1', num: 1, stem: "I'm not very fond ", ending: 'of playing in goal.' },
+        { id: 'pf-2', num: 2, stem: "She's interested ", ending: 'in playing for the school team.' },
+        { id: 'pf-3', num: 3, stem: 'You should concentrate ', ending: 'on getting fit.' },
+        { id: 'pf-4', num: 4, stem: 'I used to find it difficult ', ending: 'to find enough time to have any hobbies.' },
+        { id: 'pf-5', num: 5, stem: "Let's listen ", ending: 'to what the coach thinks first.' },
+        { id: 'pf-6', num: 6, stem: 'We stopped ', ending: 'to try to find the golf balls we\'d lost.' },
+        { id: 'pf-7', num: 7, stem: 'The bad weather stopped us ', ending: 'from finishing the game.' },
+      ];
+
+      // =========================================================================
+      // HELPERS
+      // =========================================================================
+
+      function normalizeText(value) {
+        return (value || '')
+          .toLowerCase()
+          .replace(/[.,!?;:'"()]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function getShuffledEndings(items) {
+        const endings = items.map((item) => item.ending);
+        for (let i = endings.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [endings[i], endings[j]] = [endings[j], endings[i]];
+        }
+        const samePositions = endings.filter((val, idx) => val === items[idx].ending).length;
+        if (samePositions === endings.length && endings.length > 1) {
+          [endings[0], endings[1]] = [endings[1], endings[0]];
+        }
+        return endings;
+      }
+
+      // =========================================================================
+      // RENDERERS
+      // =========================================================================
+
+      function renderTask1() {
+        const container = document.getElementById('task1-container');
+        container.innerHTML = '';
+
+        TASK1_ITEMS.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+          row.innerHTML = `
+            <div class="font-medium text-slate-900">
+              <span class="inline-block w-6 text-slate-500 font-semibold">${idx + 1}.</span>
+              <span class="font-semibold text-brand-700">${item.idiom}</span>
+            </div>
+            <select
+              id="${item.id}"
+              class="w-full sm:w-80 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              <option value="">-- Оберіть літеру (a–e) --</option>
+              ${item.options.map((opt) => `<option value="${opt.value}">${opt.label}</option>`).join('')}
+            </select>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      function renderTask2() {
+        const container = document.getElementById('task2-container');
+        container.innerHTML = '';
+
+        TASK2_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5';
+
+          const pillsHtml = TASK1_IDIOM_CHOICES.map((choice) => {
+            const safeId = `${item.id}-${choice.replace(/\s+/g, '-')}`;
+            return `
+              <label for="${safeId}" class="choice-pill inline-flex items-center cursor-pointer">
+                <input type="radio" id="${safeId}" name="${item.id}" value="${choice}" class="sr-only" />
+                <span class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-400">
+                  ${choice}
+                </span>
+              </label>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+              <span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>
+              <span>${item.before}</span>
+              <span class="inline-block px-2 py-0.5 mx-0.5 rounded bg-white border border-dashed border-stone-400 text-slate-400 text-xs sm:text-sm">__________</span>
+              <span>${item.after}</span>
+            </p>
+            <div class="flex flex-wrap gap-2" data-radio-group="${item.id}">
+              ${pillsHtml}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderTask3() {
+        const container = document.getElementById('task3-container');
+        container.innerHTML = '';
+
+        TASK3_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-sm sm:text-base text-slate-800 leading-relaxed';
+          row.innerHTML = `
+            <span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>
+            <span>${item.before}</span>
+            <input
+              type="text"
+              id="${item.id}"
+              autocomplete="off"
+              placeholder="word"
+              class="inline-block w-28 sm:w-32 mx-1 px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <span>${item.after}</span>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      function renderTask4() {
+        const container = document.getElementById('task4-container');
+        container.innerHTML = '';
+
+        TASK4_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between gap-3';
+
+          const optsHtml = item.options
+            .map((opt) => {
+              const rId = `${item.id}-${opt.replace(/\s+/g, '-')}`;
+              return `
+                <label for="${rId}" class="choice-pill flex-1 cursor-pointer">
+                  <input type="radio" id="${rId}" name="${item.id}" value="${opt}" class="sr-only" />
+                  <span class="block text-center px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-medium text-slate-700 hover:border-brand-400">
+                    ${opt}
+                  </span>
+                </label>
+              `;
+            })
+            .join('');
+
+          card.innerHTML = `
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                ${item.icon}
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Item ${item.num}</div>
+                <p class="text-sm sm:text-base font-medium text-slate-800">${item.prompt}</p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2" data-radio-group="${item.id}">
+              ${optsHtml}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderPartA() {
+        const b1 = document.getElementById('partA-box1-container');
+        b1.innerHTML = '';
+        PART_A_BOX1.forEach((item) => {
+          const div = document.createElement('div');
+          div.className = 'p-3 rounded-xl bg-stone-50 border border-stone-200 text-sm sm:text-base text-slate-800 leading-relaxed';
+          div.innerHTML = `
+            <span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>
+            <span>${item.before}</span>
+            <input
+              type="text"
+              id="${item.id}"
+              autocomplete="off"
+              placeholder="..."
+              class="inline-block w-28 sm:w-32 mx-1 px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <span>${item.after}</span>
+          `;
+          b1.appendChild(div);
+        });
+
+        const b2 = document.getElementById('partA-box2-container');
+        b2.innerHTML = '';
+        PART_A_BOX2.forEach((item) => {
+          const div = document.createElement('div');
+          div.className = 'p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-sm sm:text-base text-slate-800 leading-loose';
+          let html = `<span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>`;
+          item.segments.forEach((seg) => {
+            if (seg.type === 'text') {
+              html += `<span>${seg.value}</span>`;
+            } else {
+              html += `
+                <input
+                  type="text"
+                  id="${seg.blankId}"
+                  autocomplete="off"
+                  placeholder="..."
+                  class="inline-block w-28 sm:w-32 mx-1 px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                />
+              `;
+            }
+          });
+          div.innerHTML = html;
+          b2.appendChild(div);
+        });
+
+        const b3 = document.getElementById('partA-box3-container');
+        b3.innerHTML = '';
+        PART_A_BOX3.forEach((item) => {
+          const div = document.createElement('div');
+          div.className = 'p-3 rounded-xl bg-stone-50 border border-stone-200 text-sm sm:text-base text-slate-800 leading-relaxed';
+          div.innerHTML = `
+            <span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>
+            <span>${item.before}</span>
+            <input
+              type="text"
+              id="${item.id}"
+              autocomplete="off"
+              placeholder="..."
+              class="inline-block w-28 sm:w-32 mx-1 px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <span>${item.after}</span>
+          `;
+          b3.appendChild(div);
+        });
+      }
+
+      function renderPartB() {
+        const container = document.getElementById('partB-container');
+        container.innerHTML = '';
+
+        PART_B_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-xl bg-stone-50 border border-stone-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3';
+
+          const textPart = item.prefixBeforeNum
+            ? `<span class="font-bold text-slate-500 mr-1.5">${item.num}.</span><span class="inline-block px-2 py-0.5 mr-0.5 rounded bg-white border border-dashed border-stone-400 text-slate-400 text-xs sm:text-sm">______</span>${item.before}`
+            : `<span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>${item.before}<span class="inline-block px-2 py-0.5 mx-0.5 rounded bg-white border border-dashed border-stone-400 text-slate-400 text-xs sm:text-sm">______</span>${item.after}`;
+
+          const pillsHtml = item.options
+            .map((opt) => {
+              const rId = `${item.id}-${opt.replace(/\s+/g, '-')}`;
+              return `
+                <label for="${rId}" class="choice-pill inline-flex items-center cursor-pointer">
+                  <input type="radio" id="${rId}" name="${item.id}" value="${opt}" class="sr-only" />
+                  <span class="px-3.5 py-1.5 rounded-lg border border-stone-300 bg-white text-sm font-medium text-slate-700 hover:border-brand-400">
+                    ${opt}
+                  </span>
+                </label>
+              `;
+            })
+            .join('');
+
+          card.innerHTML = `
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${textPart}</p>
+            <div class="flex flex-wrap gap-2 shrink-0" data-radio-group="${item.id}">
+              ${pillsHtml}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderPartC() {
+        const container = document.getElementById('partC-container');
+        container.innerHTML = '';
+
+        PART_C_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-sm sm:text-base font-medium text-slate-900">
+                <span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>
+                ${item.firstSentence}
+              </p>
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand-800 font-bold text-xs sm:text-sm uppercase tracking-wide">
+                ${item.keyword}
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+              <span>${item.beforeGap}</span>
+              <input
+                type="text"
+                id="${item.id}"
+                autocomplete="off"
+                placeholder="2–5 words"
+                class="inline-block w-44 sm:w-56 mx-1 px-3 py-1 rounded-lg border border-stone-300 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+              <span>${item.afterGap}</span>
+            </p>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderPartE() {
+        const container = document.getElementById('partE-container');
+        container.innerHTML = '';
+
+        PART_E_ITEMS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2.5';
+
+          const choicesHtml = ['A', 'B', 'C', 'D']
+            .map((letter) => {
+              const rId = `${item.id}-${letter}`;
+              return `
+                <label for="${rId}" class="choice-pill inline-flex items-center cursor-pointer">
+                  <input type="radio" id="${rId}" name="${item.id}" value="${letter}" class="sr-only" />
+                  <span class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-medium text-slate-700 hover:border-brand-400">
+                    <strong class="mr-1">${letter}</strong> ${item.choices[letter]}
+                  </span>
+                </label>
+              `;
+            })
+            .join('');
+
+          card.innerHTML = `
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+              <span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>
+              <span>${item.before}</span>
+              <span class="inline-block px-2 py-0.5 mx-0.5 rounded bg-white border border-dashed border-stone-400 text-slate-400 text-xs sm:text-sm">___</span>
+              <span>${item.after}</span>
+            </p>
+            <div class="flex flex-wrap gap-2" data-radio-group="${item.id}">
+              ${choicesHtml}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderPartF() {
+        const container = document.getElementById('partF-container');
+        container.innerHTML = '';
+        const shuffledEndings = getShuffledEndings(PART_F_ITEMS);
+
+        PART_F_ITEMS.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-stone-50 border border-stone-200 flex flex-col md:flex-row md:items-center justify-between gap-2.5';
+          row.innerHTML = `
+            <p class="text-sm sm:text-base text-slate-800 font-medium">
+              <span class="font-bold text-slate-500 mr-1.5">${item.num}.</span>
+              <span>${item.stem}</span>
+              <span class="inline-block px-2 py-0.5 mx-0.5 rounded bg-white border border-dashed border-stone-400 text-slate-400 text-xs">___</span>
+            </p>
+            <select
+              id="${item.id}"
+              class="w-full md:w-80 lg:w-96 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              <option value="">-- Оберіть закінчення речення --</option>
+              ${shuffledEndings.map((end) => `<option value="${end}">${end}</option>`).join('')}
+            </select>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      // =========================================================================
+      // PROGRESS & GRADING
+      // =========================================================================
+
+      function getQuestionList() {
+        const list = [];
+        TASK1_ITEMS.forEach((i) => list.push({ type: 'select', id: i.id }));
+        TASK2_ITEMS.forEach((i) => list.push({ type: 'radio', name: i.id }));
+        TASK3_ITEMS.forEach((i) => list.push({ type: 'text', id: i.id }));
+        TASK4_ITEMS.forEach((i) => list.push({ type: 'radio', name: i.id }));
+
+        PART_A_BOX1.forEach((i) => list.push({ type: 'text', id: i.id }));
+        PART_A_BOX2[0].segments.forEach((seg) => {
+          if (seg.type === 'blank') list.push({ type: 'text', id: seg.blankId });
+        });
+        PART_A_BOX3.forEach((i) => list.push({ type: 'text', id: i.id }));
+
+        PART_B_ITEMS.forEach((i) => list.push({ type: 'radio', name: i.id }));
+        PART_C_ITEMS.forEach((i) => list.push({ type: 'text', id: i.id }));
+        PART_E_ITEMS.forEach((i) => list.push({ type: 'radio', name: i.id }));
+        PART_F_ITEMS.forEach((i) => list.push({ type: 'select', id: i.id }));
+        return list;
+      }
+
+      function updateAnsweredCounter() {
+        const list = getQuestionList();
+        let answered = 0;
+
+        list.forEach((q) => {
+          if (q.type === 'text') {
+            const el = document.getElementById(q.id);
+            if (el && el.value.trim() !== '') answered++;
+          } else if (q.type === 'select') {
+            const el = document.getElementById(q.id);
+            if (el && el.value !== '') answered++;
+          } else if (q.type === 'radio') {
+            if (document.querySelector(`input[name="${q.name}"]:checked`)) answered++;
+          }
+        });
+
+        document.getElementById('answered-count').textContent = String(answered);
+        document.getElementById('total-items-count').textContent = String(list.length);
+      }
+
+      function clearFeedbackStyles() {
+        document.querySelectorAll('.graded-correct, .graded-wrong').forEach((el) => {
+          el.classList.remove('graded-correct', 'graded-wrong');
+        });
+        document.querySelectorAll('.graded-correct-pill, .graded-wrong-pill').forEach((el) => {
+          el.classList.remove('graded-correct-pill', 'graded-wrong-pill');
+        });
+      }
+
+      function markText(id, ok) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('graded-correct', 'graded-wrong');
+        el.classList.add(ok ? 'graded-correct' : 'graded-wrong');
+      }
+
+      function markSelect(id, ok) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('graded-correct', 'graded-wrong');
+        el.classList.add(ok ? 'graded-correct' : 'graded-wrong');
+      }
+
+      function markRadioGroup(name, ok) {
+        const group = document.querySelector(`[data-radio-group="${name}"]`);
+        if (!group) return;
+        group.querySelectorAll('label.choice-pill').forEach((pill) => {
+          pill.classList.remove('graded-correct-pill', 'graded-wrong-pill');
+        });
+        const checked = group.querySelector('input[type="radio"]:checked');
+        if (checked) {
+          const pill = checked.closest('label.choice-pill');
+          if (pill) pill.classList.add(ok ? 'graded-correct-pill' : 'graded-wrong-pill');
+        } else if (!ok) {
+          group.querySelectorAll('label.choice-pill').forEach((pill) => {
+            pill.classList.add('graded-wrong-pill');
+          });
+        }
+      }
+
+      function gradeAll() {
+        clearFeedbackStyles();
+        const sections = [];
+
+        // Task One
+        let t1Score = 0;
+        TASK1_ITEMS.forEach((item) => {
+          const el = document.getElementById(item.id);
+          const ok = Boolean(el && el.value === item.answer);
+          if (ok) t1Score++;
+          markSelect(item.id, ok);
+        });
+        sections.push({ key: 'task1', label: 'Task One (Idioms Matching)', score: t1Score, total: TASK1_ITEMS.length });
+
+        // Task Two
+        let t2Score = 0;
+        TASK2_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          const ok = Boolean(checked && checked.value === item.answer);
+          if (ok) t2Score++;
+          markRadioGroup(item.id, ok);
+        });
+        sections.push({ key: 'task2', label: 'Task Two (Idioms in Sentences)', score: t2Score, total: TASK2_ITEMS.length });
+
+        // Task Three
+        let t3Score = 0;
+        TASK3_ITEMS.forEach((item) => {
+          const el = document.getElementById(item.id);
+          const val = normalizeText(el ? el.value : '');
+          const ok = item.accepted.some((ans) => normalizeText(ans) === val);
+          if (ok) t3Score++;
+          markText(item.id, ok);
+        });
+        sections.push({ key: 'task3', label: 'Task Three (Missing Words)', score: t3Score, total: TASK3_ITEMS.length });
+
+        // Task Four
+        let t4Score = 0;
+        TASK4_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          const ok = Boolean(checked && checked.value === item.answer);
+          if (ok) t4Score++;
+          markRadioGroup(item.id, ok);
+        });
+        sections.push({ key: 'task4', label: 'Task Four (Situations & Phrases)', score: t4Score, total: TASK4_ITEMS.length });
+
+        // Part A
+        let paScore = 0;
+        let paTotal = 0;
+        PART_A_BOX1.forEach((item) => {
+          paTotal++;
+          const el = document.getElementById(item.id);
+          const val = normalizeText(el ? el.value : '');
+          const ok = item.accepted.some((ans) => normalizeText(ans) === val);
+          if (ok) paScore++;
+          markText(item.id, ok);
+        });
+        PART_A_BOX2[0].segments.forEach((seg) => {
+          if (seg.type === 'blank') {
+            paTotal++;
+            const el = document.getElementById(seg.blankId);
+            const val = normalizeText(el ? el.value : '');
+            const ok = seg.accepted.some((ans) => normalizeText(ans) === val);
+            if (ok) paScore++;
+            markText(seg.blankId, ok);
+          }
+        });
+        PART_A_BOX3.forEach((item) => {
+          paTotal++;
+          const el = document.getElementById(item.id);
+          const val = normalizeText(el ? el.value : '');
+          const ok = item.accepted.some((ans) => normalizeText(ans) === val);
+          if (ok) paScore++;
+          markText(item.id, ok);
+        });
+        sections.push({ key: 'partA', label: 'Part A (Word Boxes)', score: paScore, total: paTotal });
+
+        // Part B
+        let pbScore = 0;
+        PART_B_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          const ok = Boolean(checked && checked.value === item.answer);
+          if (ok) pbScore++;
+          markRadioGroup(item.id, ok);
+        });
+        sections.push({ key: 'partB', label: 'Part B (Word Choice)', score: pbScore, total: PART_B_ITEMS.length });
+
+        // Part C
+        let pcScore = 0;
+        PART_C_ITEMS.forEach((item) => {
+          const el = document.getElementById(item.id);
+          const val = normalizeText(el ? el.value : '');
+          const ok = item.accepted.some((ans) => normalizeText(ans) === val);
+          if (ok) pcScore++;
+          markText(item.id, ok);
+        });
+        sections.push({ key: 'partC', label: 'Part C (Phrasal Verbs)', score: pcScore, total: PART_C_ITEMS.length });
+
+        // Part E
+        let peScore = 0;
+        PART_E_ITEMS.forEach((item) => {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          const ok = Boolean(checked && checked.value === item.answer);
+          if (ok) peScore++;
+          markRadioGroup(item.id, ok);
+        });
+        sections.push({ key: 'partE', label: 'Part E (Multiple Choice A–D)', score: peScore, total: PART_E_ITEMS.length });
+
+        // Part F
+        let pfScore = 0;
+        PART_F_ITEMS.forEach((item) => {
+          const el = document.getElementById(item.id);
+          const ok = Boolean(el && el.value === item.ending);
+          if (ok) pfScore++;
+          markSelect(item.id, ok);
+        });
+        sections.push({ key: 'partF', label: 'Part F (Sentence Matching)', score: pfScore, total: PART_F_ITEMS.length });
+
+        const grandTotal = sections.reduce((sum, s) => sum + s.score, 0);
+        const grandMax = sections.reduce((sum, s) => sum + s.total, 0);
+        const grandPct = grandMax > 0 ? Math.round((grandTotal / grandMax) * 100) : 0;
+
+        document.getElementById('total-score-text').textContent = `${grandTotal} / ${grandMax}`;
+        document.getElementById('total-percent-text').textContent = `${grandPct}%`;
+        document.getElementById('progress-label').textContent = `${grandPct}%`;
+        document.getElementById('overall-progress-bar').style.width = `${grandPct}%`;
+
+        const breakdownGrid = document.getElementById('breakdown-grid');
+        breakdownGrid.innerHTML = '';
+
+        sections.forEach((sec) => {
+          const pct = sec.total > 0 ? Math.round((sec.score / sec.total) * 100) : 0;
+
+          const badge = document.getElementById(`badge-${sec.key}`);
+          if (badge) {
+            badge.textContent = `${sec.score} / ${sec.total} (${pct}%)`;
+            badge.className =
+              pct >= 80
+                ? 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 shrink-0'
+                : pct >= 50
+                ? 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 shrink-0'
+                : 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800 shrink-0';
+          }
+
+          const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+          const card = document.createElement('div');
+          card.className = 'p-4 rounded-xl bg-stone-50 border border-stone-200 flex flex-col justify-between gap-2.5';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-semibold text-sm text-slate-900">${sec.label}</div>
+              <div class="text-sm font-extrabold text-slate-800 shrink-0">${sec.score} / ${sec.total}</div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-medium text-slate-500">
+                <span>Результат</span>
+                <span class="font-bold text-slate-700">${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+          breakdownGrid.appendChild(card);
+        });
+
+        const panel = document.getElementById('results-panel');
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function resetAll() {
+        document.querySelectorAll('input[type="text"]').forEach((inp) => {
+          inp.value = '';
+        });
+        document.querySelectorAll('input[type="radio"]').forEach((rad) => {
+          rad.checked = false;
+        });
+        document.querySelectorAll('select').forEach((sel) => {
+          sel.selectedIndex = 0;
+        });
+
+        clearFeedbackStyles();
+
+        const totalsMap = {
+          task1: TASK1_ITEMS.length,
+          task2: TASK2_ITEMS.length,
+          task3: TASK3_ITEMS.length,
+          task4: TASK4_ITEMS.length,
+          partA: PART_A_BOX1.length + 3 + PART_A_BOX3.length,
+          partB: PART_B_ITEMS.length,
+          partC: PART_C_ITEMS.length,
+          partE: PART_E_ITEMS.length,
+          partF: PART_F_ITEMS.length,
+        };
+
+        Object.entries(totalsMap).forEach(([key, total]) => {
+          const badge = document.getElementById(`badge-${key}`);
+          if (badge) {
+            badge.textContent = `0 / ${total}`;
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-700 shrink-0';
+          }
+        });
+
+        document.getElementById('results-panel').classList.add('hidden');
+        updateAnsweredCounter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // INITIALIZATION
+      // =========================================================================
+
+      function init() {
+        renderTask1();
+        renderTask2();
+        renderTask3();
+        renderTask4();
+        renderPartA();
+        renderPartB();
+        renderPartC();
+        renderPartE();
+        renderPartF();
+
+        updateAnsweredCounter();
+
+        document.addEventListener('input', updateAnsweredCounter);
+        document.addEventListener('change', updateAnsweredCounter);
+        document.getElementById('check-answers-btn').addEventListener('click', gradeAll);
+        document.getElementById('reset-btn').addEventListener('click', resetAll);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
