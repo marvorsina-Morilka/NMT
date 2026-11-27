@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMT-1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF7F3',
+            surface: '#FFFFFF',
+            ink: '#1C1917',
+            muted: '#57534E',
+            nmt: '#0F766E',
+            nmtDark: '#115E59',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F3;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .passage-copy {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.13rem;
+      line-height: 1.9;
+    }
+
+    .gap-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.85rem;
+      height: 1.5rem;
+      padding: 0 0.45rem;
+      margin: 0 0.16rem;
+      border-radius: 0.45rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background-color: #CCFBF1;
+      color: #115E59;
+      border: 1px solid #5EEAD4;
+      vertical-align: baseline;
+    }
+
+    .field-select {
+      transition: all 0.15s ease;
+    }
+
+    .field-select:focus {
+      outline: none;
+      border-color: #0F766E;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-teal-200 selection:text-teal-950">
+  <!-- Липка верхня панель з навігацією та прогресом -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center font-extrabold text-sm shadow-2xs">
+          NMT
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">NMT-1</h1>
+          <p class="text-xs text-stone-500">Сертифікаційна робота з англійської мови • Reading та Use of English</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Навігація по завданнях" class="hidden lg:flex items-center gap-1.5 text-xs font-medium">
+          <a href="#task-1" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-950 text-stone-700 transition">Task 1</a>
+          <a href="#task-2" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-950 text-stone-700 transition">Task 2</a>
+          <a href="#task-3" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-950 text-stone-700 transition">Task 3</a>
+          <a href="#task-4" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-950 text-stone-700 transition">Task 4</a>
+          <a href="#task-5" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-teal-100 hover:text-teal-950 text-stone-700 transition">Task 5</a>
+        </nav>
+
+        <div class="px-3.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-950 flex items-center gap-1.5">
+          <span>Заповнено:</span>
+          <span id="answered-counter">0 / 27</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Вступна картка -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs">
+      <div class="space-y-1.5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">
+          5 завдань • 27 балів максимум
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Виконайте завдання та натисніть «Перевірити» внизу сторінки</h2>
+        <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
+          Усі тексти, оголошення, запитання та варіанти відповідей подано англійською мовою відповідно до сертифікаційної роботи. Після натискання кнопки «Перевірити» ви побачите загальний бал, відсоток і детальну розбивку по кожному завданню.
+        </p>
+      </div>
+    </section>
+
+    <!-- Контейнер для завдань -->
+    <div id="tasks-container" class="space-y-8"></div>
+
+    <!-- Сповіщення про незаповнені пункти або помилки -->
+    <div id="status-banner" class="hidden rounded-2xl p-4 border text-sm font-medium" role="alert"></div>
+
+    <!-- Кнопки дій внизу -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-stone-900">Завершили виконання роботи?</h3>
+        <p class="text-sm text-stone-500">Натисніть «Перевірити», щоб отримати загальний бал, відсоток і розбивку по завданнях.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="reset-btn"
+          type="button"
+          class="px-4 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Скинути
+        </button>
+        <button
+          id="check-btn"
+          type="button"
+          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </section>
+
+    <!-- Блок результатів після перевірки -->
+    <section id="results-section" class="hidden bg-white rounded-2xl border-2 border-teal-700/35 p-6 sm:p-8 shadow-md space-y-6" aria-live="polite">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-stone-200 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">
+            Підсумок роботи
+          </span>
+          <h2 class="text-2xl font-extrabold text-stone-900 mt-2">Результати — NMT-1</h2>
+          <p id="results-summary-note" class="text-sm text-stone-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-5 bg-teal-50/90 border border-teal-200 rounded-2xl px-6 py-4 self-start lg:self-auto">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Загальний бал</div>
+            <div id="total-score-val" class="text-2xl sm:text-3xl font-extrabold text-stone-900">0 / 27</div>
+          </div>
+          <div class="h-11 w-px bg-teal-200"></div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Відсоток</div>
+            <div id="total-percent-val" class="text-2xl sm:text-3xl font-extrabold text-teal-800">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-stone-900 mb-4">Розбивка по завданнях</h3>
+        <div id="breakdown-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400">
+    NMT-1 • Сертифікаційна робота з англійської мови
+  </footer>
+
+  <script>
+    /**
+     * Безпечне екранування спецсимволів HTML.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Нормалізація рядка для порівняння відповідей.
+     */
+    function norm(v) {
+      return String(v || '').trim().toLowerCase();
+    }
+
+    /**
+     * Дані всіх 5 завдань з файлу `nmt -1.pdf`:
+     * - Task 1 (1–5): 5 оголошень -> зіставлення з варіантами A–K (5 балів)
+     * - Task 2 (6–10): 5 запитань за текстом про хоакси -> вибір варіанта (5 балів)
+     * - Task 3 (11–15): 5 пронумерованих уривків (11)–(15) -> підбір заголовка/суті з A–H (5 балів)
+     * - Task 4 (17–22): 6 пропусків 17–22 у тексті "Street Games" -> вибір з A–H (6 балів)
+     * - Task 5 (23–32): 10 пропусків 23–32 у тексті "The red squirrel" -> вибір a/b/c/d (10 балів)
+     * Загальний максимум балів: 5 + 5 + 5 + 6 + 10 = 31 бал?
+     * Перевіримо кількість пунктів у кожному завданні:
+     * Task 1: 5 пунктів (1–5)
+     * Task 2: 5 пунктів (6–10)
+     * Task 3: 5 пунктів (11–15)
+     * Task 4: 6 пунктів (17–22)
+     * Task 5: 10 пунктів (23–32)
+     * Сума: 5 + 5 + 5 + 6 + 10 = 31 бал.
+     */
+    const TASKS = [
+      {
+        id: 'task-1',
+        number: 1,
+        sectionLabel: 'Частина "Читання" • Reading',
+        title: 'Task 1 — Advertisements Matching (1–5)',
+        instruction: 'Read the advertisements below. Match choices (A–K) to (1–5). There are extra choices you do not need to use.',
+        kind: 'ads-match',
+        choices: {
+          A: 'Theatrical performance',
+          B: 'Pets exhibition',
+          C: 'Animal shelter',
+          D: 'A Health Spa',
+          E: 'Real estate',
+          F: 'Upcoming gigs and tours',
+          J: 'Live Music Festival',
+          K: 'Occupation'
+        },
+        ads: [
+          {
+            num: 1,
+            header: 'HOUSE for RENT',
+            body: '3 BEDROOM, 2 BATH, ETS HEATERS. $650 A MONTH / $250 SECURITY DEPOSIT TO BE PAID WITH FIRST MONTH\'S RENT. CLOSE TO RAMSEY PARK AND SCHOOLS. REFERENCES REQUIRED. NO PETS / NO SMOKING. CONTACT EAGAR TOWN HALL 928-333-4128.'
+          },
+          {
+            num: 2,
+            header: 'MIDDLEWEIGHT TO SENIOR BRANDING & PACKAGING DESIGNERS WANTED!',
+            body: 'Got so much skill it\'s falling out your pockets? Sick of working for an uninspiring agency? Would rather be part of a smaller, highly creative team? Robot Food is taking over and we\'re looking for designers. Send a brief portfolio and CV to IWOULDRATHERBE@ROBOT-FOOD.COM.'
+          },
+          {
+            num: 3,
+            header: 'EVERY GIANT RIVER OTTER HAS A HOME. JUST NOT YOURS.',
+            body: 'Rainforest of the Americas at the LA Zoo. See Giant River Otters and other wildlife species in habitats inspired by the rainforests of the Americas.'
+          },
+          {
+            num: 4,
+            header: 'OFFICIAL LONDON THEATRE SHOW GUIDE (16–29 OCTOBER)',
+            body: 'Includes London Underground map. Discover plays, musicals, and stage productions across London theatres, including shows at Southbank and West End venues.'
+          },
+          {
+            num: 5,
+            header: 'COLDPLAY — MUSIC OF THE SPHERES WORLD TOUR',
+            body: 'Kai Tak Stadium, Hong Kong • 9, 11 & 12 April 2025. Mystery Guest to be announced. Moon Music — the new album.'
+          }
+        ],
+        items: [
+          { num: 1, answer: 'E' },
+          { num: 2, answer: 'K' },
+          { num: 3, answer: 'C' },
+          { num: 4, answer: 'A' },
+          { num: 5, answer: 'F' }
+        ]
+      },
+      {
+        id: 'task-2',
+        number: 2,
+        sectionLabel: 'Частина "Читання" • Reading',
+        title: 'Task 2 — Historical Hoaxes & Sites (6–10)',
+        instruction: 'Read the text below. For questions (6–10) choose the correct answer (a, b or c).',
+        kind: 'reading-mc',
+        passageParagraphs: [
+          'For centuries, people have tried to make money or to look important with hoaxes about anything, from fake discoveries to made-up stories about creatures.',
+          '<strong>The Piltdown Man:</strong> Charles Dawson was passionate about archaeology – the study of ancient cultures by looking for and examining their buildings, tools, and bones. In 1912, he announced that he had found the creature that developed from monkeys into humans. He claimed to have discovered part of a skull – the bones in our heads – that looked human-like among a pile of small stones near Piltdown village in Sussex, England. Dawson and a fossil expert at the Natural History Museum worked together and found more pieces of bones and some simple tools in the area. They thought all these belonged to the same person. After putting the pieces of bones together, they suggested that this showed evidence of a human living about 500,000 years ago. But in 1949, an expert at the Natural History Museum used special tests and found out that the Piltdown remains were only 50,000 years old. This meant that the Piltdown Man couldn\'t be the missing link between monkeys and humans because humans had already evolved into their current form by then. It was also found that the bones were from two different species, a human and a large type of monkey. Under the microscope, it was possible to see that someone had filed them down to make them look human. They also found out that many of the Piltdown site discoveries had been artificially painted to match the colour of the local stones.',
+          '<strong>The Fiji Mermaids:</strong> The Fiji mermaids, also known as Feejee mermaids, are nothing like the beautiful, enchanting creatures you might imagine from fantasy films: they are ugly, scary, and quite small – about 30 to 45 cm. Instead of gracefully swimming through clear blue waters, they often appear as if they\'re coming out of a nightmare. P.T. Barnum, a famous showman, played a big part in the fame of Fiji mermaids. It is said that he bought the original mermaid from a fisherman in Japan for his circus. In 1842, Barnum advertised three mermaids at his American Museum in New York, but what people saw inside was shocking – a creature with the body of a fish and the head of a monkey. Despite, or perhaps because of, this strange display, the mermaid became very popular. In reality, these creatures were fake. They were formed by putting together the front body of a monkey and the tail of a fish.',
+          '<strong>America\'s Stonehenge:</strong> "America\'s Stonehenge" is an intricate network of stone structures in North Salem, New Hampshire, believed to have been built by an ancient civilisation. It\'s evident that a native society lived in this area, with carbon dating indicating that some parts of the site could be as old as 4,000 years. Some believe that pre-Columbian European migrants may have built this site for religious rituals and ceremonies, although no objects and tools from the Bronze Age have been found in North America. The belief in ancient European colonisation in America dates back to the 19th century and has been popularised by various individuals, including archaeologist William Goodwin and author Barry Fell. However, their claims have been dismissed by a wide group of archaeologists due to the lack of reliable evidence. It was thought that it was Goodwin who built the site to recreate ancient megalithic structures.'
+        ],
+        items: [
+          {
+            num: 6,
+            question: '________ is a hoax involving remains less old than initially believed.',
+            options: {
+              a: 'The Piltdown man',
+              b: 'The Fiji mermaid',
+              c: "America's Stonehenge"
+            },
+            answer: 'a'
+          },
+          {
+            num: 7,
+            question: 'Some believe that the origin of ________ is authentic even without scientific proof.',
+            options: {
+              a: 'The Piltdown man',
+              b: 'The Fiji mermaid',
+              c: "America's Stonehenge"
+            },
+            answer: 'c'
+          },
+          {
+            num: 8,
+            question: '________ is a hoax that relied on the discovery of ancient human remains.',
+            options: {
+              a: 'The Piltdown man',
+              b: 'The Fiji mermaid',
+              c: "America's Stonehenge"
+            },
+            answer: 'a'
+          },
+          {
+            num: 9,
+            question: '________ was created with the purpose to attract an audience.',
+            options: {
+              a: 'The Piltdown man',
+              b: 'The Fiji mermaid',
+              c: "America's Stonehenge"
+            },
+            answer: 'b'
+          },
+          {
+            num: 10,
+            question: 'A community of experts rejected the beliefs about ________.',
+            options: {
+              a: 'The Piltdown man',
+              b: 'The Fiji mermaid',
+              c: "America's Stonehenge"
+            },
+            answer: 'c'
+          }
+        ]
+      },
+      {
+        id: 'task-3',
+        number: 3,
+        sectionLabel: 'Частина "Читання" • Reading',
+        title: 'Task 3 — Paragraphs & Summaries Matching (11–15)',
+        instruction: 'Read the paragraphs (11)–(15) below. Match choices (A–H) to (11–15). There are three choices you do not need.',
+        kind: 'paragraphs-match',
+        choices: {
+          A: 'Preservatives and coloring added.',
+          B: 'Focus on the knowledge from books.',
+          C: 'Measures applied to be protected from danger, risk, or injury.',
+          D: 'Efficiency and pleasure in people\'s working environment.',
+          E: 'The young enjoy playing games.',
+          F: 'Reliant on visual perception.',
+          G: 'Toiling for every day needs.',
+          H: 'All cartoons are bad.'
+        },
+        paragraphs: [
+          {
+            num: 11,
+            text: 'Man has added extraneous substances to his food since prehistoric times. Salt and spices are the oldest food additives we know of, used by prehistoric man to preserve his meat and fish, and to make the taste more interesting. Today, the substances, natural and synthetic, added to food run into thousands. Most of the foods we buy contain one or more additives.'
+          },
+          {
+            num: 12,
+            text: 'In most developing countries, two-thirds or more of the people live in rural areas, with few, if any, of the services the city-dweller takes for granted. Water taps in houses, for example, are almost unknown. At best, there may be a village well. Often the only source of water is a lake or a stream, perhaps several kilometers away. The drudgery of water-carrying can take up the better part of every day.'
+          },
+          {
+            num: 13,
+            text: 'It is not necessary to emphasize the enormous restrictions that blindness imposes upon the ordinary procedures of earning a living: we\'re only too well aware that we\'re in general more dependent on sight than on smell, touch or hearing. But it\'s worth pointing out that sight affects the knowledge of the world we receive through our other senses.'
+          },
+          {
+            num: 14,
+            text: 'Mankind is always searching for a better life. One way of improving it is to plan work so that it corresponds to the capacities and needs of the worker. Ergonomics is concerned with fitting work to man. It doesn\'t limit its goal to the elimination of physical hazards to health, but aims at making the work more satisfying to the worker.'
+          },
+          {
+            num: 15,
+            text: 'People need to be made far more aware of safety in ordinary everyday situations – a classic example, of course, is the child reaching for the bottle of tablets Mum forgot to lock away – and it seems to me that the cinema would be the ideal place in which to get the message across. A film about safety tucked at the end of the forthcoming attractions and advertisements would then be seen by a large section of the population.'
+          }
+        ],
+        items: [
+          { num: 11, answer: 'A' },
+          { num: 12, answer: 'G' },
+          { num: 13, answer: 'F' },
+          { num: 14, answer: 'D' },
+          { num: 15, answer: 'C' }
+        ]
+      },
+      {
+        id: 'task-4',
+        number: 4,
+        sectionLabel: 'Частина "Читання" • Reading',
+        title: 'Task 4 — Street Games Gap-Fill (17–22)',
+        instruction: 'Read the text below. Choose from (A–H) the one which fits best each space (17–22). There are two choices you do not need to use.',
+        kind: 'text-gap-select',
+        choices: {
+          A: 'that they would like the chance to try more sporting activities, but that they can\'t afford to;',
+          B: 'exactly what they are looking for – the chance to enjoy sport;',
+          C: 'a more timid and shy child is likely to get better at a sport where she/he has to relate to peers;',
+          D: 'since 2007 we have been using it to improve the lives of countless young people;',
+          E: 'they would like to be involved in,',
+          F: 'except for netball rather than football,',
+          G: 'players cheat or bend the rules to get an advantage in a game;',
+          H: 'to look after and coach the younger children.'
+        },
+        textTemplate: [
+          '<strong>Who are we?</strong> Street Games is a sports charity that changes lives and communities. We are proud to give young people <span class="gap-badge">17</span> give back to their communities and aspire to greater things. Seventy-one percent of young people have said <span class="gap-badge">18</span>',
+          '<strong>What do we do?</strong> \'Doorstep Sport\' is what we do – we bring sport close to home in disadvantaged communities, at the right time, for the right price and in the right style. Sport is great! It provides fitness, fun and friendship opportunities, and <span class="gap-badge">19</span> It teaches them skills and knowledge which they can then use to make their own way in life.',
+          '<strong>What do we offer?</strong> We have been speaking to a lot of young people about sports <span class="gap-badge">20</span> and these are the answers: boys between the ages of 16 and 19 have voted for playing football, badminton and tennis, going swimming, cycling, running and going to the gym and doing adventure sports. The girls have chosen similarly, <span class="gap-badge">21</span> plus dance and fitness classes. Multi-sports sessions have also proved popular with everyone.',
+          '<strong>What do we want?</strong> We are bringing sport to your neighbourhood, and we need some assistance. We are looking for young volunteers for this task. We need young people both to take part in our wonderful sporting activities and also <span class="gap-badge">22</span> So, if you are aged 16–19, contact us if you would like to be involved. We need YOU!'
+        ],
+        items: [
+          { num: 17, answer: 'B' },
+          { num: 18, answer: 'A' },
+          { num: 19, answer: 'C' },
+          { num: 20, answer: 'E' },
+          { num: 21, answer: 'F' },
+          { num: 22, answer: 'H' }
+        ]
+      },
+      {
+        id: 'task-5',
+        number: 5,
+        sectionLabel: 'Частина "Використання мови" • Use of English',
+        title: 'Task 5 — The Red Squirrel (23–32)',
+        instruction: 'Read the text below. For questions (23–32) choose the correct option (a, b, c or d).',
+        kind: 'use-of-english',
+        passageTemplate:
+          'The red squirrel had almost disappeared from our local area until someone noticed a family of them in a park in our town and I got a call. Animals are excellent <span class="gap-badge">23</span> matter for local news. As a photojournalist, I <span class="gap-badge">24</span> the opportunity to follow this story and I was there with my camera the next day. I <span class="gap-badge">25</span> some great images of the squirrels near the tree. I wanted to <span class="gap-badge">26</span> the feeling that the squirrels were living wild, so back in the studio, I <span class="gap-badge">27</span> the images to exclude people in the park. There <span class="gap-badge">28</span> a lot of red squirrels at one time, so what has happened to them? Since I published my story, many people <span class="gap-badge">29</span> that. It turned <span class="gap-badge">30</span> that one of these readers was a scientist: she got in touch because she wanted to do some research on the squirrels and needed a few more facts from me. No sooner <span class="gap-badge">31</span> them than she went to the park with a group of students and began research on the squirrel. Whatever happens, we hope it <span class="gap-badge">32</span>',
+        items: [
+          {
+            num: 23,
+            options: { a: 'topic', b: 'interest', c: 'object', d: 'subject' },
+            answer: 'd'
+          },
+          {
+            num: 24,
+            options: { a: 'found', b: 'seized', c: 'caught', d: 'received' },
+            answer: 'b'
+          },
+          {
+            num: 25,
+            options: { a: 'trapped', b: 'held', c: 'captured', d: 'caught' },
+            answer: 'c'
+          },
+          {
+            num: 26,
+            options: { a: 'exhaust', b: 'express', c: 'evoke', d: 'expose' },
+            answer: 'c'
+          },
+          {
+            num: 27,
+            options: { a: 'shot', b: 'cropped', c: 'created', d: 'reduced' },
+            answer: 'b'
+          },
+          {
+            num: 28,
+            options: { a: 'would be', b: 'used to be', c: 'were being', d: 'could be' },
+            answer: 'b'
+          },
+          {
+            num: 29,
+            options: { a: 'are asking', b: 'asked', c: 'were asking', d: 'have been asking' },
+            answer: 'd'
+          },
+          {
+            num: 30,
+            options: { a: 'on', b: 'into', c: 'out', d: 'up' },
+            answer: 'c'
+          },
+          {
+            num: 31,
+            options: { a: 'had she got', b: 'she had got', c: 'she got', d: 'she was getting' },
+            answer: 'a'
+          },
+          {
+            num: 32,
+            options: { a: 'is going to continue', b: 'will continue', c: 'will be continuing', d: 'will have continued' },
+            answer: 'b'
+          }
+        ]
+      }
+    ];
+
+    // Стан відповідей користувача та прапорець перевірки
+    const answers = {};
+    let submitted = false;
+
+    function keyOf(taskId, num) {
+      return `${taskId}__${num}`;
+    }
+
+    function getTotalQuestions() {
+      return TASKS.reduce((sum, t) => sum + t.items.length, 0);
+    }
+
+    function getAnsweredCount() {
+      let c = 0;
+      TASKS.forEach((t) => {
+        t.items.forEach((it) => {
+          if (answers[keyOf(t.id, it.num)]) c += 1;
+        });
+      });
+      return c;
+    }
+
+    function updateProgressCounter() {
+      const el = document.getElementById('answered-counter');
+      if (el) el.textContent = `${getAnsweredCount()} / ${getTotalQuestions()}`;
+    }
+
+    function showBanner(msg, variant = 'warning') {
+      const banner = document.getElementById('status-banner');
+      if (!banner) return;
+      const styles = {
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        info: 'bg-sky-50 border-sky-200 text-sky-900'
+      };
+      banner.className = `rounded-2xl p-4 border text-sm font-medium ${styles[variant] || styles.warning}`;
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('status-banner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.textContent = '';
+      }
+    }
+
+    function renderSelectOptions(choicesObj, selectedVal) {
+      return Object.entries(choicesObj)
+        .map(([code, label]) => {
+          const isSel = selectedVal === code;
+          return `<option value="${escapeHtml(code)}" ${isSel ? 'selected' : ''}>${escapeHtml(code)} — ${escapeHtml(label)}</option>`;
+        })
+        .join('');
+    }
+
+    function renderTaskBody(task) {
+      if (task.kind === 'ads-match') {
+        const choicesLegend = `
+          <div class="mb-6 p-4 rounded-xl bg-teal-50/75 border border-teal-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-900 mb-2.5">Choices (A–K):</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs sm:text-sm text-stone-800">
+              ${Object.entries(task.choices)
+                .map(
+                  ([code, text]) => `
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-extrabold text-teal-800">${code}.</span>
+                    <span>${escapeHtml(text)}</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        const adsGrid = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${task.ads
+              .map((ad) => {
+                const k = keyOf(task.id, ad.num);
+                const val = answers[k] || '';
+                return `
+                  <div id="box-${k}" class="rounded-xl border border-stone-200 bg-stone-50/75 p-4 flex flex-col justify-between gap-4 transition">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded-full">
+                          Ad ${ad.num}
+                        </span>
+                        <span id="badge-${k}" class="text-xs font-extrabold hidden"></span>
+                      </div>
+                      <h3 class="text-sm font-bold text-stone-900 mb-1.5">${escapeHtml(ad.header)}</h3>
+                      <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${escapeHtml(ad.body)}</p>
+                    </div>
+
+                    <div>
+                      <label for="sel-${k}" class="block text-xs font-semibold text-stone-600 mb-1">Match choice:</label>
+                      <select
+                        id="sel-${k}"
+                        data-key="${k}"
+                        class="field-select match-select w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-stone-900"
+                      >
+                        <option value="">Choose A–K...</option>
+                        ${renderSelectOptions(task.choices, val)}
+                      </select>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${choicesLegend}${adsGrid}`;
+      }
+
+      if (task.kind === 'reading-mc') {
+        const passageHtml = `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6 space-y-4">
+            ${task.passageParagraphs.map((p) => `<p class="passage-copy text-stone-800">${p}</p>`).join('')}
+          </div>
+        `;
+
+        const questionsHtml = `
+          <div class="space-y-4">
+            ${task.items
+              .map((it) => {
+                const k = keyOf(task.id, it.num);
+                const val = answers[k] || '';
+                return `
+                  <div id="box-${k}" class="rounded-xl border border-stone-200 bg-stone-50/75 p-4 transition">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <p class="text-sm sm:text-base font-semibold text-stone-900">
+                        <span class="font-extrabold text-teal-800 mr-1.5">${it.num}.</span>
+                        ${escapeHtml(it.question)}
+                      </p>
+                      <span id="badge-${k}" class="text-xs font-extrabold hidden shrink-0"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      ${Object.entries(it.options)
+                        .map(([optCode, optText]) => {
+                          const active = val === optCode;
+                          return `
+                            <button
+                              type="button"
+                              data-key="${k}"
+                              data-val="${optCode}"
+                              class="mc-choice text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition ${
+                                active
+                                  ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-teal-400 hover:bg-teal-50/50'
+                              }"
+                            >
+                              <span class="font-bold uppercase">${optCode}.</span>
+                              <span>${escapeHtml(optText)}</span>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${passageHtml}${questionsHtml}`;
+      }
+
+      if (task.kind === 'paragraphs-match') {
+        const legendHtml = `
+          <div class="mb-6 p-4 rounded-xl bg-teal-50/75 border border-teal-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-900 mb-2.5">Choices (A–H):</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-800">
+              ${Object.entries(task.choices)
+                .map(
+                  ([code, text]) => `
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-extrabold text-teal-800">${code}.</span>
+                    <span>${escapeHtml(text)}</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        const parasHtml = `
+          <div class="space-y-4">
+            ${task.paragraphs
+              .map((p) => {
+                const k = keyOf(task.id, p.num);
+                const val = answers[k] || '';
+                return `
+                  <div id="box-${k}" class="rounded-xl border border-stone-200 bg-[#FDFCFA] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4 transition">
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2 mb-1.5">
+                        <span class="gap-badge">${p.num}</span>
+                        <span id="badge-${k}" class="text-xs font-extrabold hidden"></span>
+                      </div>
+                      <p class="passage-copy text-stone-800">${escapeHtml(p.text)}</p>
+                    </div>
+                    <div class="lg:w-64 shrink-0">
+                      <label for="sel-${k}" class="block text-xs font-semibold text-stone-600 mb-1">Paragraph (${p.num}) match:</label>
+                      <select
+                        id="sel-${k}"
+                        data-key="${k}"
+                        class="field-select match-select w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-stone-900"
+                      >
+                        <option value="">Choose A–H...</option>
+                        ${renderSelectOptions(task.choices, val)}
+                      </select>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${legendHtml}${parasHtml}`;
+      }
+
+      if (task.kind === 'text-gap-select') {
+        const legendHtml = `
+          <div class="mb-6 p-4 rounded-xl bg-teal-50/75 border border-teal-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-900 mb-2.5">Options (A–H):</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-800">
+              ${Object.entries(task.choices)
+                .map(
+                  ([code, text]) => `
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-extrabold text-teal-800 shrink-0">${code}.</span>
+                    <span>${escapeHtml(text)}</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        const textBox = `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6 space-y-4">
+            ${task.textTemplate.map((para) => `<p class="passage-copy text-stone-800">${para}</p>`).join('')}
+          </div>
+        `;
+
+        const gapsGrid = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${task.items
+              .map((it) => {
+                const k = keyOf(task.id, it.num);
+                const val = answers[k] || '';
+                return `
+                  <div id="box-${k}" class="rounded-xl border border-stone-200 bg-stone-50/75 p-3.5 transition">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <label for="sel-${k}" class="text-xs font-extrabold text-teal-800">Gap ${it.num}</label>
+                      <span id="badge-${k}" class="text-xs font-extrabold hidden"></span>
+                    </div>
+                    <select
+                      id="sel-${k}"
+                      data-key="${k}"
+                      class="field-select match-select w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-stone-900"
+                    >
+                      <option value="">Select A–H...</option>
+                      ${renderSelectOptions(task.choices, val)}
+                    </select>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${legendHtml}${textBox}${gapsGrid}`;
+      }
+
+      if (task.kind === 'use-of-english') {
+        const passageBox = `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6">
+            <h3 class="text-base font-bold text-stone-900 mb-2">The red squirrel</h3>
+            <p class="passage-copy text-stone-800">${task.passageTemplate}</p>
+          </div>
+        `;
+
+        const itemsGrid = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${task.items
+              .map((it) => {
+                const k = keyOf(task.id, it.num);
+                const val = answers[k] || '';
+                return `
+                  <div id="box-${k}" class="rounded-xl border border-stone-200 bg-stone-50/75 p-4 transition">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Gap ${it.num}</span>
+                      <span id="badge-${k}" class="text-xs font-extrabold hidden"></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      ${Object.entries(it.options)
+                        .map(([optCode, word]) => {
+                          const active = val === optCode;
+                          return `
+                            <button
+                              type="button"
+                              data-key="${k}"
+                              data-val="${optCode}"
+                              class="mc-choice text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition ${
+                                active
+                                  ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-teal-400 hover:bg-teal-50/50'
+                              }"
+                            >
+                              <span class="font-bold uppercase">${optCode}.</span>
+                              <span>${escapeHtml(word)}</span>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+
+        return `${passageBox}${itemsGrid}`;
+      }
+
+      return '';
+    }
+
+    function renderAllTasks() {
+      const container = document.getElementById('tasks-container');
+      if (!container) return;
+
+      container.innerHTML = TASKS.map(
+        (t) => `
+          <article id="${t.id}" class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-800">${escapeHtml(t.sectionLabel)}</span>
+                <h2 class="text-xl font-bold text-stone-900">${escapeHtml(t.title)}</h2>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-stone-700">
+                ${t.items.length} балів
+              </span>
+            </div>
+            <p class="text-sm text-stone-600 mb-5">${escapeHtml(t.instruction)}</p>
+            ${renderTaskBody(t)}
+          </article>
+        `
+      ).join('');
+
+      attachHandlers();
+      updateProgressCounter();
+    }
+
+    function attachHandlers() {
+      document.querySelectorAll('.match-select').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          if (submitted) return;
+          const k = sel.getAttribute('data-key');
+          answers[k] = sel.value;
+          hideBanner();
+          updateProgressCounter();
+        });
+      });
+
+      document.querySelectorAll('.mc-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (submitted) return;
+          const k = btn.getAttribute('data-key');
+          const v = btn.getAttribute('data-val');
+          answers[k] = v;
+
+          document.querySelectorAll(`.mc-choice[data-key="${k}"]`).forEach((sib) => {
+            const sibVal = sib.getAttribute('data-val');
+            const active = sibVal === v;
+            sib.className = `${
+              sib.className.includes('px-3 py-2')
+                ? 'mc-choice text-left px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer transition'
+                : 'mc-choice text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition'
+            } ${
+              active
+                ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+                : 'bg-white text-stone-800 border-stone-200 hover:border-teal-400 hover:bg-teal-50/50'
+            }`;
+          });
+
+          hideBanner();
+          updateProgressCounter();
+        });
+      });
+    }
+
+    function checkSubmission() {
+      try {
+        const totalMax = getTotalQuestions();
+        const unanswered = totalMax - getAnsweredCount();
+
+        if (unanswered > 0) {
+          showBanner(
+            `Заповнено не всі пункти (залишилось незаповнених: ${unanswered} із ${totalMax}). Нижче показано поточний результат перевірки.`,
+            'warning'
+          );
+        } else {
+          hideBanner();
+        }
+
+        submitted = true;
+        let grandScore = 0;
+        const perTask = [];
+
+        TASKS.forEach((task) => {
+          let taskScore = 0;
+          const taskMax = task.items.length;
+
+          task.items.forEach((it) => {
+            const k = keyOf(task.id, it.num);
+            const userVal = answers[k] || '';
+            const correct = userVal !== '' && norm(userVal) === norm(it.answer);
+            if (correct) taskScore += 1;
+
+            const box = document.getElementById(`box-${k}`);
+            const badge = document.getElementById(`badge-${k}`);
+            const sel = document.getElementById(`sel-${k}`);
+
+            if (sel) {
+              sel.disabled = true;
+              sel.classList.remove('border-stone-300', 'bg-white');
+              sel.classList.add(
+                correct ? 'border-emerald-600' : 'border-rose-500',
+                correct ? 'bg-emerald-50' : 'bg-rose-50',
+                correct ? 'text-emerald-950' : 'text-rose-950'
+              );
+            }
+
+            document.querySelectorAll(`.mc-choice[data-key="${k}"]`).forEach((btn) => {
+              btn.disabled = true;
+              btn.classList.remove('cursor-pointer', 'hover:border-teal-400', 'hover:bg-teal-50/50');
+              const btnVal = btn.getAttribute('data-val');
+              if (btnVal === userVal) {
+                btn.classList.remove('bg-teal-700', 'border-teal-700', 'text-white');
+                btn.classList.add(
+                  correct ? 'bg-emerald-600' : 'bg-rose-600',
+                  correct ? 'border-emerald-600' : 'border-rose-600',
+                  'text-white'
+                );
+              }
+            });
+
+            if (box) {
+              box.classList.remove('bg-stone-50/75', 'bg-[#FDFCFA]', 'border-stone-200');
+              box.classList.add(
+                correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                correct ? 'border-emerald-300' : 'border-rose-300'
+              );
+            }
+
+            if (badge) {
+              badge.classList.remove('hidden');
+              badge.className = `text-xs font-extrabold ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+              badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+            }
+          });
+
+          grandScore += taskScore;
+          const pct = taskMax > 0 ? Math.round((taskScore / taskMax) * 100) : 0;
+          perTask.push({
+            number: task.number,
+            title: task.title,
+            score: taskScore,
+            max: taskMax,
+            percent: pct
+          });
+        });
+
+        const totalPercent = totalMax > 0 ? Math.round((grandScore / totalMax) * 100) : 0;
+
+        const scoreEl = document.getElementById('total-score-val');
+        const percentEl = document.getElementById('total-percent-val');
+        const noteEl = document.getElementById('results-summary-note');
+        const cardsEl = document.getElementById('breakdown-cards');
+        const sectionEl = document.getElementById('results-section');
+
+        if (scoreEl) scoreEl.textContent = `${grandScore} / ${totalMax}`;
+        if (percentEl) percentEl.textContent = `${totalPercent}%`;
+
+        if (noteEl) {
+          if (totalPercent >= 85) {
+            noteEl.textContent = 'Відмінний результат! Ви впевнено працюєте з читанням і лексико-граматичними завданнями формату НМТ.';
+          } else if (totalPercent >= 65) {
+            noteEl.textContent = 'Гарний результат! Перегляньте розбивку по кожному завданню, щоб побачити сильні сторони та зони для практики.';
+          } else if (totalPercent >= 45) {
+            noteEl.textContent = 'Непоганий початок — натисніть «Скинути», щоб спробувати виконати завдання ще раз.';
+          } else {
+            noteEl.textContent = 'Варто уважніше перечитати тексти та правила вживання слів і виконати роботу повторно.';
+          }
+        }
+
+        if (cardsEl) {
+          cardsEl.innerHTML = perTask
+            .map(
+              (item) => `
+              <div class="rounded-xl border border-stone-200 bg-stone-50/80 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-teal-800">Завдання ${item.number}</div>
+                  <div class="text-sm sm:text-base font-bold text-stone-900 mt-0.5">${escapeHtml(item.title)}</div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between text-sm font-extrabold text-stone-900 mb-1.5">
+                    <span>${item.score} / ${item.max}</span>
+                    <span class="text-xs font-bold text-teal-800">${item.percent}%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+                    <div
+                      class="h-full rounded-full transition-all duration-500 ${
+                        item.percent >= 75 ? 'bg-emerald-600' : item.percent >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+                      }"
+                      style="width: ${item.percent}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        if (sectionEl) {
+          sectionEl.classList.remove('hidden');
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch (err) {
+        console.error(err);
+        showBanner('Сталася помилка під час перевірки. Спробуйте оновити сторінку.', 'warning');
+      }
+    }
+
+    function resetSubmission() {
+      Object.keys(answers).forEach((k) => delete answers[k]);
+      submitted = false;
+      hideBanner();
+
+      const sectionEl = document.getElementById('results-section');
+      if (sectionEl) sectionEl.classList.add('hidden');
+
+      renderAllTasks();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllTasks();
+
+      const checkBtn = document.getElementById('check-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      if (checkBtn) checkBtn.addEventListener('click', checkSubmission);
+      if (resetBtn) resetBtn.addEventListener('click', resetSubmission);
+    });
+  </script>
+</body>
+</html>
