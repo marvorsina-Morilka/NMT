@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shopping h/w-1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF7F4',
+            surface: '#FFFFFF',
+            ink: '#1C1917',
+            muted: '#57534E',
+            shop: '#7C2D12',
+            shopSoft: '#FFEDD5',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F4;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .reading-copy {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.14rem;
+      line-height: 1.9;
+    }
+
+    .gap-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      height: 1.45rem;
+      padding: 0 0.4rem;
+      margin: 0 0.14rem;
+      border-radius: 0.45rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: #FFEDD5;
+      color: #7C2D12;
+      border: 1px solid #FDBA74;
+      vertical-align: baseline;
+    }
+
+    .field-control {
+      transition: all 0.15s ease;
+    }
+
+    .field-control:focus {
+      outline: none;
+      border-color: #7C2D12;
+      box-shadow: 0 0 0 3px rgba(124, 45, 18, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-orange-200 selection:text-orange-950">
+  <!-- Липка верхня панель навігації та прогресу -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-orange-900 text-white flex items-center justify-center font-extrabold text-sm shadow-2xs">
+          SH1
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">shopping h/w-1</h1>
+          <p class="text-xs text-stone-500">Інтерактивні вправи з теми «Shopping &amp; Advertising»</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Навігація по вправах" class="hidden md:flex items-center gap-1.5 text-xs font-medium">
+          <a href="#ex-1" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">Вправа 1</a>
+          <a href="#ex-2" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">Вправа 2</a>
+          <a href="#ex-3" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">Вправа 3</a>
+          <a href="#ex-4" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-orange-100 hover:text-orange-950 text-stone-700 transition">Вправа 4</a>
+        </nav>
+
+        <div class="px-3.5 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-xs font-bold text-orange-950 flex items-center gap-1.5">
+          <span>Заповнено:</span>
+          <span id="answered-counter">0 / 26</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Вступна картка -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs">
+      <div class="space-y-1.5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-orange-900 bg-orange-100 px-3 py-1 rounded-full">
+          4 вправи • 26 балів максимум
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Виконайте всі вправи та натисніть «Перевірити» внизу</h2>
+        <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
+          Обирайте варіанти відповідей або вписуйте потрібні слова у поля (у Вправі 4 можна як вводити слово вручну, так і натиснути на слово у банку, щоб підставити його у вибраний або активний пропуск). Після перевірки ви побачите загальний бал, відсоток і розбивку по кожній вправі.
+        </p>
+      </div>
+    </section>
+
+    <!-- Контейнер для рендерингу 4 вправ -->
+    <div id="exercises-container" class="space-y-8"></div>
+
+    <!-- Сповіщення про статус перевірки -->
+    <div id="status-banner" class="hidden rounded-2xl p-4 border text-sm font-medium" role="alert"></div>
+
+    <!-- Нижня панель дій -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-stone-900">Готові перевірити свої відповіді?</h3>
+        <p class="text-sm text-stone-500">Натисніть «Перевірити», щоб побачити загальний бал, відсоток та результати по кожній вправі.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="retry-btn"
+          type="button"
+          class="px-4 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Спробувати ще раз
+        </button>
+        <button
+          id="check-btn"
+          type="button"
+          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-orange-900 hover:bg-orange-950 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </section>
+
+    <!-- Підсумковий блок результатів -->
+    <section id="results-section" class="hidden bg-white rounded-2xl border-2 border-orange-900/35 p-6 sm:p-8 shadow-md space-y-6" aria-live="polite">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-stone-200 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-900 bg-orange-100 px-3 py-1 rounded-full">
+            Підсумок роботи
+          </span>
+          <h2 class="text-2xl font-extrabold text-stone-900 mt-2">Результати — shopping h/w-1</h2>
+          <p id="results-message" class="text-sm text-stone-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-5 bg-orange-50/90 border border-orange-200 rounded-2xl px-6 py-4 self-start lg:self-auto">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Загальний бал</div>
+            <div id="total-score-val" class="text-2xl sm:text-3xl font-extrabold text-stone-900">0 / 26</div>
+          </div>
+          <div class="h-11 w-px bg-orange-200"></div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Відсоток</div>
+            <div id="total-percent-val" class="text-2xl sm:text-3xl font-extrabold text-orange-900">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-stone-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400">
+    shopping h/w-1 • Інтерактивні вправи з англійської мови
+  </footer>
+
+  <script>
+    /**
+     * Нормалізує текстові введення користувача для коректної перевірки.
+     */
+    function normalizeText(value) {
+      return String(value || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[’`]/g, "'")
+        .replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Екранує спецсимволи HTML.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Дані всіх 4 вправ на основі прикріплених PDF-файлів Shopping clothes h-w 2.1 – 2.4.
+     */
+    const EXERCISES = [
+      {
+        id: 'ex-1',
+        number: 1,
+        title: 'Tricks of the trade',
+        instruction: 'Прочитайте текст про рекламні прийоми та оберіть правильний варіант (A–C) для кожного пропуску (1–5).',
+        kind: 'gap-mc',
+        paragraphs: [
+          'Advertising companies employ many ways to persuade you to buy their products. Here are some of their most effective methods.',
+          'Families are a great target for advertising campaigns, but when they\'re portrayed on TV, they\'re often unrealistic stereotypes. They live in lovely, clean homes <span class="gap-marker">1</span>. The parents are successful and relaxed with their wonderfully behaved children. All their children are clever, funny and dressed in fashionable clothes. Moreover, brothers and sisters all seem to get on well with each other! Why do advertising companies paint such an unrealistic picture? It\'s because these ideal families represent the types of people <span class="gap-marker">2</span>. They want us to think that if we buy these products, we can be just like them. Often the advertised products are <span class="gap-marker">3</span>, such as a comfortable family car, or a fantastic holiday. Or they are advertising products by showing caring parents giving their happy children a new healthy kind of yoghurt or some tasty new cheese.',
+          'Sometimes when advertising family food, companies intentionally leave out important information in their advertising. For example, they claim that their chocolate cereal can be part of a healthy diet but fail to mention <span class="gap-marker">4</span> than anyone should consume. This can give the viewer the wrong idea, but doesn\'t say anything that\'s untrue.',
+          'Another big target for advertising companies is teenagers. Often young men and women are portrayed as unhappy people with few friends until the moment <span class="gap-marker">5</span> buy a body spray or wear the latest jeans or trainers. Then they become really cool people that everyone wants to hang out with.',
+          'Using celebrities is another great method for adverts directed at all ages. If your favourite sports star, film star or singer is telling you that a product is the best, it must be true – mustn\'t it? Most people forget that these people are being paid a fortune. One last point: have you ever noticed how much louder the adverts are than the programme you were watching? It\'s just another way to attract your attention.'
+        ],
+        items: [
+          {
+            num: 1,
+            context: 'They live in lovely, clean homes ___ .',
+            options: {
+              A: 'many people would like to have',
+              B: 'that nobody ever visits',
+              C: 'with broken furniture'
+            },
+            answer: 'A'
+          },
+          {
+            num: 2,
+            context: '...these ideal families represent the types of people ___ .',
+            options: {
+              A: 'who never watch television',
+              B: 'many viewers admire and want to be like',
+              C: 'who complain about every advert'
+            },
+            answer: 'B'
+          },
+          {
+            num: 3,
+            context: 'Often the advertised products are ___ , such as a comfortable family car...',
+            options: {
+              A: 'free household samples',
+              B: 'cheap everyday tools',
+              C: 'expensive luxury items'
+            },
+            answer: 'C'
+          },
+          {
+            num: 4,
+            context: '...fail to mention ___ than anyone should consume.',
+            options: {
+              A: 'that it contains much more sugar',
+              B: 'how many shops sell it',
+              C: 'where the factory is located'
+            },
+            answer: 'A'
+          },
+          {
+            num: 5,
+            context: '...until the moment ___ buy a body spray or wear the latest jeans or trainers.',
+            options: {
+              A: 'parents',
+              B: 'they',
+              C: 'advertisers'
+            },
+            answer: 'B'
+          }
+        ]
+      },
+      {
+        id: 'ex-2',
+        number: 2,
+        title: 'Choose the correct words to complete the sentences',
+        instruction: 'Оберіть правильне слово з пари, щоб доповнити кожне речення (1–5).',
+        kind: 'pair-choice',
+        items: [
+          {
+            num: 1,
+            before: 'I need to go to the ',
+            after: " shop to get a bouquet for mum's birthday.",
+            choices: ['flowers', 'flower'],
+            answer: 'flower'
+          },
+          {
+            num: 2,
+            before: "We're going to the ",
+            after: ' store on Sunday to get some wood for the new shed.',
+            choices: ['DIY', 'BYOB'],
+            answer: 'DIY'
+          },
+          {
+            num: 3,
+            before: 'You can only buy good quality paper and ink from a ',
+            after: ' shop.',
+            choices: ['stationer', 'stationery'],
+            answer: 'stationery'
+          },
+          {
+            num: 4,
+            before: "Let's take the washing down to the ",
+            after: ' service this afternoon.',
+            choices: ['launderette', 'washer'],
+            answer: 'launderette'
+          },
+          {
+            num: 5,
+            before: 'We can get some designer clothes really cheap at the new ',
+            after: ' outlet in town.',
+            choices: ['relay', 'retail'],
+            answer: 'retail'
+          }
+        ]
+      },
+      {
+        id: 'ex-3',
+        number: 3,
+        title: 'FED UP WITH OVERPRICED PRODUCTS?',
+        instruction: 'Прочитайте рекламне оголошення та оберіть правильний варіант для кожного пункту (1–8).',
+        kind: 'ad-choice',
+        items: [
+          {
+            num: 1,
+            context: 'FED UP WITH (1) ________ PRODUCTS?',
+            choices: ['OVERPRICED', 'EXCESSIVE'],
+            answer: 'OVERPRICED'
+          },
+          {
+            num: 2,
+            context: '...to find a range of excellent, (2) ________ quality items...',
+            choices: ['first', 'top'],
+            answer: 'top'
+          },
+          {
+            num: 3,
+            context: '...at a (3) ________ price.',
+            choices: ['fair', 'just'],
+            answer: 'fair'
+          },
+          {
+            num: 4,
+            context: 'We promise that you will always get good (4) ________ for money...',
+            choices: ['value', 'worth'],
+            answer: 'value'
+          },
+          {
+            num: 5,
+            context: '...and that our end of (5) ________ sales in particular...',
+            choices: ['line', 'range'],
+            answer: 'line'
+          },
+          {
+            num: 6,
+            context: '...offer designer labels at (6) ________ prices...',
+            choices: ['low', 'little'],
+            answer: 'low'
+          },
+          {
+            num: 7,
+            context: '...sometimes even (7) ________ price!',
+            choices: ['semi', 'half'],
+            answer: 'half'
+          },
+          {
+            num: 8,
+            context: "It's definitely (8) ________ a visit.",
+            choices: ['worthy', 'worth'],
+            answer: 'worth'
+          }
+        ]
+      },
+      {
+        id: 'ex-4',
+        number: 4,
+        title: 'Complete the sentences with the correct forms of the words in the box',
+        instruction: 'Доповніть речення (1–8) відповідними формами слів із рамки: cost, worth, reduce, purchase, afford, charge, display, queue.',
+        kind: 'word-box-fill',
+        wordBox: ['cost', 'worth', 'reduce', 'purchase', 'afford', 'charge', 'display', 'queue'],
+        items: [
+          {
+            num: 1,
+            before: 'What do they ',
+            after: ' to get a bus to the town centre?',
+            accepted: ['charge']
+          },
+          {
+            num: 2,
+            before: 'How much does it ',
+            after: ' for milk at your local shop?',
+            accepted: ['cost']
+          },
+          {
+            num: 3,
+            before: 'Would you ',
+            after: ' for half an hour in a shop or would you leave?',
+            accepted: ['queue']
+          },
+          {
+            num: 4,
+            before: 'Do you only buy things you can ',
+            after: ' or do you borrow money?',
+            accepted: ['afford']
+          },
+          {
+            num: 5,
+            before: 'Does the way things are ',
+            after: ' in a shop window encourage you to buy?',
+            accepted: ['displayed']
+          },
+          {
+            num: 6,
+            before: 'How much is the most expensive thing in your wardrobe ',
+            after: '?',
+            accepted: ['worth']
+          },
+          {
+            num: 7,
+            before: 'Do you like to ',
+            after: ' items online?',
+            accepted: ['purchase']
+          },
+          {
+            num: 8,
+            before: 'Do you buy clothes at full price or wait for the shop to ',
+            after: ' them?',
+            accepted: ['reduce']
+          }
+        ]
+      }
+    ];
+
+    // Збереження відповідей користувача та активного поля введення у Вправі 4
+    const userAnswers = {};
+    let activeInputKey = 'ex-4__1';
+    let isChecked = false;
+
+    function getKey(exId, num) {
+      return `${exId}__${num}`;
+    }
+
+    function getTotalItems() {
+      return EXERCISES.reduce((acc, ex) => acc + ex.items.length, 0);
+    }
+
+    function updateAnsweredCounter() {
+      const total = getTotalItems();
+      let count = 0;
+      EXERCISES.forEach((ex) => {
+        ex.items.forEach((item) => {
+          const val = userAnswers[getKey(ex.id, item.num)];
+          if (val && String(val).trim() !== '') {
+            count += 1;
+          }
+        });
+      });
+      const counter = document.getElementById('answered-counter');
+      if (counter) counter.textContent = `${count} / ${total}`;
+    }
+
+    function showBanner(message, type = 'warning') {
+      const banner = document.getElementById('status-banner');
+      if (!banner) return;
+      const styles = {
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        info: 'bg-sky-50 border-sky-200 text-sky-900'
+      };
+      banner.className = `rounded-2xl p-4 border text-sm font-medium ${styles[type] || styles.warning}`;
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('status-banner');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.textContent = '';
+      }
+    }
+
+    function renderExerciseBody(ex) {
+      if (ex.kind === 'gap-mc') {
+        const textHtml = ex.paragraphs
+          .map((p) => `<p class="reading-copy text-stone-800 mb-4 last:mb-0">${p}</p>`)
+          .join('');
+
+        const cardsHtml = ex.items
+          .map((item) => {
+            const key = getKey(ex.id, item.num);
+            const selected = userAnswers[key] || '';
+            return `
+              <div id="card-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 transition">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold text-orange-900">Пропуск ${item.num}</span>
+                  <span id="badge-${key}" class="text-xs font-bold hidden"></span>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-600 italic mb-3">${escapeHtml(item.context)}</p>
+                <div class="grid grid-cols-1 gap-2">
+                  ${Object.keys(item.options)
+                    .map((letter) => {
+                      const active = selected === letter;
+                      return `
+                        <button
+                          type="button"
+                          data-key="${key}"
+                          data-val="${letter}"
+                          class="choice-btn text-left px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 cursor-pointer transition ${
+                            active
+                              ? 'bg-orange-900 text-white border-orange-900 shadow-2xs'
+                              : 'bg-white text-stone-800 border-stone-200 hover:border-orange-400 hover:bg-orange-50/60'
+                          }"
+                        >
+                          <span class="font-bold">${letter}.</span>
+                          <span>${escapeHtml(item.options[letter])}</span>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6">
+            ${textHtml}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${cardsHtml}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'pair-choice') {
+        return `
+          <div class="space-y-3.5">
+            ${ex.items
+              .map((item) => {
+                const key = getKey(ex.id, item.num);
+                const selected = userAnswers[key] || '';
+                return `
+                  <div id="card-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 flex flex-col gap-3 transition">
+                    <div class="flex items-start justify-between gap-2">
+                      <p class="text-sm sm:text-base text-stone-900 font-medium leading-relaxed">
+                        <span class="font-bold text-orange-900 mr-1.5">${item.num}.</span>
+                        ${escapeHtml(item.before)}
+                        <span class="px-2 py-0.5 rounded bg-orange-100/80 text-orange-950 font-bold mx-0.5">${escapeHtml(selected || '______')}</span>
+                        ${escapeHtml(item.after)}
+                      </p>
+                      <span id="badge-${key}" class="text-xs font-bold hidden shrink-0"></span>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                      ${item.choices
+                        .map((choice) => {
+                          const active = selected === choice;
+                          return `
+                            <button
+                              type="button"
+                              data-key="${key}"
+                              data-val="${escapeHtml(choice)}"
+                              class="choice-btn px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer transition ${
+                                active
+                                  ? 'bg-orange-900 text-white border-orange-900 shadow-2xs'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-orange-400 hover:bg-orange-50/60'
+                              }"
+                            >
+                              ${escapeHtml(choice)}
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'ad-choice') {
+        return `
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-6 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-purple-900">
+              FED UP WITH (1) OVERPRICED / EXCESSIVE PRODUCTS?
+            </div>
+            <p class="reading-copy text-stone-800">
+              Come along to our new clothes store in the town centre to find a range of excellent, <span class="gap-marker">2</span> quality items at a <span class="gap-marker">3</span> price. We promise that you will always get good <span class="gap-marker">4</span> for money, and that our end of <span class="gap-marker">5</span> sales in particular offer designer labels at <span class="gap-marker">6</span> prices, sometimes even <span class="gap-marker">7</span> price! It's definitely <span class="gap-marker">8</span> a visit.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            ${ex.items
+              .map((item) => {
+                const key = getKey(ex.id, item.num);
+                const selected = userAnswers[key] || '';
+                return `
+                  <div id="card-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 flex flex-col justify-between gap-3 transition">
+                    <div>
+                      <div class="flex items-center justify-between gap-1 mb-1.5">
+                        <span class="text-xs font-bold text-orange-900">Пункт (${item.num})</span>
+                        <span id="badge-${key}" class="text-xs font-bold hidden"></span>
+                      </div>
+                      <p class="text-xs text-stone-600 leading-snug">${escapeHtml(item.context)}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      ${item.choices
+                        .map((choice) => {
+                          const active = selected === choice;
+                          return `
+                            <button
+                              type="button"
+                              data-key="${key}"
+                              data-val="${escapeHtml(choice)}"
+                              class="choice-btn px-2.5 py-2 rounded-lg border text-xs font-semibold text-center cursor-pointer transition ${
+                                active
+                                  ? 'bg-orange-900 text-white border-orange-900 shadow-2xs'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-orange-400 hover:bg-orange-50/60'
+                              }"
+                            >
+                              ${escapeHtml(choice)}
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'word-box-fill') {
+        const boxHtml = `
+          <div class="mb-5 p-4 rounded-xl bg-orange-50/80 border border-orange-200/90">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-900">Слова у рамці (натисніть, щоб підставити в обране поле):</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${ex.wordBox
+                .map(
+                  (w) => `
+                  <button
+                    type="button"
+                    data-word="${escapeHtml(w)}"
+                    class="word-chip px-3 py-1.5 rounded-lg bg-white hover:bg-orange-100 border border-orange-300/90 text-xs sm:text-sm font-semibold text-stone-900 cursor-pointer transition shadow-2xs"
+                  >
+                    ${escapeHtml(w)}
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+
+        const rowsHtml = ex.items
+          .map((item) => {
+            const key = getKey(ex.id, item.num);
+            const val = userAnswers[key] || '';
+            return `
+              <div id="row-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 flex flex-col gap-2 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-orange-900">Пункт ${item.num}</span>
+                  <span id="badge-${key}" class="text-xs font-bold hidden"></span>
+                </div>
+                <div class="text-sm sm:text-base text-stone-800 leading-relaxed flex flex-wrap items-center gap-y-2">
+                  <span class="font-bold text-orange-900 mr-1.5">${item.num}.</span>
+                  <span>${escapeHtml(item.before)}</span>
+                  <input
+                    id="inp-${key}"
+                    type="text"
+                    data-key="${key}"
+                    value="${escapeHtml(val)}"
+                    placeholder="введіть слово..."
+                    class="field-control word-input mx-1.5 px-3 py-1 rounded-lg border border-stone-300 bg-white text-sm font-semibold text-stone-900 w-36 sm:w-44"
+                  />
+                  <span>${escapeHtml(item.after)}</span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `${boxHtml}<div class="space-y-3">${rowsHtml}</div>`;
+      }
+
+      return '';
+    }
+
+    function renderExercises() {
+      const container = document.getElementById('exercises-container');
+      if (!container) return;
+
+      container.innerHTML = EXERCISES.map(
+        (ex) => `
+          <article id="${ex.id}" class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-900">Вправа ${ex.number}</span>
+                <h2 class="text-xl font-bold text-stone-900">${escapeHtml(ex.title)}</h2>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-stone-700">
+                ${ex.items.length} балів
+              </span>
+            </div>
+            <p class="text-sm text-stone-600 mb-5">${escapeHtml(ex.instruction)}</p>
+            ${renderExerciseBody(ex)}
+          </article>
+        `
+      ).join('');
+
+      bindEvents();
+      updateAnsweredCounter();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isChecked) return;
+          const key = btn.getAttribute('data-key');
+          const val = btn.getAttribute('data-val');
+          userAnswers[key] = val;
+
+          // Якщо це вправа з вибором слів у реченні — оновимо підсвічений пропуск у тексті
+          const ex = EXERCISES.find((e) => key.startsWith(`${e.id}__`));
+          if (ex && ex.kind === 'pair-choice') {
+            const itemNum = Number(key.split('__')[1]);
+            const item = ex.items.find((i) => i.num === itemNum);
+            const card = document.getElementById(`card-${key}`);
+            if (item && card) {
+              const pEl = card.querySelector('p');
+              if (pEl) {
+                pEl.innerHTML = `<span class="font-bold text-orange-900 mr-1.5">${item.num}.</span>${escapeHtml(item.before)}<span class="px-2 py-0.5 rounded bg-orange-100/80 text-orange-950 font-bold mx-0.5">${escapeHtml(val)}</span>${escapeHtml(item.after)}`;
+              }
+            }
+          }
+
+          document.querySelectorAll(`.choice-btn[data-key="${key}"]`).forEach((sib) => {
+            const sibVal = sib.getAttribute('data-val');
+            const active = sibVal === val;
+            sib.className = `${
+              sib.className.includes('text-left') ? 'choice-btn text-left px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2.5 cursor-pointer transition' :
+              sib.className.includes('text-center') ? 'choice-btn px-2.5 py-2 rounded-lg border text-xs font-semibold text-center cursor-pointer transition' :
+              'choice-btn px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer transition'
+            } ${
+              active
+                ? 'bg-orange-900 text-white border-orange-900 shadow-2xs'
+                : 'bg-white text-stone-800 border-stone-200 hover:border-orange-400 hover:bg-orange-50/60'
+            }`;
+          });
+
+          hideBanner();
+          updateAnsweredCounter();
+        });
+      });
+
+      document.querySelectorAll('.word-input').forEach((inp) => {
+        inp.addEventListener('focus', () => {
+          activeInputKey = inp.getAttribute('data-key');
+        });
+        inp.addEventListener('input', () => {
+          if (isChecked) return;
+          const key = inp.getAttribute('data-key');
+          activeInputKey = key;
+          userAnswers[key] = inp.value;
+          hideBanner();
+          updateAnsweredCounter();
+        });
+      });
+
+      document.querySelectorAll('.word-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (isChecked) return;
+          const word = chip.getAttribute('data-word');
+          const targetKey = activeInputKey || 'ex-4__1';
+          const inputEl = document.getElementById(`inp-${targetKey}`);
+          if (inputEl) {
+            inputEl.value = word;
+            userAnswers[targetKey] = word;
+            inputEl.focus();
+            hideBanner();
+            updateAnsweredCounter();
+          }
+        });
+      });
+    }
+
+    function evaluateItem(ex, item, rawValue) {
+      const val = String(rawValue || '').trim();
+      if (!val) return false;
+
+      if (ex.kind === 'word-box-fill') {
+        const norm = normalizeText(val);
+        return (item.accepted || []).some((acc) => normalizeText(acc) === norm);
+      }
+
+      return normalizeText(val) === normalizeText(item.answer);
+    }
+
+    function checkAll() {
+      try {
+        const totalMax = getTotalItems();
+        let unanswered = 0;
+
+        EXERCISES.forEach((ex) => {
+          ex.items.forEach((item) => {
+            const val = userAnswers[getKey(ex.id, item.num)];
+            if (!val || String(val).trim() === '') unanswered += 1;
+          });
+        });
+
+        if (unanswered > 0) {
+          showBanner(
+            `Заповнено не всі поля (залишилось порожніх: ${unanswered} із ${totalMax}). Нижче показано поточний підрахунок балів.`,
+            'warning'
+          );
+        } else {
+          hideBanner();
+        }
+
+        isChecked = true;
+        let grandTotal = 0;
+        const breakdown = [];
+
+        EXERCISES.forEach((ex) => {
+          let exScore = 0;
+          const exMax = ex.items.length;
+
+          ex.items.forEach((item) => {
+            const key = getKey(ex.id, item.num);
+            const rawVal = userAnswers[key] || '';
+            const correct = evaluateItem(ex, item, rawVal);
+            if (correct) exScore += 1;
+
+            if (ex.kind === 'gap-mc' || ex.kind === 'pair-choice' || ex.kind === 'ad-choice') {
+              const card = document.getElementById(`card-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              document.querySelectorAll(`.choice-btn[data-key="${key}"]`).forEach((btn) => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:border-orange-400', 'hover:bg-orange-50/60');
+                const btnVal = btn.getAttribute('data-val');
+                if (btnVal === rawVal) {
+                  btn.classList.remove('bg-orange-900', 'border-orange-900', 'text-white');
+                  btn.classList.add(
+                    correct ? 'bg-emerald-600' : 'bg-rose-600',
+                    correct ? 'border-emerald-600' : 'border-rose-600',
+                    'text-white'
+                  );
+                }
+              });
+
+              if (card) {
+                card.classList.remove('bg-stone-50/70', 'border-stone-200');
+                card.classList.add(
+                  correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold shrink-0 ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            } else if (ex.kind === 'word-box-fill') {
+              const row = document.getElementById(`row-${key}`);
+              const inp = document.getElementById(`inp-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              if (inp) {
+                inp.disabled = true;
+                inp.classList.remove('border-stone-300', 'bg-white');
+                inp.classList.add(
+                  correct ? 'border-emerald-600' : 'border-rose-500',
+                  correct ? 'bg-emerald-50' : 'bg-rose-50',
+                  correct ? 'text-emerald-950' : 'text-rose-950'
+                );
+              }
+
+              if (row) {
+                row.classList.remove('bg-stone-50/70', 'border-stone-200');
+                row.classList.add(
+                  correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            }
+          });
+
+          grandTotal += exScore;
+          const pct = exMax > 0 ? Math.round((exScore / exMax) * 100) : 0;
+          breakdown.push({
+            number: ex.number,
+            title: ex.title,
+            score: exScore,
+            max: exMax,
+            percent: pct
+          });
+        });
+
+        const totalPct = totalMax > 0 ? Math.round((grandTotal / totalMax) * 100) : 0;
+
+        const scoreEl = document.getElementById('total-score-val');
+        const percentEl = document.getElementById('total-percent-val');
+        const msgEl = document.getElementById('results-message');
+        const cardsEl = document.getElementById('breakdown-cards');
+        const sectionEl = document.getElementById('results-section');
+
+        if (scoreEl) scoreEl.textContent = `${grandTotal} / ${totalMax}`;
+        if (percentEl) percentEl.textContent = `${totalPct}%`;
+
+        if (msgEl) {
+          if (totalPct >= 90) {
+            msgEl.textContent = 'Чудова робота! Ви впевнено розпізнаєте лексику та формулювання з теми покупок і реклами.';
+          } else if (totalPct >= 70) {
+            msgEl.textContent = 'Гарний результат! Перегляньте розбивку по вправах, щоб побачити, які теми вдалося виконати найточніше.';
+          } else if (totalPct >= 50) {
+            msgEl.textContent = 'Непоганий результат — натисніть «Спробувати ще раз», щоб закріпити слова та вирази.';
+          } else {
+            msgEl.textContent = 'Варто ще раз переглянути тексти та речення і виконати вправи повторно.';
+          }
+        }
+
+        if (cardsEl) {
+          cardsEl.innerHTML = breakdown
+            .map(
+              (b) => `
+              <div class="rounded-xl border border-stone-200 bg-stone-50/80 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-orange-900">Вправа ${b.number}</div>
+                  <div class="text-sm sm:text-base font-bold text-stone-900 mt-0.5">${escapeHtml(b.title)}</div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between text-sm font-extrabold text-stone-900 mb-1.5">
+                    <span>${b.score} / ${b.max}</span>
+                    <span class="text-xs font-bold text-orange-900">${b.percent}%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+                    <div
+                      class="h-full rounded-full transition-all duration-500 ${
+                        b.percent >= 75 ? 'bg-emerald-600' : b.percent >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+                      }"
+                      style="width: ${b.percent}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        if (sectionEl) {
+          sectionEl.classList.remove('hidden');
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch (err) {
+        console.error(err);
+        showBanner('Виникла помилка під час перевірки. Спробуйте оновити сторінку.', 'warning');
+      }
+    }
+
+    function retryAll() {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      activeInputKey = 'ex-4__1';
+      isChecked = false;
+      hideBanner();
+
+      const sectionEl = document.getElementById('results-section');
+      if (sectionEl) sectionEl.classList.add('hidden');
+
+      renderExercises();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderExercises();
+
+      const checkBtn = document.getElementById('check-btn');
+      const retryBtn = document.getElementById('retry-btn');
+
+      if (checkBtn) checkBtn.addEventListener('click', checkAll);
+      if (retryBtn) retryBtn.addEventListener('click', retryAll);
+    });
+  </script>
+</body>
+</html>

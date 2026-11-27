@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shopping h/w-3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF7F3',
+            surface: '#FFFFFF',
+            ink: '#1C1917',
+            muted: '#57534E',
+            brand: '#4338CA',
+            brandDark: '#312E81',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F3;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .reading-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.13rem;
+      line-height: 1.9;
+    }
+
+    .field-control {
+      transition: all 0.15s ease;
+    }
+
+    .field-control:focus {
+      outline: none;
+      border-color: #4338CA;
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-200 selection:text-indigo-950">
+  <!-- Липка верхня панель з навігацією та лічильником заповнення -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center font-extrabold text-sm shadow-2xs">
+          SH3
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900">shopping h/w-3</h1>
+          <p class="text-xs text-stone-500">5 інтерактивних вправ з лексики покупок, фінансів та сервісу</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Навігація по вправах" class="hidden md:flex items-center gap-1.5 text-xs font-medium">
+          <a href="#ex-1" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-indigo-100 hover:text-indigo-950 text-stone-700 transition">Вправа 1</a>
+          <a href="#ex-2" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-indigo-100 hover:text-indigo-950 text-stone-700 transition">Вправа 2</a>
+          <a href="#ex-3" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-indigo-100 hover:text-indigo-950 text-stone-700 transition">Вправа 3</a>
+          <a href="#ex-4" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-indigo-100 hover:text-indigo-950 text-stone-700 transition">Вправа 4</a>
+          <a href="#ex-5" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-indigo-100 hover:text-indigo-950 text-stone-700 transition">Вправа 5</a>
+        </nav>
+
+        <div class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-950 flex items-center gap-1.5">
+          <span>Заповнено:</span>
+          <span id="answered-counter">0 / 48</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <!-- Вступна картка -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs">
+      <div class="space-y-1.5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-3 py-1 rounded-full">
+          5 вправ • 48 балів максимум
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Виконайте всі 5 вправ та натисніть «Перевірити» внизу</h2>
+        <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
+          Обирайте варіанти відповідей або вписуйте потрібні слова у поля (у Вправах 2, 3 та 5 можна також натискати на слово вгорі, щоб підставити його в активне поле). Після натискання кнопки «Перевірити» з’явиться загальний бал, відсоток виконання та детальна розбивка по кожній вправі.
+        </p>
+      </div>
+    </section>
+
+    <!-- Контейнер для рендерингу 5 вправ -->
+    <div id="exercises-container" class="space-y-8"></div>
+
+    <!-- Сповіщення про незаповнені пункти або помилки -->
+    <div id="status-banner" class="hidden rounded-2xl p-4 border text-sm font-medium" role="alert"></div>
+
+    <!-- Кнопки дій в кінці -->
+    <section class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-stone-900">Готові перевірити роботу?</h3>
+        <p class="text-sm text-stone-500">Натисніть «Перевірити», щоб отримати загальний бал, відсоток і розбивку по вправах.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="reset-btn"
+          type="button"
+          class="px-4 py-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Спробувати ще раз
+        </button>
+        <button
+          id="check-btn"
+          type="button"
+          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+        >
+          Перевірити
+        </button>
+      </div>
+    </section>
+
+    <!-- Блок результатів після перевірки -->
+    <section id="results-section" class="hidden bg-white rounded-2xl border-2 border-indigo-700/35 p-6 sm:p-8 shadow-md space-y-6" aria-live="polite">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-stone-200 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-3 py-1 rounded-full">
+            Підсумок роботи
+          </span>
+          <h2 class="text-2xl font-extrabold text-stone-900 mt-2">Результати — shopping h/w-3</h2>
+          <p id="results-feedback" class="text-sm text-stone-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-5 bg-indigo-50/90 border border-indigo-200 rounded-2xl px-6 py-4 self-start lg:self-auto">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Загальний бал</div>
+            <div id="total-score-text" class="text-2xl sm:text-3xl font-extrabold text-stone-900">0 / 48</div>
+          </div>
+          <div class="h-11 w-px bg-indigo-200"></div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500">Відсоток</div>
+            <div id="total-percent-text" class="text-2xl sm:text-3xl font-extrabold text-indigo-800">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-stone-900 mb-4">Розбивка по вправах</h3>
+        <div id="breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400">
+    shopping h/w-3 • Інтерактивні вправи з англійської мови
+  </footer>
+
+  <script>
+    /**
+     * Нормалізує текстове значення для коректного порівняння.
+     */
+    function normalizeText(val) {
+      return String(val || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[’`]/g, "'")
+        .replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Безпечне екранування HTML-символів.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Структура всіх 5 вправ на основі прикріплених PDF-файлів:
+     * - Вправа 1 (4.3): 6 питань множинного вибору (a, b, c)
+     * - Вправа 2 (4.4): 18 завдань у 4 групах слів (A: 1-5, B: 6-10, C: 11-14, D: 15-18)
+     * - Вправа 3 (4.5): Діалог із 5 пропусками (1-5) та банком з 6 слів
+     * - Вправа 4 (4.6): Зіставлення 12 термінів (1-12) з визначеннями (a-l)
+     * - Вправа 5 (4.7): Vocabulary Booster — 7 речень у двох групах слів (1-5 та 6-7)
+     * Разом: 6 + 18 + 5 + 12 + 7 = 48 балів.
+     */
+    const EXERCISES = [
+      {
+        id: 'ex-1',
+        number: 1,
+        title: 'Read the sentences and choose the correct answer a, b or c',
+        instruction: 'Прочитайте речення та оберіть правильний варіант (a, b або c) для кожного пункту 1–6.',
+        kind: 'mc-list',
+        items: [
+          {
+            num: 1,
+            prompt: "Donna's new flat cost a small ________.",
+            options: { a: 'deposit', b: 'debt', c: 'fortune' },
+            answer: 'a'
+          },
+          {
+            num: 2,
+            prompt: 'Now that they are both unemployed they\'ll have ________ to their belt.',
+            options: { a: 'spree', b: 'tighten', c: 'sell' },
+            answer: 'b'
+          },
+          {
+            num: 3,
+            prompt: "Why don't you buy this camera? It's really good ________ for money.",
+            options: { a: 'value', b: 'price', c: 'amount' },
+            answer: 'a'
+          },
+          {
+            num: 4,
+            prompt: 'We get a ________ on the parking, so it costs us £50 per week.',
+            options: { a: 'sale', b: 'discount', c: 'interest' },
+            answer: 'b'
+          },
+          {
+            num: 5,
+            prompt: 'After his complaint about the faulty laptop, he finally got a full ________.',
+            options: { a: 'refund', b: 'insurance', c: 'exchange' },
+            answer: 'a'
+          },
+          {
+            num: 6,
+            prompt: "I'm afraid I have no ________.",
+            options: { a: 'fee', b: 'change', c: 'fine' },
+            answer: 'b'
+          }
+        ]
+      },
+      {
+        id: 'ex-2',
+        number: 2,
+        title: 'Vocabulary Choice by Word Groups',
+        instruction: 'Доповніть речення (1–18) словами з відповідних груп.',
+        kind: 'grouped-fill',
+        groups: [
+          {
+            title: 'Group A: borrow • hire • lend • rent',
+            bank: ['borrow', 'hire', 'lend', 'rent'],
+            items: [
+              {
+                num: 1,
+                before: 'My friends and I ',
+                after: ' money from the bank to buy a house.',
+                accepted: ['borrowed', 'borrow']
+              },
+              {
+                num: 2,
+                before: "Can you ",
+                after: " me some money? I'll pay you back tomorrow.",
+                accepted: ['lend']
+              },
+              {
+                num: 3,
+                before: "We're going to ",
+                after: ' a car to travel around the countryside.',
+                accepted: ['hire', 'rent']
+              },
+              {
+                num: 4,
+                before: 'You should ',
+                after: ' a tutor to help you with your maths.',
+                accepted: ['hire']
+              },
+              {
+                num: 5,
+                before: "We're going to ",
+                after: ' a little house by the sea in the summer.',
+                accepted: ['rent', 'hire']
+              }
+            ]
+          },
+          {
+            title: 'Group B: price • charge • value • bargain',
+            bank: ['price', 'charge', 'value', 'bargain'],
+            items: [
+              {
+                num: 6,
+                before: 'The paintings stolen from the gallery were worth millions in ',
+                after: '.',
+                accepted: ['value']
+              },
+              {
+                num: 7,
+                before: 'The ',
+                after: ' of our house has increased since we renovated it.',
+                accepted: ['value']
+              },
+              {
+                num: 8,
+                before: 'The ',
+                after: ' of oil has risen sharply over the last year.',
+                accepted: ['price']
+              },
+              {
+                num: 9,
+                before: 'My new sofa was a real ',
+                after: ' — I got it half price.',
+                accepted: ['bargain']
+              },
+              {
+                num: 10,
+                before: 'You can have the appliances delivered free of ',
+                after: '.',
+                accepted: ['charge']
+              }
+            ]
+          },
+          {
+            title: 'Group C: cheque • cash • coin • currency • (bank)note • change',
+            bank: ['cheque', 'cash', 'coin', 'currency', '(bank)note', 'change'],
+            items: [
+              {
+                num: 11,
+                before: 'When we arrived in Indonesia, we exchanged some of our money for local ',
+                after: '.',
+                accepted: ['currency']
+              },
+              {
+                num: 12,
+                before: 'I exchanged all the ',
+                after: ' I had received as change for notes which are lighter.',
+                accepted: ['coins']
+              },
+              {
+                num: 13,
+                before: 'When paying by ',
+                after: ', always write the date and sign the back of it.',
+                accepted: ['cheque', 'check']
+              },
+              {
+                num: 14,
+                before: 'I prefer paying for goods in ',
+                after: '.',
+                accepted: ['cash']
+              }
+            ]
+          },
+          {
+            title: 'Group D: spend • waste • save • afford',
+            bank: ['spend', 'waste', 'save', 'afford'],
+            items: [
+              {
+                num: 15,
+                before: 'I have been ',
+                after: ' some money for a rainy day.',
+                accepted: ['saving']
+              },
+              {
+                num: 16,
+                before: "I have usually ",
+                after: " a lot of money lately on things I don't really need.",
+                accepted: ['wasted']
+              },
+              {
+                num: 17,
+                before: "I ",
+                after: " all my income by the end of the month so I don't have any left.",
+                accepted: ['spend']
+              },
+              {
+                num: 18,
+                before: "John doesn't seem to be able to ",
+                after: " too much time on the computer now that he's got exams.",
+                accepted: ['afford', 'spend']
+              }
+            ]
+          }
+        ],
+        // Плоский список усіх 18 елементів для підрахунку балів
+        get flatItems() {
+          return this.groups.flatMap((g) => g.items);
+        }
+      },
+      {
+        id: 'ex-3',
+        number: 3,
+        title: 'Complete the dialogue with the words in the box',
+        instruction: 'Доповніть діалог словами з рамки (replacement, helpline, guarantee, faulty, product, complain) для пропусків (1)–(5).',
+        kind: 'dialogue-fill',
+        wordBank: ['replacement', 'helpline', 'guarantee', 'faulty', 'product', 'complain'],
+        lines: [
+          {
+            speaker: 'A',
+            text: 'Hello. You have reached the Paxman {{1}}. How can I be of assistance?'
+          },
+          {
+            speaker: 'B',
+            text: "Hello. I'm ringing to {{2}} about a video game that I purchased from your shop yesterday. It doesn't work properly."
+          },
+          {
+            speaker: 'A',
+            text: "I'm sorry to hear that, sir. All our products have a two-year {{3}} so we can have our technicians look at it, and if it is indeed a {{4}} item, then we can offer you a {{5}}."
+          },
+          {
+            speaker: 'B',
+            text: "Thank you very much. I'll call by later."
+          }
+        ],
+        items: [
+          { num: 1, accepted: ['helpline'] },
+          { num: 2, accepted: ['complain'] },
+          { num: 3, accepted: ['guarantee'] },
+          { num: 4, accepted: ['faulty', 'product'] },
+          { num: 5, accepted: ['replacement'] }
+        ]
+      },
+      {
+        id: 'ex-4',
+        number: 4,
+        title: 'Match Expressions (1–12) with Definitions (a–l)',
+        instruction: 'Доберіть до кожного виразу (1–12) відповідне визначення (a–l).',
+        kind: 'match-defs',
+        definitions: {
+          a: 'to manage and be in control of a place that sells things',
+          b: 'to wait in a line of people',
+          c: 'to purchase products in large quantities',
+          d: 'to purchase something by making a number of payments',
+          e: 'at a lower price than usual',
+          f: 'at an extremely low price',
+          g: 'a product that is worth the money spent on it',
+          h: 'a group of shops that are owned by one company',
+          i: 'to enter a state of owing money',
+          j: 'looking at clothes and products in shop windows without intending to buy them',
+          k: 'someone who enjoys shopping very much and spends large amounts of money on it',
+          l: 'a method of paying for something'
+        },
+        items: [
+          { num: 1, term: 'get into debt', answer: 'i' },
+          { num: 2, term: 'means of payment', answer: 'l' },
+          { num: 3, term: 'dirt cheap', answer: 'f' },
+          { num: 4, term: 'pay in instalments', answer: 'd' },
+          { num: 5, term: 'queue', answer: 'b' },
+          { num: 6, term: 'run a shop', answer: 'a' },
+          { num: 7, term: 'shopaholic', answer: 'k' },
+          { num: 8, term: 'value for money', answer: 'g' },
+          { num: 9, term: 'window shopping', answer: 'j' },
+          { num: 10, term: 'buy in bulk', answer: 'c' },
+          { num: 11, term: 'on special offer', answer: 'e' },
+          { num: 12, term: 'chain of shops', answer: 'h' }
+        ]
+      },
+      {
+        id: 'ex-5',
+        number: 5,
+        title: 'Vocabulary Booster — Words Easily Confused',
+        instruction: 'Доповніть речення (1–7) словами з відповідних блоків.',
+        kind: 'booster-fill',
+        blocks: [
+          {
+            title: 'Box 1: loan • debt • sum • amount • deposit • instalment • budget',
+            bank: ['loan', 'debt', 'sum', 'amount', 'deposit', 'instalment', 'budget'],
+            items: [
+              {
+                num: 1,
+                before: "We're on a tight ",
+                after: ' this month because our house and car bills are due in the next few days.',
+                accepted: ['budget']
+              },
+              {
+                num: 2,
+                before: 'Jack was fined the ',
+                after: ' of seventy pounds for parking illegally.',
+                accepted: ['sum']
+              },
+              {
+                num: 3,
+                before: 'Could you please tell me the exact ',
+                after: ' I owe?',
+                accepted: ['amount', 'sum']
+              },
+              {
+                num: 4,
+                before: 'Joan went to the bank in order to make a ',
+                after: ' on her new flat.',
+                accepted: ['deposit']
+              },
+              {
+                num: 5,
+                before: 'He has asked me to lend him some money, as he is in ',
+                after: '.',
+                accepted: ['debt']
+              }
+            ]
+          },
+          {
+            title: 'Box 2: economic • economical • financial',
+            bank: ['economic', 'economical', 'financial'],
+            items: [
+              {
+                num: 6,
+                before: "When Rose lost her job, she was in a difficult ",
+                after: " position because she hadn't been economical over the years and therefore had no savings.",
+                accepted: ['financial']
+              },
+              {
+                num: 7,
+                before: "The country's ",
+                after: ' state has improved since the development of the tourism industry.',
+                accepted: ['economic']
+              }
+            ]
+          }
+        ],
+        get flatItems() {
+          return this.blocks.flatMap((b) => b.items);
+        }
+      }
+    ];
+
+    // Стан відповідей та активного поля введення
+    const userAnswers = {};
+    let activeInputKey = 'ex-2__1';
+    let isChecked = false;
+
+    function getKey(exId, num) {
+      return `${exId}__${num}`;
+    }
+
+    function getExerciseItems(ex) {
+      if (ex.kind === 'grouped-fill') return ex.flatItems;
+      if (ex.kind === 'booster-fill') return ex.flatItems;
+      return ex.items;
+    }
+
+    function getTotalScoreMax() {
+      return EXERCISES.reduce((acc, ex) => acc + getExerciseItems(ex).length, 0);
+    }
+
+    function getAnsweredTotal() {
+      let count = 0;
+      EXERCISES.forEach((ex) => {
+        getExerciseItems(ex).forEach((item) => {
+          const val = userAnswers[getKey(ex.id, item.num)];
+          if (val && String(val).trim() !== '') count += 1;
+        });
+      });
+      return count;
+    }
+
+    function updateCounter() {
+      const el = document.getElementById('answered-counter');
+      if (el) el.textContent = `${getAnsweredTotal()} / ${getTotalScoreMax()}`;
+    }
+
+    function showBanner(msg, type = 'warning') {
+      const el = document.getElementById('status-banner');
+      if (!el) return;
+      const styles = {
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        info: 'bg-sky-50 border-sky-200 text-sky-900'
+      };
+      el.className = `rounded-2xl p-4 border text-sm font-medium ${styles[type] || styles.warning}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      const el = document.getElementById('status-banner');
+      if (el) {
+        el.classList.add('hidden');
+        el.textContent = '';
+      }
+    }
+
+    function renderBank(words, defaultKey) {
+      if (!words || !words.length) return '';
+      return `
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          ${words
+            .map(
+              (w) => `
+              <button
+                type="button"
+                data-word="${escapeHtml(w)}"
+                data-default-key="${escapeHtml(defaultKey)}"
+                class="chip-btn px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-semibold text-indigo-950 cursor-pointer transition"
+              >
+                ${escapeHtml(w)}
+              </button>
+            `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function renderExerciseBody(ex) {
+      if (ex.kind === 'mc-list') {
+        return `
+          <div class="space-y-4">
+            ${ex.items
+              .map((item) => {
+                const key = getKey(ex.id, item.num);
+                const selected = userAnswers[key] || '';
+                return `
+                  <div id="card-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 transition">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <p class="text-sm sm:text-base font-medium text-stone-900">
+                        <span class="font-bold text-indigo-800 mr-1.5">${item.num}.</span>
+                        ${escapeHtml(item.prompt)}
+                      </p>
+                      <span id="badge-${key}" class="text-xs font-bold hidden shrink-0"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      ${Object.keys(item.options)
+                        .map((letter) => {
+                          const active = selected === letter;
+                          return `
+                            <button
+                              type="button"
+                              data-key="${key}"
+                              data-val="${letter}"
+                              class="mc-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition ${
+                                active
+                                  ? 'bg-indigo-700 text-white border-indigo-700 shadow-2xs'
+                                  : 'bg-white text-stone-800 border-stone-200 hover:border-indigo-400 hover:bg-indigo-50/50'
+                              }"
+                            >
+                              <span class="font-bold">${letter}.</span>
+                              <span>${escapeHtml(item.options[letter])}</span>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'grouped-fill' || ex.kind === 'booster-fill') {
+        const sections = ex.kind === 'grouped-fill' ? ex.groups : ex.blocks;
+        return `
+          <div class="space-y-6">
+            ${sections
+              .map((sec) => {
+                const firstKey = sec.items.length ? getKey(ex.id, sec.items[0].num) : '';
+                return `
+                  <div class="rounded-xl border border-stone-200/90 bg-[#FDFCFA] p-4 sm:p-5">
+                    <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-indigo-900 mb-2.5">${escapeHtml(sec.title)}</h3>
+                    ${renderBank(sec.bank, firstKey)}
+                    <div class="space-y-3 mt-3">
+                      ${sec.items
+                        .map((item) => {
+                          const key = getKey(ex.id, item.num);
+                          const val = userAnswers[key] || '';
+                          return `
+                            <div id="row-${key}" class="rounded-xl border border-stone-200 bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition">
+                              <div class="text-sm sm:text-base text-stone-800 leading-relaxed flex flex-wrap items-center gap-y-1.5">
+                                <span class="font-bold text-indigo-800 mr-1.5">${item.num}.</span>
+                                <span>${escapeHtml(item.before)}</span>
+                                <input
+                                  id="inp-${key}"
+                                  type="text"
+                                  data-key="${key}"
+                                  value="${escapeHtml(val)}"
+                                  placeholder="слово..."
+                                  class="field-control fill-inp mx-1.5 px-3 py-1 rounded-lg border border-stone-300 bg-stone-50 text-sm font-semibold text-stone-900 w-36 sm:w-44"
+                                />
+                                <span>${escapeHtml(item.after)}</span>
+                              </div>
+                              <span id="badge-${key}" class="text-xs font-bold hidden shrink-0"></span>
+                            </div>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'dialogue-fill') {
+        const dlgHtml = ex.lines
+          .map((ln) => {
+            let html = escapeHtml(ln.text);
+            html = html.replace(/\{\{(\d+)\}\}/g, (_, n) => {
+              const key = getKey(ex.id, n);
+              const val = userAnswers[key] || '';
+              return `<input id="inp-${key}" type="text" data-key="${key}" value="${escapeHtml(val)}" placeholder="(${n})" class="field-control fill-inp mx-1 px-2.5 py-0.5 rounded-lg border border-stone-300 bg-white text-sm font-semibold text-stone-900 w-32 sm:w-36" />`;
+            });
+            return `
+              <div class="flex items-start gap-2.5 mb-3 last:mb-0">
+                <span class="w-6 h-6 rounded-full bg-indigo-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-1">${escapeHtml(ln.speaker)}</span>
+                <p class="reading-text text-stone-800 flex-1">${html}</p>
+              </div>
+            `;
+          })
+          .join('');
+
+        const badgesHtml = ex.items
+          .map((item) => {
+            const key = getKey(ex.id, item.num);
+            return `
+              <div id="st-${key}" class="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 flex items-center justify-between text-xs font-semibold text-stone-700">
+                <span>Пропуск (${item.num})</span>
+                <span id="badge-${key}" class="font-bold hidden"></span>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          ${renderBank(ex.wordBank, 'ex-3__1')}
+          <div class="rounded-xl bg-[#FDFCFA] border border-stone-200/80 p-4 sm:p-6 mb-5">
+            ${dlgHtml}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            ${badgesHtml}
+          </div>
+        `;
+      }
+
+      if (ex.kind === 'match-defs') {
+        const defEntries = Object.entries(ex.definitions);
+        return `
+          <div class="mb-5 p-4 rounded-xl bg-stone-50 border border-stone-200/80">
+            <div class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-2.5">Визначення (a–l):</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm text-stone-700">
+              ${defEntries
+                .map(
+                  ([letter, desc]) => `
+                  <div class="flex items-start gap-2">
+                    <span class="font-extrabold text-indigo-800 shrink-0">${letter})</span>
+                    <span>${escapeHtml(desc)}</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${ex.items
+              .map((item) => {
+                const key = getKey(ex.id, item.num);
+                const selectedLetter = userAnswers[key] || '';
+                return `
+                  <div id="match-${key}" class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 flex items-center justify-between gap-2 transition">
+                    <div class="text-sm font-bold text-stone-900">
+                      <span class="text-indigo-800 mr-1">${item.num}.</span>
+                      <span>${escapeHtml(item.term)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <select
+                        id="sel-${key}"
+                        data-key="${key}"
+                        aria-label="Визначення для ${item.num}. ${item.term}"
+                        class="field-control match-sel rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold text-stone-900"
+                      >
+                        <option value="">a–l</option>
+                        ${defEntries
+                          .map(
+                            ([letter]) =>
+                              `<option value="${letter}" ${selectedLetter === letter ? 'selected' : ''}>${letter}</option>`
+                          )
+                          .join('')}
+                      </select>
+                      <span id="badge-${key}" class="text-xs font-extrabold hidden"></span>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderAllExercises() {
+      const container = document.getElementById('exercises-container');
+      if (!container) return;
+
+      container.innerHTML = EXERCISES.map((ex) => {
+        const maxPts = getExerciseItems(ex).length;
+        return `
+          <article id="${ex.id}" class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-100">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-800">Вправа ${ex.number}</span>
+                <h2 class="text-xl font-bold text-stone-900">${escapeHtml(ex.title)}</h2>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-stone-700">
+                ${maxPts} балів
+              </span>
+            </div>
+            <p class="text-sm text-stone-600 mb-5">${escapeHtml(ex.instruction)}</p>
+            ${renderExerciseBody(ex)}
+          </article>
+        `;
+      }).join('');
+
+      bindEvents();
+      updateCounter();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.mc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isChecked) return;
+          const key = btn.getAttribute('data-key');
+          const val = btn.getAttribute('data-val');
+          userAnswers[key] = val;
+
+          document.querySelectorAll(`.mc-btn[data-key="${key}"]`).forEach((sib) => {
+            const sibVal = sib.getAttribute('data-val');
+            const active = sibVal === val;
+            sib.className = `mc-btn text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer transition ${
+              active
+                ? 'bg-indigo-700 text-white border-indigo-700 shadow-2xs'
+                : 'bg-white text-stone-800 border-stone-200 hover:border-indigo-400 hover:bg-indigo-50/50'
+            }`;
+          });
+
+          hideBanner();
+          updateCounter();
+        });
+      });
+
+      document.querySelectorAll('.fill-inp').forEach((inp) => {
+        inp.addEventListener('focus', () => {
+          activeInputKey = inp.getAttribute('data-key');
+        });
+        inp.addEventListener('input', () => {
+          if (isChecked) return;
+          const key = inp.getAttribute('data-key');
+          activeInputKey = key;
+          userAnswers[key] = inp.value;
+          hideBanner();
+          updateCounter();
+        });
+      });
+
+      document.querySelectorAll('.chip-btn').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (isChecked) return;
+          const word = chip.getAttribute('data-word');
+          const defaultKey = chip.getAttribute('data-default-key');
+          const exPrefix = defaultKey.split('__')[0];
+
+          const targetKey =
+            activeInputKey && activeInputKey.startsWith(exPrefix + '__')
+              ? activeInputKey
+              : defaultKey;
+
+          const inputEl = document.getElementById(`inp-${targetKey}`);
+          if (inputEl) {
+            inputEl.value = word;
+            userAnswers[targetKey] = word;
+            activeInputKey = targetKey;
+            inputEl.focus();
+            hideBanner();
+            updateCounter();
+          }
+        });
+      });
+
+      document.querySelectorAll('.match-sel').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          if (isChecked) return;
+          const key = sel.getAttribute('data-key');
+          userAnswers[key] = sel.value;
+          hideBanner();
+          updateCounter();
+        });
+      });
+    }
+
+    function isItemCorrect(ex, item, rawVal) {
+      const val = String(rawVal || '').trim();
+      if (!val) return false;
+
+      if (item.accepted) {
+        const norm = normalizeText(val);
+        return item.accepted.some((acc) => normalizeText(acc) === norm);
+      }
+
+      return normalizeText(val) === normalizeText(item.answer);
+    }
+
+    function checkAll() {
+      try {
+        const totalMax = getTotalScoreMax();
+        const unanswered = totalMax - getAnsweredTotal();
+
+        if (unanswered > 0) {
+          showBanner(
+            `Заповнено не всі пункти (залишилось незаповнених: ${unanswered} із ${totalMax}). Нижче показано поточний результат за виконані завдання.`,
+            'warning'
+          );
+        } else {
+          hideBanner();
+        }
+
+        isChecked = true;
+        let grandTotal = 0;
+        const breakdown = [];
+
+        EXERCISES.forEach((ex) => {
+          const items = getExerciseItems(ex);
+          let exScore = 0;
+          const exMax = items.length;
+
+          items.forEach((item) => {
+            const key = getKey(ex.id, item.num);
+            const rawVal = userAnswers[key] || '';
+            const correct = isItemCorrect(ex, item, rawVal);
+            if (correct) exScore += 1;
+
+            if (ex.kind === 'mc-list') {
+              const card = document.getElementById(`card-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+              document.querySelectorAll(`.mc-btn[data-key="${key}"]`).forEach((btn) => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer', 'hover:border-indigo-400', 'hover:bg-indigo-50/50');
+                const btnVal = btn.getAttribute('data-val');
+                if (btnVal === rawVal) {
+                  btn.classList.remove('bg-indigo-700', 'border-indigo-700', 'text-white');
+                  btn.classList.add(
+                    correct ? 'bg-emerald-600' : 'bg-rose-600',
+                    correct ? 'border-emerald-600' : 'border-rose-600',
+                    'text-white'
+                  );
+                }
+              });
+
+              if (card) {
+                card.classList.remove('bg-stone-50/70', 'border-stone-200');
+                card.classList.add(
+                  correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold shrink-0 ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            } else if (ex.kind === 'grouped-fill' || ex.kind === 'booster-fill') {
+              const row = document.getElementById(`row-${key}`);
+              const inp = document.getElementById(`inp-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              if (inp) {
+                inp.disabled = true;
+                inp.classList.remove('border-stone-300', 'bg-stone-50');
+                inp.classList.add(
+                  correct ? 'border-emerald-600' : 'border-rose-500',
+                  correct ? 'bg-emerald-50' : 'bg-rose-50',
+                  correct ? 'text-emerald-950' : 'text-rose-950'
+                );
+              }
+              if (row) {
+                row.classList.remove('bg-white', 'border-stone-200');
+                row.classList.add(
+                  correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-bold shrink-0 ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            } else if (ex.kind === 'dialogue-fill') {
+              const inp = document.getElementById(`inp-${key}`);
+              const st = document.getElementById(`st-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              if (inp) {
+                inp.disabled = true;
+                inp.classList.remove('border-stone-300', 'bg-white');
+                inp.classList.add(
+                  correct ? 'border-emerald-600' : 'border-rose-500',
+                  correct ? 'bg-emerald-50' : 'bg-rose-50',
+                  correct ? 'text-emerald-950' : 'text-rose-950'
+                );
+              }
+              if (st) {
+                st.classList.remove('bg-stone-50', 'border-stone-200');
+                st.classList.add(
+                  correct ? 'bg-emerald-50' : 'bg-rose-50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `font-bold ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓ 1 бал' : '✕ 0 балів';
+              }
+            } else if (ex.kind === 'match-defs') {
+              const box = document.getElementById(`match-${key}`);
+              const sel = document.getElementById(`sel-${key}`);
+              const badge = document.getElementById(`badge-${key}`);
+
+              if (sel) {
+                sel.disabled = true;
+                sel.classList.remove('border-stone-300', 'bg-white');
+                sel.classList.add(
+                  correct ? 'border-emerald-600' : 'border-rose-500',
+                  correct ? 'bg-emerald-50' : 'bg-rose-50'
+                );
+              }
+              if (box) {
+                box.classList.remove('bg-stone-50/70', 'border-stone-200');
+                box.classList.add(
+                  correct ? 'bg-emerald-50/50' : 'bg-rose-50/50',
+                  correct ? 'border-emerald-300' : 'border-rose-300'
+                );
+              }
+              if (badge) {
+                badge.classList.remove('hidden');
+                badge.className = `text-xs font-extrabold ${correct ? 'text-emerald-700' : 'text-rose-700'}`;
+                badge.textContent = correct ? '✓' : '✕';
+              }
+            }
+          });
+
+          grandTotal += exScore;
+          const pct = exMax > 0 ? Math.round((exScore / exMax) * 100) : 0;
+          breakdown.push({
+            number: ex.number,
+            title: ex.title,
+            score: exScore,
+            max: exMax,
+            percent: pct
+          });
+        });
+
+        const totalPct = totalMax > 0 ? Math.round((grandTotal / totalMax) * 100) : 0;
+
+        const scoreEl = document.getElementById('total-score-text');
+        const percentEl = document.getElementById('total-percent-text');
+        const feedbackEl = document.getElementById('results-feedback');
+        const gridEl = document.getElementById('breakdown-grid');
+        const sectionEl = document.getElementById('results-section');
+
+        if (scoreEl) scoreEl.textContent = `${grandTotal} / ${totalMax}`;
+        if (percentEl) percentEl.textContent = `${totalPct}%`;
+
+        if (feedbackEl) {
+          if (totalPct >= 90) {
+            feedbackEl.textContent = 'Чудовий результат! Ви впевнено володієте лексикою покупок, фінансів та клієнтського сервісу.';
+          } else if (totalPct >= 70) {
+            feedbackEl.textContent = 'Гарний результат! Перегляньте розбивку по вправах, щоб побачити деталі по кожному розділу.';
+          } else if (totalPct >= 50) {
+            feedbackEl.textContent = 'Непоганий результат — натисніть «Спробувати ще раз», щоб потренуватися та покращити бал.';
+          } else {
+            feedbackEl.textContent = 'Варто ще раз переглянути слова та вирази і спробувати виконати вправи повторно.';
+          }
+        }
+
+        if (gridEl) {
+          gridEl.innerHTML = breakdown
+            .map(
+              (b) => `
+              <div class="rounded-xl border border-stone-200 bg-stone-50/80 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-indigo-800">Вправа ${b.number}</div>
+                  <div class="text-sm sm:text-base font-bold text-stone-900 mt-0.5">${escapeHtml(b.title)}</div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between text-sm font-extrabold text-stone-900 mb-1.5">
+                    <span>${b.score} / ${b.max}</span>
+                    <span class="text-xs font-bold text-indigo-800">${b.percent}%</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden">
+                    <div
+                      class="h-full rounded-full transition-all duration-500 ${
+                        b.percent >= 75 ? 'bg-emerald-600' : b.percent >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+                      }"
+                      style="width: ${b.percent}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+
+        if (sectionEl) {
+          sectionEl.classList.remove('hidden');
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch (err) {
+        console.error(err);
+        showBanner('Виникла помилка під час перевірки. Спробуйте оновити сторінку.', 'warning');
+      }
+    }
+
+    function resetAll() {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      activeInputKey = 'ex-2__1';
+      isChecked = false;
+      hideBanner();
+
+      const sectionEl = document.getElementById('results-section');
+      if (sectionEl) sectionEl.classList.add('hidden');
+
+      renderAllExercises();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllExercises();
+
+      const checkBtn = document.getElementById('check-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      if (checkBtn) checkBtn.addEventListener('click', checkAll);
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
+    });
+  </script>
+</body>
+</html>
