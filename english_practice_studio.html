@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENGLISH PRACTICE STUDIO | Тренажер ідіом та виразів</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Manrope', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F7F4EC',
+            graphite: '#242923',
+            tangerine: '#F47735',
+            forest: '#174B38',
+            lime: '#A9C66B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-cream: #F7F4EC;
+      --surface-white: #FFFFFF;
+      --ink-graphite: #242923;
+      --accent-tangerine: #F47735;
+      --accent-forest: #174B38;
+      --accent-lime: #A9C66B;
+      --hairline: rgba(36, 41, 35, 0.16);
+      --hairline-strong: rgba(36, 41, 35, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-graphite);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Manrope', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .hairline-box {
+      border: 1px solid var(--hairline);
+    }
+
+    .hairline-b {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hairline-t {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .topic-btn {
+      border: 1px solid var(--hairline);
+      background-color: var(--surface-white);
+      color: var(--ink-graphite);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .topic-btn:hover {
+      border-color: var(--ink-graphite);
+      background-color: #EFECE2;
+    }
+    .topic-btn.active {
+      background-color: var(--ink-graphite);
+      color: var(--surface-white);
+      border-color: var(--ink-graphite);
+    }
+
+    .tab-btn {
+      border: 1px solid var(--hairline);
+      background-color: var(--surface-white);
+      color: var(--ink-graphite);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent-tangerine);
+      background-color: #FFF9F5;
+    }
+    .tab-btn.active {
+      background-color: var(--accent-tangerine);
+      color: var(--surface-white);
+      border-color: var(--accent-tangerine);
+    }
+
+    .match-item {
+      border: 1px solid var(--hairline);
+      background-color: var(--surface-white);
+      color: var(--ink-graphite);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+    .match-item:hover:not(:disabled) {
+      border-color: var(--ink-graphite);
+      background-color: #FAF8F3;
+    }
+    .match-item.is-selected {
+      border-color: var(--accent-tangerine);
+      background-color: #FFF4EE;
+      color: var(--ink-graphite);
+      box-shadow: inset 4px 0 0 var(--accent-tangerine);
+    }
+    .match-item.is-correct,
+    .match-item:disabled.is-correct {
+      border-color: var(--accent-forest);
+      background-color: #EDF5F0;
+      color: var(--accent-forest);
+      opacity: 0.92;
+      cursor: default;
+    }
+    .match-item.is-incorrect {
+      border-color: #9E2A2B;
+      background-color: #FDECEC;
+      color: #7A1C1D;
+    }
+
+    .choice-btn {
+      border: 1px solid var(--hairline);
+      background-color: var(--surface-white);
+      color: var(--ink-graphite);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent-tangerine);
+      background-color: #FFF9F5;
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-btn.is-correct {
+      border-color: var(--accent-forest);
+      background-color: #EBF4EF;
+      color: var(--accent-forest);
+      font-weight: 600;
+      opacity: 1 !important;
+    }
+    .choice-btn.is-incorrect {
+      border-color: #9E2A2B;
+      background-color: #FDECEC;
+      color: #7A1C1D;
+      opacity: 1 !important;
+    }
+    .choice-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    /* Refined geometric/3D studio visual block */
+    .studio-3d-stage {
+      background-color: #174B38;
+      position: relative;
+      overflow: hidden;
+    }
+    .studio-3d-slab-primary {
+      background-color: #F47735;
+      box-shadow: 10px 10px 0px rgba(36, 41, 35, 0.45);
+    }
+    .studio-3d-slab-secondary {
+      background-color: #A9C66B;
+      box-shadow: 8px 8px 0px rgba(36, 41, 35, 0.35);
+    }
+    .studio-3d-slab-light {
+      background-color: #F7F4EC;
+      box-shadow: 8px 8px 0px rgba(36, 41, 35, 0.3);
+    }
+
+    .fade-in {
+      animation: editorialFade 240ms ease-out;
+    }
+    @keyframes editorialFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-graphite">
+
+  <!-- Editorial Masthead & Sticky Navigation -->
+  <header class="bg-cream/95 hairline-b sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-4 hairline-b">
+        <div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold uppercase tracking-[0.14em] text-graphite/70 mb-1.5">
+            <span class="text-forest font-extrabold">ENGLISH PRACTICE STUDIO</span>
+            <span class="text-graphite/30">/</span>
+            <span>MODERN LANGUAGE MAGAZINE</span>
+          </div>
+          <div class="flex items-baseline gap-4">
+            <span class="font-editorial text-3xl sm:text-4xl font-extrabold text-tangerine leading-none select-none">01</span>
+            <h1 class="font-editorial text-2xl sm:text-3xl font-extrabold text-graphite leading-none">
+              Тренажер ідіом та виразів
+            </h1>
+          </div>
+        </div>
+
+        <!-- Global Progress & Reset -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-4 bg-white hairline-box px-4 py-2.5">
+          <div class="flex items-center gap-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.12em] text-graphite/60 font-semibold">ВИКОНАНО ЗАВДАНЬ</div>
+              <div class="flex items-baseline gap-2.5 mt-0.5">
+                <span id="global-score" class="font-editorial text-lg font-extrabold text-forest">0 / 0</span>
+                <span id="global-percent" class="text-[11px] font-bold px-2 py-0.5 bg-lime/35 text-forest">0%</span>
+              </div>
+            </div>
+            <div class="w-24 sm:w-32 h-2 bg-cream hairline-box overflow-hidden hidden sm:block">
+              <div id="global-progress-bar" class="h-full bg-forest transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="h-7 w-[1px] bg-graphite/15 hidden sm:block"></div>
+
+          <button type="button" onclick="resetAllProgress()" class="px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-graphite hover:text-white hover:bg-tangerine bg-cream hairline-box transition">
+            RESET PROGRESS
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Selector -->
+      <div class="flex flex-wrap items-center gap-2 py-3 hairline-b">
+        <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-graphite/60 mr-1">ТЕМА:</span>
+        <button type="button" onclick="setTopic('all')" id="topic-all" class="topic-btn active px-3.5 py-1.5 text-xs font-semibold">
+          Всі теми (Мікс • 58)
+        </button>
+        <button type="button" onclick="setTopic('relationships')" id="topic-relationships" class="topic-btn px-3.5 py-1.5 text-xs font-semibold">
+          1. Стосунки (10)
+        </button>
+        <button type="button" onclick="setTopic('money')" id="topic-money" class="topic-btn px-3.5 py-1.5 text-xs font-semibold">
+          2. Гроші та фінанси (8)
+        </button>
+        <button type="button" onclick="setTopic('traits')" id="topic-traits" class="topic-btn px-3.5 py-1.5 text-xs font-semibold">
+          3. Риси та характери (40)
+        </button>
+      </div>
+
+      <!-- Section Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3" aria-label="Розділи тренажера">
+        <button type="button" onclick="switchTab('dictionary')" id="tab-dictionary" class="tab-btn active shrink-0 px-3.5 py-2 text-xs sm:text-sm font-semibold">
+          01 СЛОВНИЧОК
+        </button>
+        <button type="button" onclick="switchTab('match')" id="tab-match" class="tab-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm font-semibold">
+          02 ВІДПОВІДНІСТЬ
+        </button>
+        <button type="button" onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm font-semibold">
+          03 ТЕСТ
+        </button>
+        <button type="button" onclick="switchTab('fill')" id="tab-fill" class="tab-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm font-semibold">
+          04 ГРАМАТИКА І ФОРМИ
+        </button>
+        <button type="button" onclick="switchTab('situations')" id="tab-situations" class="tab-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm font-semibold">
+          05 СИТУАЦІЇ
+        </button>
+        <button type="button" onclick="switchTab('nmt')" id="tab-nmt" class="tab-btn shrink-0 px-3.5 py-2 text-xs sm:text-sm font-semibold">
+          06 НМТ ПРАКТИКА
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Asymmetric Editorial Feature Banner -->
+  <section class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 bg-white hairline-box overflow-hidden">
+      <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-graphite/15">
+        <div>
+          <div class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.14em] text-forest mb-2">
+            <span>EDITORIAL ISSUE 04</span>
+            <span class="w-6 h-[1px] bg-tangerine inline-block"></span>
+            <span>58 EXPRESSIONS • 290 NMT ITEMS</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-extrabold text-graphite leading-tight">
+            Жива англійська в контексті: стосунки, фінанси, характери та підготовка до НМТ
+          </h2>
+          <p class="text-sm text-graphite/75 mt-3 leading-relaxed">
+            Вивчайте фразові дієслова, ідіоми та риси характеру у форматі сучасної мовної редакції. Перевіряйте себе у чотирьох практичних вправах та тренуйте п’ять екзаменаційних сценаріїв НМТ для кожного слова.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mt-6 pt-4 hairline-t">
+          <button type="button" onclick="switchTab('dictionary')" class="px-4 py-2 bg-graphite text-white hover:bg-tangerine text-xs font-bold uppercase tracking-[0.08em] transition">
+            START PRACTICE
+          </button>
+          <button type="button" onclick="switchTab('nmt')" class="px-4 py-2 bg-cream text-graphite hover:bg-forest hover:text-white hairline-box text-xs font-bold uppercase tracking-[0.08em] transition">
+            OPEN NMT BANK
+          </button>
+        </div>
+      </div>
+
+      <!-- Asymmetric Editorial Photo + Layered Geometric 3D Composition -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 min-h-[220px]">
+        <div class="relative overflow-hidden border-b sm:border-b-0 sm:border-r xl:border-r border-graphite/15 min-h-[180px]">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+            alt="Студенти та колеги обговорюють ідеї за столом у світлій студії"
+            data-fallback="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80"
+            onerror="handleEditorialImageError(this)"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="studio-3d-stage p-5 flex flex-col justify-between text-white min-h-[180px]">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] text-lime">
+            <span>STUDIO GEOMETRY</span>
+            <span>NMT READY</span>
+          </div>
+
+          <!-- Layered 3D-style architectural blocks -->
+          <div class="my-3 relative h-24 flex items-center justify-center">
+            <div class="w-28 h-14 studio-3d-slab-light text-graphite p-2.5 flex flex-col justify-between transform -rotate-3">
+              <span class="text-[9px] font-bold uppercase tracking-[0.1em] text-forest">IDIOMS</span>
+              <span class="font-editorial text-sm font-extrabold">58 UNITS</span>
+            </div>
+            <div class="w-24 h-12 studio-3d-slab-primary text-white p-2 flex flex-col justify-between transform rotate-6 -ml-5 mt-5">
+              <span class="text-[9px] font-bold uppercase tracking-[0.1em]">NMT SET</span>
+              <span class="font-editorial text-xs font-extrabold">290 TASKS</span>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-cream/85 leading-snug">
+            Збалансований розподіл відповідей у тестах та ситуаціях.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+
+    <!-- SECTION 1: DICTIONARY -->
+    <section id="section-dictionary" class="fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pb-6 mb-7 hairline-b">
+        <div class="lg:col-span-8">
+          <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-tangerine mb-1">
+            01 • VOCABULARY MAGAZINE
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-extrabold text-graphite">
+            Картки для запам'ятовування
+          </h2>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <span id="dict-count" class="text-xs font-semibold text-graphite bg-white hairline-box px-3.5 py-1.5">
+            Показано: 58 виразів
+          </span>
+        </div>
+      </div>
+      <div id="dictionary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- SECTION 2: MATCHING -->
+    <section id="section-match" class="hidden fade-in">
+      <div class="bg-white hairline-box p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start pb-5 mb-5 hairline-b">
+          <div class="lg:col-span-8">
+            <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-forest mb-1">
+              02 • PAIRING LEDGER
+            </div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-extrabold text-graphite">
+              З'єднайте вираз із перекладом
+            </h2>
+            <p class="text-sm text-graphite/70 mt-1">
+              Натисніть на англійський вираз зліва, а потім на відповідний український переклад справа.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <button type="button" onclick="initMatchGame()" class="px-4 py-2 bg-cream hover:bg-graphite hover:text-white text-graphite hairline-box text-xs font-bold uppercase tracking-[0.08em] transition">
+              SHUFFLE
+            </button>
+          </div>
+        </div>
+
+        <div id="match-feedback" class="hidden mb-5 p-3.5 text-sm font-medium hairline-box"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-graphite/60 mb-2.5">
+              АНГЛІЙСЬКІ ВИРАЗИ ТА ІДІОМИ
+            </div>
+            <div id="match-left" class="flex flex-col gap-2.5"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-graphite/60 mb-2.5">
+              УКРАЇНСЬКІ ЗНАЧЕННЯ
+            </div>
+            <div id="match-right" class="flex flex-col gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MULTIPLE CHOICE QUIZ -->
+    <section id="section-quiz" class="hidden fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 hairline-b">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-tangerine mb-1">
+            03 • CONTEXTUAL QUIZ
+          </div>
+          <h2 class="font-editorial text-xl sm:text-2xl font-extrabold text-graphite">
+            Оберіть правильний варіант у реченні
+          </h2>
+          <p class="text-sm text-graphite/70 mt-1">
+            Правильні відповіді рівномірно розподілені між варіантами A, B, C та D і змінюють позицію при перемішуванні.
+          </p>
+        </div>
+        <button type="button" onclick="renderQuiz(true)" class="px-4 py-2 bg-white hover:bg-graphite hover:text-white text-graphite hairline-box text-xs font-bold uppercase tracking-[0.08em] transition shrink-0 self-start sm:self-auto">
+          SHUFFLE QUESTIONS
+        </button>
+      </div>
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+    <!-- SECTION 4: FILL IN THE BLANKS (GRAMMAR & FORMS) -->
+    <section id="section-fill" class="hidden fade-in">
+      <div class="bg-white hairline-box p-5 sm:p-6 mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-forest mb-1">
+              04 • GRAMMAR AND FORMS
+            </div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-extrabold text-graphite">
+              Впишіть вираз у правильній граматичній формі
+            </h2>
+            <p class="text-sm text-graphite/70 mt-1">
+              Звертайте увагу на час дієслова, форму прикметника чи прислівника та орфографію. Натисніть Enter або CHECK ANSWER.
+            </p>
+          </div>
+          <button type="button" onclick="renderFill(true)" class="px-4 py-2 bg-cream hover:bg-graphite hover:text-white text-graphite hairline-box text-xs font-bold uppercase tracking-[0.08em] transition shrink-0 self-start">
+            RESET EXERCISE
+          </button>
+        </div>
+      </div>
+      <div id="fill-container" class="space-y-4"></div>
+    </section>
+
+    <!-- SECTION 5: REAL-LIFE SITUATIONS -->
+    <section id="section-situations" class="hidden fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 hairline-b">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-tangerine mb-1">
+            05 • REAL-LIFE SCENARIOS
+          </div>
+          <h2 class="font-editorial text-xl sm:text-2xl font-extrabold text-graphite">
+            Життєві ситуації
+          </h2>
+          <p class="text-sm text-graphite/70 mt-1">
+            Прочитайте опис життєвої ситуації та оберіть англійський варіант, який найкраще її передає.
+          </p>
+        </div>
+        <button type="button" onclick="renderSituations(true)" class="px-4 py-2 bg-white hover:bg-graphite hover:text-white text-graphite hairline-box text-xs font-bold uppercase tracking-[0.08em] transition shrink-0 self-start sm:self-auto">
+          SHUFFLE
+        </button>
+      </div>
+      <div id="situations-container" class="space-y-4"></div>
+    </section>
+
+    <!-- SECTION 6: NMT PRACTICE (5 ITEMS PER WORD = 290 QUESTIONS) -->
+    <section id="section-nmt" class="hidden fade-in">
+      <div class="bg-white hairline-box p-5 sm:p-7 mb-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-8">
+            <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-forest mb-1">
+              06 • NMT EXAM BANK (290 QUESTIONS)
+            </div>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-extrabold text-graphite">
+              Вживання у НМТ — 5 варіантів на кожне слово
+            </h2>
+            <p class="text-sm text-graphite/75 mt-1.5 leading-relaxed">
+              Кожне з 58 слів та виразів має 5 окремих завдань у форматі НМТ (заповнення пропусків у реченні, синонімія та антонімія, тлумачення значення, узгодження форм і мовленнєвий контекст).
+            </p>
+          </div>
+          <div class="lg:col-span-4">
+            <div class="relative h-32 overflow-hidden hairline-box">
+              <img
+                src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80"
+                alt="Відкрита книга та нотатки на робочому столі під час підготовки до іспиту"
+                data-fallback="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80"
+                onerror="handleEditorialImageError(this)"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Word / Expression Filter & Controls -->
+        <div class="mt-5 pt-5 hairline-t grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-7">
+            <label for="nmt-word-select" class="block text-[11px] font-bold uppercase tracking-[0.12em] text-graphite/65 mb-1.5">
+              ОБЕРІТЬ СЛОВО АБО ВИРАЗ (5 ЗАВДАНЬ НМТ НА КОЖЕН)
+            </label>
+            <select id="nmt-word-select" onchange="onNmtWordChange()"
+              class="w-full px-3.5 py-2.5 bg-cream hairline-box text-sm font-semibold text-graphite focus:outline-none focus:border-tangerine">
+            </select>
+          </div>
+          <div class="md:col-span-5 flex flex-wrap gap-2">
+            <button type="button" onclick="renderNmtSection(true)" class="flex-1 px-4 py-2.5 bg-graphite hover:bg-tangerine text-white text-xs font-bold uppercase tracking-[0.08em] transition">
+              SHUFFLE OPTIONS
+            </button>
+            <button type="button" onclick="resetNmtFilter()" class="px-4 py-2.5 bg-cream hover:bg-forest hover:text-white text-graphite hairline-box text-xs font-bold uppercase tracking-[0.08em] transition">
+              ALL IN TOPIC
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="nmt-summary-bar" class="mb-4 text-xs font-bold uppercase tracking-[0.1em] text-graphite/70 flex flex-wrap items-center justify-between gap-2">
+        <span id="nmt-count-label">Показано: 290 завдань НМТ</span>
+        <span id="nmt-active-word-label" class="text-forest">Режим: усі слова поточної теми</span>
+      </div>
+
+      <div id="nmt-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="bg-white hairline-t py-6 text-xs text-graphite/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div>
+        <span class="font-editorial font-extrabold text-graphite uppercase tracking-[0.06em]">ENGLISH PRACTICE STUDIO</span>
+        <span class="mx-2 text-graphite/30">|</span>
+        <span>Тренажер ідіом та виразів</span>
+      </div>
+      <div class="text-[11px] uppercase tracking-[0.1em] text-graphite/60">
+        58 ЛЕКСИЧНИХ ОДИНИЦЬ • 290 ЗАВДАНЬ НМТ
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. SHUFFLING & BALANCED A-B-C-D OPTION DISTRIBUTION
+    // =========================================================================
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Ensures answers are distributed across positions 0..3 (A, B, C, D) rather than clustering on A
+    function arrangeBalancedOptions(options, correctText, itemIndex = 0, shuffleSeed = 0, fallbackDistractors = []) {
+      const sourcePool = Array.isArray(options)
+        ? options
+        : [correctText, ...(Array.isArray(fallbackDistractors) ? fallbackDistractors : [])].filter(Boolean);
+      const distractors = shuffleArray(sourcePool.filter(opt => opt !== correctText));
+      const targetSlot = (itemIndex * 3 + shuffleSeed + Math.floor(Math.random() * 4)) % 4;
+      const result = [];
+      let dIdx = 0;
+
+      for (let slot = 0; slot < 4; slot++) {
+        if (slot === targetSlot) {
+          result.push(correctText);
+        } else if (dIdx < distractors.length) {
+          result.push(distractors[dIdx++]);
+        } else {
+          result.push(correctText);
+        }
+      }
+      return result;
+    }
+
+    function handleEditorialImageError(imgEl) {
+      const fallback = imgEl.getAttribute('data-fallback');
+      if (fallback && imgEl.src !== fallback) {
+        imgEl.src = fallback;
+      } else {
+        imgEl.style.display = 'none';
+      }
+    }
+
+    // =========================================================================
+    // 2. FULL VOCABULARY DATASET (58 ITEMS: 10 RELATIONSHIPS + 8 MONEY + 40 TRAITS)
+    // =========================================================================
+    const VOCAB_DATA = [
+      // --- 1. RELATIONSHIPS (1-10) ---
+      {
+        id: 'rel1',
+        topic: 'relationships',
+        phrase: 'get along with / get on with somebody',
+        shortMatch: 'get along / get on with sb',
+        translation: 'добре ладнати з кимось, мати гарні стосунки',
+        note: 'Нероздільне. Вживається з прийменником with, якщо вказана людина.',
+        example: 'I really get along with my new colleagues at work.',
+        exampleUa: 'Я чудово ладнаю зі своїми новими колегами на роботі.'
+      },
+      {
+        id: 'rel2',
+        topic: 'relationships',
+        phrase: 'look down on somebody',
+        shortMatch: 'look down on sb',
+        translation: 'дивитися на когось зверхньо, зневажати',
+        note: 'Нероздільне. Додаток завжди ставиться після прийменника on.',
+        example: 'She looks down on people who haven’t been to university.',
+        exampleUa: 'Вона дивиться зверхньо на людей, які не навчалися в університеті.'
+      },
+      {
+        id: 'rel3',
+        topic: 'relationships',
+        phrase: 'split up with somebody',
+        shortMatch: 'split up with sb',
+        translation: 'розійтися, розірвати стосунки з кимось',
+        note: 'Нероздільне. Синонім — break up with somebody.',
+        example: 'Tom and Sarah decided to split up after three years together.',
+        exampleUa: 'Том і Сара вирішили розійтися після трьох років разом.'
+      },
+      {
+        id: 'rel4',
+        topic: 'relationships',
+        phrase: 'put up with somebody / something',
+        shortMatch: 'put up with sb',
+        translation: 'терпіти когось/щось, миритися з чимось неприємним',
+        note: 'Нероздільне. Додаток стоїть після with.',
+        example: 'I can’t put up with his constant complaining anymore!',
+        exampleUa: 'Я більше не можу терпіти його постійне ниття!'
+      },
+      {
+        id: 'rel5',
+        topic: 'relationships',
+        phrase: 'tell somebody off',
+        shortMatch: 'tell sb off',
+        translation: 'насварити когось, вичитати за провину',
+        note: 'Роздільне. Займенник (him, her, them) ставиться посередині: tell him off.',
+        example: 'The teacher told the students off for talking during the test.',
+        exampleUa: 'Вчитель насварив учнів за розмови під час тесту.'
+      },
+      {
+        id: 'rel6',
+        topic: 'relationships',
+        phrase: 'look up to somebody',
+        shortMatch: 'look up to sb',
+        translation: 'поважати когось, захоплюватися кимось, брати приклад',
+        note: 'Нероздільне. Антонім до look down on.',
+        example: 'I’ve always looked up to my older brother for his patience.',
+        exampleUa: 'Я завжди поважав свого старшого брата за його терпіння.'
+      },
+      {
+        id: 'rel7',
+        topic: 'relationships',
+        phrase: 'go out with somebody',
+        shortMatch: 'go out with sb',
+        translation: 'зустрічатися з кимось (романтичні стосунки)',
+        note: 'Нероздільне. Також може означати просто кудись вийти разом у світ.',
+        example: 'How long has Alex been going out with Maria?',
+        exampleUa: 'Як довго Алекс уже зустрічається з Марією?'
+      },
+      {
+        id: 'rel8',
+        topic: 'relationships',
+        phrase: 'turn somebody down',
+        shortMatch: 'turn sb down',
+        translation: 'відмовити комусь (у пропозиції, роботі, побаченні)',
+        note: 'Роздільне. Займенник ставиться посередині: turn her down, turn it down.',
+        example: 'He asked her to marry him, but she turned him down.',
+        exampleUa: 'Він зробив їй пропозицію одружитися, але вона йому відмовила.'
+      },
+      {
+        id: 'rel9',
+        topic: 'relationships',
+        phrase: 'hang out with somebody',
+        shortMatch: 'hang out with sb',
+        translation: 'проводити час разом, тусуватися з кимось',
+        note: 'Нероздільне. Неформальний вираз для дружнього дозвілля.',
+        example: 'On weekends, we usually hang out with friends at the mall.',
+        exampleUa: 'На вихідних ми зазвичай проводимо час із друзями в торговому центрі.'
+      },
+      {
+        id: 'rel10',
+        topic: 'relationships',
+        phrase: 'stand up for somebody',
+        shortMatch: 'stand up for sb',
+        translation: 'заступитися за когось, підтримати, захистити',
+        note: 'Нероздільне. Вживається, коли захищаємо когось від критики чи несправедливості.',
+        example: 'Thank you for standing up for me in front of the boss.',
+        exampleUa: 'Дякую, що заступився за мене перед босом.'
+      },
+
+      // --- 2. MONEY & FINANCE (11-18) ---
+      {
+        id: 'mon1',
+        topic: 'money',
+        phrase: 'afford (can’t afford to go)',
+        shortMatch: 'afford (can’t afford)',
+        translation: 'дозволити собі фінансово (не мати змоги оплатити)',
+        note: 'Часто вживається з дієсловом can / can’t + інфінітив з часткою to (afford to do) або іменником.',
+        example: 'We can’t afford to go on vacation abroad this summer.',
+        exampleUa: 'Ми не можемо дозволити собі поїхати у відпустку за кордон цього літа.'
+      },
+      {
+        id: 'mon2',
+        topic: 'money',
+        phrase: 'burn (have money to burn)',
+        shortMatch: 'money to burn',
+        translation: 'мати купу зайвих грошей, буквально «спалювати» гроші',
+        note: 'Ідіома, що описує людину, яка має стільки грошей, що витрачає їх бездумно.',
+        example: 'Look at his new sports car — he clearly has money to burn!',
+        exampleUa: 'Поглянь на його новий спорткар — у нього явно грошей кури не клюють!'
+      },
+      {
+        id: 'mon3',
+        topic: 'money',
+        phrase: 'save (save for a rainy day)',
+        shortMatch: 'save for a rainy day',
+        translation: 'відкладати гроші на чорний день',
+        note: 'Усталена ідіома: зберігати частину доходу на випадок непередбачуваних витрат.',
+        example: 'My grandmother always taught me to save some money for a rainy day.',
+        exampleUa: 'Моя бабуся завжди вчила мене відкладати трохи грошей на чорний день.'
+      },
+      {
+        id: 'mon4',
+        topic: 'money',
+        phrase: 'waste (wasting money)',
+        shortMatch: 'wasting money',
+        translation: 'марно витрачати гроші, тринькати',
+        note: 'Конструкція: waste money on something / waste money doing something.',
+        example: 'Stop wasting money on expensive coffee every single morning!',
+        exampleUa: 'Припини марно витрачати гроші на дорогу каву щоранку!'
+      },
+      {
+        id: 'mon5',
+        topic: 'money',
+        phrase: 'make (made a lot of money)',
+        shortMatch: 'make a lot of money',
+        translation: 'заробити багато грошей',
+        note: 'У сталих англійських виразах гроші «роблять» (make money).',
+        example: 'She made a lot of money when she sold her tech startup.',
+        exampleUa: 'Вона заробила багато грошей, коли продала свій технологічний стартап.'
+      },
+      {
+        id: 'mon6',
+        topic: 'money',
+        phrase: 'live (living from hand to mouth)',
+        shortMatch: 'live from hand to mouth',
+        translation: 'жити надголодь, ледве виживати від зарплати до зарплати',
+        note: 'Ідіома означає ситуацію, коли всі зароблені гроші одразу йдуть на базові потреби.',
+        example: 'After losing his job, the family was living from hand to mouth.',
+        exampleUa: 'Після втрати роботи сім’я жила надголодь, ледве зводячи кінці з кінцями.'
+      },
+      {
+        id: 'mon7',
+        topic: 'money',
+        phrase: 'meet (make ends meet)',
+        shortMatch: 'make ends meet',
+        translation: 'зводити кінці з кінцями',
+        note: 'Ідіома: заробляти рівно стільки, щоб покрити найнеобхідніші витрати.',
+        example: 'With prices rising so fast, it’s getting harder to make ends meet.',
+        exampleUa: 'Оскільки ціни так швидко зростають, стає дедалі важче зводити кінці з кінцями.'
+      },
+      {
+        id: 'mon8',
+        topic: 'money',
+        phrase: 'transfer (transfer some money)',
+        shortMatch: 'transfer some money',
+        translation: 'переказати гроші (на картку чи банківський рахунок)',
+        note: 'Дієслово transfer вживається для безготівкових переказів: transfer money to an account.',
+        example: 'Could you transfer some money to my card so I can pay for the tickets?',
+        exampleUa: 'Не міг би ти переказати трохи грошей мені на картку, щоб я оплатив квитки?'
+      },
+
+      // --- 3. TRAITS, ADVERBS & CHARACTER ARCHETYPES (19-58, BLOCKS 1-10) ---
+      // Block 1
+      {
+        id: 'tr1',
+        topic: 'traits',
+        blockNum: 1,
+        phrase: 'perceptive',
+        shortMatch: 'perceptive',
+        translation: 'проникливий, спостережливий',
+        note: 'Блок 1. Описує людину, яка швидко помічає приховані деталі, емоції або підтекст.',
+        example: 'It was very perceptive of her to notice how tense the team felt.',
+        exampleUa: 'Було дуже проникливо з її боку помітити, наскільки напруженою почувалася команда.'
+      },
+      {
+        id: 'tr2',
+        topic: 'traits',
+        blockNum: 1,
+        phrase: 'competitive',
+        shortMatch: 'competitive',
+        translation: 'змагальний, схильний до конкуренції',
+        note: 'Блок 1. Характеризує того, хто прагне перемагати й порівнює свої результати з іншими.',
+        example: 'He gets surprisingly competitive even when we play casual board games.',
+        exampleUa: 'Він стає напрочуд змагальним навіть коли ми граємо у звичайні настільні ігри.'
+      },
+      {
+        id: 'tr3',
+        topic: 'traits',
+        blockNum: 1,
+        phrase: 'argumentative',
+        shortMatch: 'argumentative',
+        translation: 'схильний до суперечок, сварливий',
+        note: 'Блок 1. Про людину, яка легко вступає в суперечки та любить заперечувати.',
+        example: 'Try not to get drawn into a debate with him when he’s in an argumentative mood.',
+        exampleUa: 'Намагайся не вплутуватися з ним у суперечку, коли в нього сварливий настрій.'
+      },
+      {
+        id: 'tr4',
+        topic: 'traits',
+        blockNum: 1,
+        phrase: 'attentive',
+        shortMatch: 'attentive',
+        translation: 'уважний',
+        note: 'Блок 1. Уважно слухає, помічає потреби інших або дбає про деталі.',
+        example: 'The staff at the hotel were attentive without ever being intrusive.',
+        exampleUa: 'Персонал готелю був уважним, але водночас зовсім не нав’язливим.'
+      },
+
+      // Block 2
+      {
+        id: 'tr5',
+        topic: 'traits',
+        blockNum: 2,
+        phrase: 'cautious',
+        shortMatch: 'cautious',
+        translation: 'обережний, обачний',
+        note: 'Блок 2. Зважує ризики перед діями, щоб уникнути помилок або небезпеки.',
+        example: 'Investors remain cautious before committing large sums to a new market.',
+        exampleUa: 'Інвестори залишаються обачними, перш ніж вкладати великі суми в новий ринок.'
+      },
+      {
+        id: 'tr6',
+        topic: 'traits',
+        blockNum: 2,
+        phrase: 'daring',
+        shortMatch: 'daring',
+        translation: 'сміливий, зухвалий, відчайдушний',
+        note: 'Блок 2. Готовий до ризикованих або нестандартних кроків, на які інші не наважуються.',
+        example: 'The architect unveiled a daring design made of glass and curved steel.',
+        exampleUa: 'Архітектор представив сміливий проєкт зі скла та вигнутої сталі.'
+      },
+      {
+        id: 'tr7',
+        topic: 'traits',
+        blockNum: 2,
+        phrase: 'genial',
+        shortMatch: 'genial',
+        translation: 'привітний, доброзичливий, м’який',
+        note: 'Блок 2. Теплий, відкритий і приємний у спілкуванні.',
+        example: 'Our host greeted everyone at the door with a genial smile.',
+        exampleUa: 'Наш господар зустрів усіх біля дверей із привітною усмішкою.'
+      },
+      {
+        id: 'tr8',
+        topic: 'traits',
+        blockNum: 2,
+        phrase: 'clumsy',
+        shortMatch: 'clumsy',
+        translation: 'незграбний, незручний',
+        note: 'Блок 2. Часто зачіпає речі, упускає предмети або незграбно рухається.',
+        example: 'I felt so clumsy when I knocked my coffee cup over during the call.',
+        exampleUa: 'Я почувався таким незграбним, коли перекинув чашку з кавою під час дзвінка.'
+      },
+
+      // Block 3
+      {
+        id: 'tr9',
+        topic: 'traits',
+        blockNum: 3,
+        phrase: 'short-tempered',
+        shortMatch: 'short-tempered',
+        translation: 'запальний, дратівливий',
+        note: 'Блок 3. Швидко виходить із себе й легко дратується через дрібниці.',
+        example: 'Don’t rush a short-tempered colleague when deadlines are already tight.',
+        exampleUa: 'Не підганяй запального колегу, коли дедлайни й так підтискають.'
+      },
+      {
+        id: 'tr10',
+        topic: 'traits',
+        blockNum: 3,
+        phrase: 'good-natured',
+        shortMatch: 'good-natured',
+        translation: 'добродушний, привітний',
+        note: 'Блок 3. Має м’який, доброзичливий характер і рідко ображається.',
+        example: 'Being good-natured by nature, she laughed off the harmless teasing.',
+        exampleUa: 'Будучи добродушною за натурою, вона з посмішкою сприйняла необразливі жарти.'
+      },
+      {
+        id: 'tr11',
+        topic: 'traits',
+        blockNum: 3,
+        phrase: 'conscientious',
+        shortMatch: 'conscientious',
+        translation: 'сумлінний, совісний',
+        note: 'Блок 3. Виконує обов’язки ретельно й відповідально, керуючись внутрішнім обов’язком.',
+        example: 'He is a conscientious worker who double-checks every single figure.',
+        exampleUa: 'Він сумлінний працівник, який двічі перевіряє кожну цифру.'
+      },
+      {
+        id: 'tr12',
+        topic: 'traits',
+        blockNum: 3,
+        phrase: 'enterprising',
+        shortMatch: 'enterprising',
+        translation: 'підприємливий, ініціативний',
+        note: 'Блок 3. Вміє знаходити можливості, запускати ідеї та діяти самостійно.',
+        example: 'An enterprising student started a weekend bike-repair service on campus.',
+        exampleUa: 'Ініціативний студент відкрив у кампусі ремонт велосипедів на вихідних.'
+      },
+
+      // Block 4
+      {
+        id: 'tr13',
+        topic: 'traits',
+        blockNum: 4,
+        phrase: 'laid-back',
+        shortMatch: 'laid-back',
+        translation: 'розслаблений, невимушений, спокійний',
+        note: 'Блок 4. Не метушиться і легко ставиться до змін чи стресу.',
+        example: 'She has a very laid-back attitude toward travel delays.',
+        exampleUa: 'У неї дуже спокійне, невимушене ставлення до затримок у дорозі.'
+      },
+      {
+        id: 'tr14',
+        topic: 'traits',
+        blockNum: 4,
+        phrase: 'single-minded',
+        shortMatch: 'single-minded',
+        translation: 'цілеспрямований, зосереджений на одній меті',
+        note: 'Блок 4. Повністю сконцентрований на конкретному завданні або меті.',
+        example: 'She was single-minded about finishing her research paper before Friday.',
+        exampleUa: 'Вона була повністю зосереджена на тому, щоб завершити дослідницьку роботу до п’ятниці.'
+      },
+      {
+        id: 'tr15',
+        topic: 'traits',
+        blockNum: 4,
+        phrase: 'strong-willed',
+        shortMatch: 'strong-willed',
+        translation: 'вольовий, наполегливий',
+        note: 'Блок 4. Має міцну волю, відстоює власні рішення та не здається під тиском.',
+        example: 'Their strong-willed grandmother refused to move away from her old house.',
+        exampleUa: 'Їхня вольова бабуся відмовилася переїжджати зі свого старого будинку.'
+      },
+      {
+        id: 'tr16',
+        topic: 'traits',
+        blockNum: 4,
+        phrase: 'bird-brained',
+        shortMatch: 'bird-brained',
+        translation: 'легковажний, несерйозний, «курячі мізки»',
+        note: 'Блок 4. Розмовне визначення людини, яка поводиться легковажно або нерозважливо.',
+        example: 'Don’t dismiss his idea as bird-brained before hearing how it actually works.',
+        exampleUa: 'Не відкидай його ідею як легковажну, перш ніж почуєш, як вона насправді працює.'
+      },
+
+      // Block 5
+      {
+        id: 'tr17',
+        topic: 'traits',
+        blockNum: 5,
+        phrase: 'perfectly',
+        shortMatch: 'perfectly',
+        translation: 'ідеально, цілком, бездоганно',
+        note: 'Блок 5. Прислівник: «ідеально» або «цілком зрозуміло/виправдано».',
+        example: 'I understand perfectly why you decided to take a short break.',
+        exampleUa: 'Я цілком розумію, чому ти вирішив зробити коротку перерву.'
+      },
+      {
+        id: 'tr18',
+        topic: 'traits',
+        blockNum: 5,
+        phrase: 'bitterly',
+        shortMatch: 'bitterly',
+        translation: 'гірко, різко, болісно',
+        note: 'Блок 5. Часто вживається з дієсловами емоцій або холоду: bitterly disappointed, bitterly cold.',
+        example: 'He was bitterly disappointed when the project was cancelled at the last minute.',
+        exampleUa: 'Він був гірко розчарований, коли проєкт скасували в останню хвилину.'
+      },
+      {
+        id: 'tr19',
+        topic: 'traits',
+        blockNum: 5,
+        phrase: 'highly',
+        shortMatch: 'highly',
+        translation: 'високо, дуже, надзвичайно',
+        note: 'Блок 5. Вживається для високої оцінки або ймовірності: highly likely, highly recommended.',
+        example: 'That book is highly recommended by everyone who has read it.',
+        exampleUa: 'Цю книгу високо оцінюють і радять усі, хто її прочитав.'
+      },
+      {
+        id: 'tr20',
+        topic: 'traits',
+        blockNum: 5,
+        phrase: 'painfully',
+        shortMatch: 'painfully',
+        translation: 'болісно, надзвичайно',
+        note: 'Блок 5. Підсилює неприємне або незручне відчуття: painfully slow, painfully shy.',
+        example: 'The first few minutes of the awkward silence felt painfully long.',
+        exampleUa: 'Перші кілька хвилин незручної тиші здавалися болісно довгими.'
+      },
+
+      // Block 6
+      {
+        id: 'tr21',
+        topic: 'traits',
+        blockNum: 6,
+        phrase: 'slob',
+        shortMatch: 'slob',
+        translation: 'нечупара, нечепура, ледар',
+        note: 'Блок 6. Розмовний іменник про людину, яка не стежить за чистотою чи лінується прибирати.',
+        example: 'Nobody wants to share a flat with a slob who leaves dirty dishes for days.',
+        exampleUa: 'Ніхто не хоче ділити квартиру з нечупарою, який залишає брудний посуд на кілька днів.'
+      },
+      {
+        id: 'tr22',
+        topic: 'traits',
+        blockNum: 6,
+        phrase: 'loner',
+        shortMatch: 'loner',
+        translation: 'одинак, самітник',
+        note: 'Блок 6. Людина, яка воліє проводити час наодинці, а не у великій компанії.',
+        example: 'He’s always been a bit of a loner, preferring quiet walks by himself.',
+        exampleUa: 'Він завжди був трохи одинаком, віддаючи перевагу тихим прогулянкам на самоті.'
+      },
+      {
+        id: 'tr23',
+        topic: 'traits',
+        blockNum: 6,
+        phrase: 'free spirit',
+        shortMatch: 'free spirit',
+        translation: 'вільний дух, незалежна людина',
+        note: 'Блок 6. Людина, яка живе за власними правилами й не любить жорстких обмежень.',
+        example: 'A true free spirit, she packs her bag whenever a new adventure calls.',
+        exampleUa: 'Справжній вільний дух, вона збирає рюкзак щоразу, коли кличе нова пригода.'
+      },
+      {
+        id: 'tr24',
+        topic: 'traits',
+        blockNum: 6,
+        phrase: 'flake',
+        shortMatch: 'flake',
+        translation: 'ненадійна людина, «динамівець» (той, хто часто зриває плани)',
+        note: 'Блок 6. Розмовний іменник: людина, яка легко скасовує домовленості або не з’являється.',
+        example: 'Don’t count on him arriving on time — he can be a bit of a flake.',
+        exampleUa: 'Не розраховуй, що він прийде вчасно — він може бути трохи ненадійним.'
+      },
+
+      // Block 7
+      {
+        id: 'tr25',
+        topic: 'traits',
+        blockNum: 7,
+        phrase: 'kind-hearted',
+        shortMatch: 'kind-hearted',
+        translation: 'добросердий, добрий',
+        note: 'Блок 7. Має добре серце та щиро бажає допомагати іншим.',
+        example: 'She’s so kind-hearted that she volunteers at the animal shelter every Saturday.',
+        exampleUa: 'Вона така добросерда, що щосуботи волонтерить у притулку для тварин.'
+      },
+      {
+        id: 'tr26',
+        topic: 'traits',
+        blockNum: 7,
+        phrase: 'affectionate',
+        shortMatch: 'affectionate',
+        translation: 'ніжний, ласкавий, люблячий',
+        note: 'Блок 7. Відкрито виявляє тепло, турботу й прихильність до близьких.',
+        example: 'Golden retrievers are known for being affectionate family dogs.',
+        exampleUa: 'Золотисті ретривери відомі тим, що вони ласкаві сімейні собаки.'
+      },
+      {
+        id: 'tr27',
+        topic: 'traits',
+        blockNum: 7,
+        phrase: 'gentle',
+        shortMatch: 'gentle',
+        translation: 'лагідний, м’який, делікатний',
+        note: 'Блок 7. М’який і дбайливий у словах та діях, уникає грубості.',
+        example: 'The nurse had a gentle voice that calmed the nervous child.',
+        exampleUa: 'У медсестри був лагідний голос, який заспокоїв схвильовану дитину.'
+      },
+      {
+        id: 'tr28',
+        topic: 'traits',
+        blockNum: 7,
+        phrase: 'sensitive',
+        shortMatch: 'sensitive',
+        translation: 'чутливий, вразливий',
+        note: 'Блок 7. Гостро реагує на емоції, критику або атмосферу навколо.',
+        example: 'Be gentle with your feedback — he’s quite sensitive about his writing.',
+        exampleUa: 'Будь делікатним у своїх зауваженнях — він досить вразливий щодо своїх текстів.'
+      },
+
+      // Block 8
+      {
+        id: 'tr29',
+        topic: 'traits',
+        blockNum: 8,
+        phrase: 'honest',
+        shortMatch: 'honest',
+        translation: 'чесний, щирий',
+        note: 'Блок 8. Говорить правду та діє прямолінійно й справедливо.',
+        example: 'To be honest, I didn’t expect the presentation to go so smoothly.',
+        exampleUa: 'Якщо чесно, я не очікував, що презентація пройде так гладко.'
+      },
+      {
+        id: 'tr30',
+        topic: 'traits',
+        blockNum: 8,
+        phrase: 'hyperactive',
+        shortMatch: 'hyperactive',
+        translation: 'гіперактивний',
+        note: 'Блок 8. Надзвичайно рухливий і сповнений енергії, якому важко всидіти на місці.',
+        example: 'The puppy was so hyperactive that he bounced off the couch.',
+        exampleUa: 'Цуценя було таким гіперактивним, що підстрибувало на дивані.'
+      },
+      {
+        id: 'tr31',
+        topic: 'traits',
+        blockNum: 8,
+        phrase: 'hypersensitive',
+        shortMatch: 'hypersensitive',
+        translation: 'надчутливий, вразливий',
+        note: 'Блок 8. Реагує на подразники або зауваження значно сильніше, ніж зазвичай.',
+        example: 'Her skin is hypersensitive to strong fragrances and harsh soaps.',
+        exampleUa: 'Її шкіра надчутлива до сильних ароматизаторів і жорсткого мила.'
+      },
+      {
+        id: 'tr32',
+        topic: 'traits',
+        blockNum: 8,
+        phrase: 'humble',
+        shortMatch: 'humble',
+        translation: 'скромний, смиренний',
+        note: 'Блок 8. Не вихваляється своїми успіхами й не ставить себе вище за інших.',
+        example: 'Despite winning the award, she remained humble and credited her team.',
+        exampleUa: 'Попри перемогу в конкурсі, вона залишилася скромною й відзначила свою команду.'
+      },
+
+      // Block 9
+      {
+        id: 'tr33',
+        topic: 'traits',
+        blockNum: 9,
+        phrase: 'self-obsessed',
+        shortMatch: 'self-obsessed',
+        translation: 'зациклений на собі, самозакоханий',
+        note: 'Блок 9. Постійно думає лише про власний образ, переживання чи успіх.',
+        example: 'It’s exhausting talking to someone who is completely self-obsessed.',
+        exampleUa: 'Виснажливо розмовляти з людиною, яка повністю зациклена на собі.'
+      },
+      {
+        id: 'tr34',
+        topic: 'traits',
+        blockNum: 9,
+        phrase: 'self-conscious',
+        shortMatch: 'self-conscious',
+        translation: 'скутий, сором’язливий, закомплексований',
+        note: 'Блок 9. Надміру переймається тим, як виглядає чи поводиться в очах інших.',
+        example: 'He felt self-conscious speaking English in front of native speakers at first.',
+        exampleUa: 'Спочатку він почувався скутим, розмовляючи англійською перед носіями мови.'
+      },
+      {
+        id: 'tr35',
+        topic: 'traits',
+        blockNum: 9,
+        phrase: 'self-centred',
+        shortMatch: 'self-centred',
+        translation: 'егоцентричний, зосереджений лише на собі',
+        note: 'Блок 9. Вважає власні інтереси головними й мало зважає на потреби інших.',
+        example: 'A self-centred teammate rarely asks how everyone else is coping.',
+        exampleUa: 'Егоцентричний учасник команди рідко запитує, як справляються інші.'
+      },
+      {
+        id: 'tr36',
+        topic: 'traits',
+        blockNum: 9,
+        phrase: 'self-critical',
+        shortMatch: 'self-critical',
+        translation: 'самокритичний',
+        note: 'Блок 9. Суворо оцінює власні помилки й недоліки.',
+        example: 'Being self-critical helps her improve, though she can be too harsh on herself.',
+        exampleUa: 'Самокритичність допомагає їй ставати кращою, хоча інколи вона занадто сувора до себе.'
+      },
+
+      // Block 10
+      {
+        id: 'tr37',
+        topic: 'traits',
+        blockNum: 10,
+        phrase: 'moody',
+        shortMatch: 'moody',
+        translation: 'примхливий, схильний до перепадів настрою',
+        note: 'Блок 10. Настрій може різко змінюватися без очевидної причини.',
+        example: 'Teenagers can seem moody when they’re tired or under school pressure.',
+        exampleUa: 'Підлітки можуть здаватися примхливими, коли втомлені або відчувають тиск у школі.'
+      },
+      {
+        id: 'tr38',
+        topic: 'traits',
+        blockNum: 10,
+        phrase: 'witty',
+        shortMatch: 'witty',
+        translation: 'дотепний, гострослівний',
+        note: 'Блок 10. Вміє швидко й розумно пожартувати або знайти дотепну відповідь.',
+        example: 'Her witty remarks kept the whole dinner table entertained.',
+        exampleUa: 'Її дотепні репліки розважали всіх за вечерею.'
+      },
+      {
+        id: 'tr39',
+        topic: 'traits',
+        blockNum: 10,
+        phrase: 'thorough',
+        shortMatch: 'thorough',
+        translation: 'ретельний, прискіпливий, докладний',
+        note: 'Блок 10. Робить усе докладно й без пропущених деталей.',
+        example: 'The inspector carried out a thorough check of the safety equipment.',
+        exampleUa: 'Інспектор провів ретельну перевірку обладнання безпеки.'
+      },
+      {
+        id: 'tr40',
+        topic: 'traits',
+        blockNum: 10,
+        phrase: 'tactful',
+        shortMatch: 'tactful',
+        translation: 'тактовний, делікатний',
+        note: 'Блок 10. Вміє сказати правду або відмовити так, щоб не образити людину.',
+        example: 'It takes a tactful friend to tell you that something doesn’t suit you.',
+        exampleUa: 'Потрібен тактовний друг, щоб сказати тобі, що якась річ тобі не пасує.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. QUIZ QUESTIONS (16 ITEMS)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        topic: 'relationships',
+        question: 'My sister and I are completely different, but we ______ really well.',
+        options: ['get along', 'look down on', 'split up', 'turn down'],
+        correctText: 'get along',
+        explanation: '«Get along» означає «добре ладнати», попри різницю в характерах.'
+      },
+      {
+        id: 'q2',
+        topic: 'relationships',
+        question: 'The manager ______ Jake ______ because he was late for the third time this week.',
+        options: ['told / off', 'looked / up to', 'stood / up for', 'hung / out'],
+        correctText: 'told / off',
+        explanation: '«Tell somebody off» — насварити когось. Ім’я (Jake) ставиться посередині.'
+      },
+      {
+        id: 'q3',
+        topic: 'relationships',
+        question: 'I can’t ______ the noise from the construction site next door anymore!',
+        options: ['put up with', 'go out with', 'look up to', 'split up with'],
+        correctText: 'put up with',
+        explanation: '«Put up with» означає «терпіти» щось неприємне.'
+      },
+      {
+        id: 'q4',
+        topic: 'relationships',
+        question: 'She applied for the job in London, but unfortunately they ______.',
+        options: ['turned her down', 'looked her down on', 'stood her up for', 'got her along'],
+        correctText: 'turned her down',
+        explanation: '«Turn somebody down» — відмовити комусь. Займенник «her» стоїть між дієсловом і часткою.'
+      },
+      {
+        id: 'q5',
+        topic: 'relationships',
+        question: 'True friends always ______ you when others criticize you unfairly.',
+        options: ['stand up for', 'look down on', 'split up with', 'tell off'],
+        correctText: 'stand up for',
+        explanation: '«Stand up for somebody» — заступитися за когось, захистити.'
+      },
+      {
+        id: 'q6',
+        topic: 'relationships',
+        question: 'He is very arrogant and ______ anyone who doesn’t earn a lot of money.',
+        options: ['looks down on', 'looks up to', 'hangs out with', 'gets on with'],
+        correctText: 'looks down on',
+        explanation: '«Look down on» — ставитися зверхньо, зневажати.'
+      },
+      {
+        id: 'q7',
+        topic: 'relationships',
+        question: 'Did you hear? Mark and Anna ______ last week after a huge argument.',
+        options: ['split up', 'went out', 'hung out', 'got on'],
+        correctText: 'split up',
+        explanation: '«Split up» — розійтися, припинити стосунки.'
+      },
+      {
+        id: 'q8',
+        topic: 'relationships',
+        question: 'Many young athletes ______ Lionel Messi and dream of playing like him.',
+        options: ['look up to', 'look down on', 'put up with', 'turn down'],
+        correctText: 'look up to',
+        explanation: '«Look up to» — захоплюватися кимось, брати приклад.'
+      },
+      {
+        id: 'q9',
+        topic: 'money',
+        question: 'I’d love to buy that leather jacket, but I simply can’t ______ it right now.',
+        options: ['afford', 'transfer', 'waste', 'burn'],
+        correctText: 'afford',
+        explanation: '«Can’t afford» означає «не могти дозволити собі фінансово».'
+      },
+      {
+        id: 'q10',
+        topic: 'money',
+        question: 'He buys a new phone every two months — he seems to have money to ______!',
+        options: ['burn', 'meet', 'afford', 'transfer'],
+        correctText: 'burn',
+        explanation: '«Have money to burn» — мати надлишок грошей і бездумно їх витрачати.'
+      },
+      {
+        id: 'q11',
+        topic: 'money',
+        question: 'Instead of spending your entire bonus, you should ______ some for a rainy day.',
+        options: ['save', 'waste', 'burn', 'live'],
+        correctText: 'save',
+        explanation: '«Save for a rainy day» — відкладати гроші на чорний день.'
+      },
+      {
+        id: 'q12',
+        topic: 'money',
+        question: 'You’re ______ money on subscriptions you never even use!',
+        options: ['wasting', 'making', 'saving', 'affording'],
+        correctText: 'wasting',
+        explanation: '«Wasting money» — марно витрачати, тринькати гроші.'
+      },
+      {
+        id: 'q13',
+        topic: 'money',
+        question: 'With only one part-time salary, it’s very hard for them to make ends ______.',
+        options: ['meet', 'burn', 'save', 'transfer'],
+        correctText: 'meet',
+        explanation: '«Make ends meet» — ідіома «зводити кінці з кінцями».'
+      },
+      {
+        id: 'q14',
+        topic: 'money',
+        question: 'I forgot my wallet at home. Could you ______ some money to my account?',
+        options: ['transfer', 'afford', 'waste', 'burn'],
+        correctText: 'transfer',
+        explanation: '«Transfer some money» — переказати гроші на рахунок або картку.'
+      },
+      {
+        id: 'q15',
+        topic: 'money',
+        question: 'After the factory closed, many families were living from ______ to mouth.',
+        options: ['hand', 'money', 'day', 'end'],
+        correctText: 'hand',
+        explanation: '«Living from hand to mouth» — жити надголодь, ледве виживати.'
+      },
+      {
+        id: 'q16',
+        topic: 'money',
+        question: 'They ______ a lot of money when their mobile app went viral last year.',
+        options: ['made', 'afforded', 'wasted', 'burned'],
+        correctText: 'made',
+        explanation: '«Made a lot of money» — заробили багато грошей (Past Simple від make).'
+      }
+    ];
+
+    // =========================================================================
+    // 4. FILL-IN-THE-BLANKS GRAMMAR EXERCISE (10 ITEMS)
+    // =========================================================================
+    const FILL_QUESTIONS = [
+      {
+        id: 'f1',
+        topic: 'relationships',
+        before: 'Yesterday, my mom',
+        after: 'me ______ for breaking her favorite vase.',
+        hint: 'tell ... off (Past Simple)',
+        answers: ['told off', 'told/off', 'told me off'],
+        displayCorrect: 'told (me) off',
+        note: 'Минулий час від tell — told. Впишіть два слова через пробіл: told off'
+      },
+      {
+        id: 'f2',
+        topic: 'relationships',
+        before: 'How long have you been',
+        after: 'with your boyfriend?',
+        hint: 'go out (Present Perfect Continuous)',
+        answers: ['going out'],
+        displayCorrect: 'going out',
+        note: 'Після have been використовуємо форму з закінченням -ing: going out.'
+      },
+      {
+        id: 'f3',
+        topic: 'relationships',
+        before: 'I offered him help, but he',
+        after: 'me ______ politely.',
+        hint: 'turn ... down (Past Simple)',
+        answers: ['turned down', 'turned/down', 'turned me down'],
+        displayCorrect: 'turned (me) down',
+        note: 'Минулий час від turn — turned. Впишіть два слова: turned down'
+      },
+      {
+        id: 'f4',
+        topic: 'relationships',
+        before: 'We enjoy',
+        after: 'with our classmates after lectures.',
+        hint: 'hang out (герундій після enjoy)',
+        answers: ['hanging out'],
+        displayCorrect: 'hanging out',
+        note: 'Після дієслова enjoy вживається -ing форма: hanging out.'
+      },
+      {
+        id: 'f5',
+        topic: 'relationships',
+        before: 'She never',
+        after: 'her younger brother when bullies tease him.',
+        hint: 'stand up for (Present Simple, 3-тя особа одн.)',
+        answers: ['stands up for'],
+        displayCorrect: 'stands up for',
+        note: 'Для займенника she у Present Simple додаємо -s: stands up for.'
+      },
+      {
+        id: 'f6',
+        topic: 'money',
+        before: 'We really can’t',
+        after: 'to buy a new car this year.',
+        hint: 'afford (після модального дієслова can’t)',
+        answers: ['afford'],
+        displayCorrect: 'afford',
+        note: 'Після can’t ставиться початкова форма дієслова без частки to: afford.'
+      },
+      {
+        id: 'f7',
+        topic: 'money',
+        before: 'Stop',
+        after: 'money on lottery tickets — you never win!',
+        hint: 'waste (після дієслова stop у значенні «припинити дію»)',
+        answers: ['wasting'],
+        displayCorrect: 'wasting',
+        note: 'Stop + V-ing означає припинити дію: wasting.'
+      },
+      {
+        id: 'f8',
+        topic: 'money',
+        before: 'Last year, his online store',
+        after: 'a lot of money.',
+        hint: 'make (Past Simple)',
+        answers: ['made'],
+        displayCorrect: 'made',
+        note: 'Неправильне дієслово make у минулому часі має форму made.'
+      },
+      {
+        id: 'f9',
+        topic: 'money',
+        before: 'Without a steady job, he has been',
+        after: 'from hand to mouth for months.',
+        hint: 'live (Present Perfect Continuous)',
+        answers: ['living'],
+        displayCorrect: 'living',
+        note: 'Після has been ставимо форму з -ing: living.'
+      },
+      {
+        id: 'f10',
+        topic: 'money',
+        before: 'I will',
+        after: 'some money to your account as soon as I get home.',
+        hint: 'transfer (Future Simple після will)',
+        answers: ['transfer'],
+        displayCorrect: 'transfer',
+        note: 'Після will використовується початкова форма дієслова: transfer.'
+      }
+    ];
+
+    // =========================================================================
+    // 5. REAL-LIFE SITUATIONS (8 ITEMS)
+    // =========================================================================
+    const SITUATION_QUESTIONS = [
+      {
+        id: 's1',
+        topic: 'relationships',
+        scenario: 'Олена отримала пропозицію роботи з переїздом в інше місто, але вирішила відмовитися, бо не хоче залишати родину.',
+        options: [
+          'She turned the job offer down.',
+          'She looked down on the job offer.',
+          'She put up with the job offer.',
+          'She split up with the job offer.'
+        ],
+        correctText: 'She turned the job offer down.',
+        explanation: 'Відхилити пропозицію — turn something down.'
+      },
+      {
+        id: 's2',
+        topic: 'relationships',
+        scenario: 'Новий сусід по кімнаті постійно розкидає речі й голосно слухає музику, але Максим намагається терпіти це, щоб не сваритися.',
+        options: [
+          'Max is putting up with his roommate’s behavior.',
+          'Max is looking up to his roommate’s behavior.',
+          'Max is going out with his roommate.',
+          'Max is telling his roommate off.'
+        ],
+        correctText: 'Max is putting up with his roommate’s behavior.',
+        explanation: 'Терпіти незручності або чиюсь поведінку — put up with.'
+      },
+      {
+        id: 's3',
+        topic: 'relationships',
+        scenario: 'Коли в класі почали насміхатися з новенького учня, Софія сміливо стала на його захист.',
+        options: [
+          'Sofia stood up for the new student.',
+          'Sofia split up with the new student.',
+          'Sofia looked down on the new student.',
+          'Sofia turned the new student down.'
+        ],
+        correctText: 'Sofia stood up for the new student.',
+        explanation: 'Заступитися за когось у складній ситуації — stand up for somebody.'
+      },
+      {
+        id: 's4',
+        topic: 'relationships',
+        scenario: 'Багатий бізнесмен поводиться зарозуміло з офіціантами і вважає себе кращим за них.',
+        options: [
+          'He looks down on the waiters.',
+          'He looks up to the waiters.',
+          'He gets along well with the waiters.',
+          'He hangs out with the waiters.'
+        ],
+        correctText: 'He looks down on the waiters.',
+        explanation: 'Ставитися зверхньо — look down on.'
+      },
+      {
+        id: 's5',
+        topic: 'money',
+        scenario: 'Родина хоче полетіти на відпочинок за кордон, але після ремонту квартири в них зовсім не залишилося вільних коштів на подорож.',
+        options: [
+          'They can’t afford to go on vacation.',
+          'They have money to burn.',
+          'They made a lot of money.',
+          'They are wasting money on vacation.'
+        ],
+        correctText: 'They can’t afford to go on vacation.',
+        explanation: 'Не мати фінансової можливості щось оплатити — can’t afford to do something.'
+      },
+      {
+        id: 's6',
+        topic: 'money',
+        scenario: 'Ігор щомісяця переказує 15% своєї зарплати на окремий депозит, щоб мати фінансову подушку безпеки на випадок кризи.',
+        options: [
+          'Igor is saving money for a rainy day.',
+          'Igor is living from hand to mouth.',
+          'Igor is burning money.',
+          'Igor is wasting money.'
+        ],
+        correctText: 'Igor is saving money for a rainy day.',
+        explanation: 'Відкладати кошти про запас на непередбачувані обставини — save for a rainy day.'
+      },
+      {
+        id: 's7',
+        topic: 'money',
+        scenario: 'Студент підробляє вечорами, і цих грошей вистачає буквально лише на найдешевшу їжу та проїзд — до наступної виплати не залишається ні копійки.',
+        options: [
+          'He is living from hand to mouth.',
+          'He has money to burn.',
+          'He made a lot of money.',
+          'He is transferring a lot of money.'
+        ],
+        correctText: 'He is living from hand to mouth.',
+        explanation: 'Жити надголодь, витрачаючи все зароблене лише на базове виживання — living from hand to mouth.'
+      },
+      {
+        id: 's8',
+        topic: 'money',
+        scenario: 'Катя купила п’ять однакових сумок різних кольорів просто тому, що їй було нудно, хоча вона їх навіть не носить.',
+        options: [
+          'She is wasting money (or has money to burn).',
+          'She is barely making ends meet.',
+          'She can’t afford to buy bags.',
+          'She is saving for a rainy day.'
+        ],
+        correctText: 'She is wasting money (or has money to burn).',
+        explanation: 'Бездумно тринькати кошти на непотрібні речі — wasting money / have money to burn.'
+      }
+    ];
+
+    // =========================================================================
+    // 6. NMT PRACTICE GENERATOR: 5 NMT ITEMS PER VOCAB ENTRY (290 QUESTIONS)
+    // =========================================================================
+    function buildAllNmtQuestions() {
+      const nmtList = [];
+      const allTranslations = VOCAB_DATA.map(v => v.translation);
+      const allShortPhrases = VOCAB_DATA.map(v => v.shortMatch);
+
+      function pickDistractors(pool, excludeText, count = 3) {
+        const filtered = pool.filter(x => x !== excludeText);
+        return shuffleArray(filtered).slice(0, count);
+      }
+
+      const customTemplates = {
+        rel1: [
+          {
+            format: 'НМТ • Заповнення пропуску',
+            question: 'After moving into a shared flat, Nadia discovered she could ______ her new roomate despite their busy schedules.',
+            correctText: 'get along with',
+            distractors: ['look down on', 'split up with', 'turn down'],
+            explanation: '«Get along with» означає «добре ладнати з кимось».'
+          },
+          {
+            format: 'НМТ • Синонімія у контексті',
+            question: 'Which phrase best replaces the underlined meaning in: "The two team leaders have a harmonious working relationship"?',
+            correctText: 'get on with each other',
+            distractors: ['put up with each other', 'look down on each other', 'split up with each other'],
+            explanation: '«Get on with» є синонімом до «get along with» — мати гарні стосунки.'
+          },
+          {
+            format: 'НМТ • Мовленнєва ситуація',
+            question: 'A candidate at an interview is asked about teamwork. Which response uses the target expression naturally?',
+            correctText: '“I usually get along with colleagues from different departments.”',
+            distractors: ['“I usually split up with colleagues from different departments.”', '“I usually turn down colleagues from different departments.”', '“I usually tell off colleagues from different departments.”'],
+            explanation: 'Для опису доброзичливої співпраці вживаємо «get along with».'
+          },
+          {
+            format: 'НМТ • Граматика та прийменники',
+            question: 'Choose the correct preposition to complete the sentence: "Does Daniel get along ______ his cousins?"',
+            correctText: 'with',
+            distractors: ['from', 'against', 'into'],
+            explanation: 'Фразове дієслово у значенні «ладнати з кимось» вимагає прийменника «with».'
+          },
+          {
+            format: 'НМТ • Читання та розуміння тексту',
+            question: 'If two classmates "get on well", what does that imply in a school passage?',
+            correctText: 'They enjoy each other’s company and rarely argue.',
+            distractors: ['They refuse to speak during group work.', 'They recently ended a romantic relationship.', 'They criticize each other publicly.'],
+            explanation: '«Get on well» вказує на теплі, дружні стосунки без конфліктів.'
+          }
+        ],
+        rel2: [
+          {
+            format: 'НМТ • Заповнення пропуску',
+            question: 'Good mentors never ______ beginners who are still learning basic grammar rules.',
+            correctText: 'look down on',
+            distractors: ['look up to', 'hang out with', 'stand up for'],
+            explanation: '«Look down on» — дивитися зверхньо, зневажати когось.'
+          },
+          {
+            format: 'НМТ • Антонімія у контексті',
+            question: 'Which expression is opposite in attitude to "look up to someone"?',
+            correctText: 'look down on someone',
+            distractors: ['stand up for someone', 'get along with someone', 'go out with someone'],
+            explanation: '«Look up to» (поважати) протилежне за значенням до «look down on» (ставитися зверхньо).'
+          },
+          {
+            format: 'НМТ • Тлумачення значення',
+            question: 'What does it mean if a character in a story "looks down on" his neighbors?',
+            correctText: 'He considers himself superior to them.',
+            distractors: ['He asks them for advice every day.', 'He protects them from unfairness.', 'He spends every evening at their house.'],
+            explanation: '«Look down on» передає зверхність і відчуття власної переваги.'
+          },
+          {
+            format: 'НМТ • Вибір правильного прийменника',
+            question: 'Complete the sentence: "Nobody likes a coworker who looks down ______ people with less experience."',
+            correctText: 'on',
+            distractors: ['for', 'into', 'away'],
+            explanation: 'У значенні «зневажати, дивитися зверхньо» вживається «look down on».'
+          },
+          {
+            format: 'НМТ • Редагування речення',
+            question: 'Which sentence expresses the idea that arrogance damages friendships?',
+            correctText: 'People tend to avoid friends who look down on them.',
+            distractors: ['People tend to avoid friends who stand up for them.', 'People tend to avoid friends who get on with them.', 'People tend to avoid friends who save for a rainy day.'],
+            explanation: 'Зверхнє ставлення («look down on») відштовхує людей.'
+          }
+        ]
+      };
+
+      VOCAB_DATA.forEach((item, vIndex) => {
+        const itemsForWord = [];
+
+        if (customTemplates[item.id]) {
+          customTemplates[item.id].forEach((tpl, tIdx) => {
+            itemsForWord.push({
+              id: `nmt-${item.id}-${tIdx + 1}`,
+              vocabId: item.id,
+              vocabPhrase: item.phrase,
+              topic: item.topic,
+              format: tpl.format,
+              question: tpl.question,
+              options: [tpl.correctText, ...tpl.distractors],
+              correctText: tpl.correctText,
+              explanation: tpl.explanation
+            });
+          });
+        } else {
+          // 1) Contextual sentence gap-fill
+          const gapDistractors = pickDistractors(allShortPhrases, item.shortMatch, 3);
+          itemsForWord.push({
+            id: `nmt-${item.id}-1`,
+            vocabId: item.id,
+            vocabPhrase: item.phrase,
+            topic: item.topic,
+            format: 'НМТ • Контекстуальний пропуск',
+            question: `In the sentence "${item.example}", the target expression "${item.phrase}" corresponds to which core form?`,
+            correctText: item.shortMatch,
+            distractors: gapDistractors,
+            explanation: `У прикладі вжито одиницю «${item.phrase}» (${item.translation}).`
+          });
+
+          // 2) Meaning / Ukrainian equivalent
+          const uaDistractors = pickDistractors(allTranslations, item.translation, 3);
+          itemsForWord.push({
+            id: `nmt-${item.id}-2`,
+            vocabId: item.id,
+            vocabPhrase: item.phrase,
+            topic: item.topic,
+            format: 'НМТ • Семантична відповідність',
+            question: `Which Ukrainian definition accurately explains "${item.phrase}" in an exam text?`,
+            correctText: item.translation,
+            distractors: uaDistractors,
+            explanation: `«${item.phrase}» перекладається як «${item.translation}».`
+          });
+
+          // 3) Example sentence comprehension
+          const otherExamples = VOCAB_DATA.filter(x => x.id !== item.id);
+          const pickedEx = shuffleArray(otherExamples).slice(0, 3);
+          itemsForWord.push({
+            id: `nmt-${item.id}-3`,
+            vocabId: item.id,
+            vocabPhrase: item.phrase,
+            topic: item.topic,
+            format: 'НМТ • Вживання у реченні',
+            question: `Which sentence demonstrates the correct usage of "${item.phrase}" (${item.translation})?`,
+            correctText: item.example,
+            distractors: pickedEx.map(x => x.example),
+            explanation: `Правильний контекст: «${item.example}» (${item.exampleUa}).`
+          });
+
+          // 4) Usage rule / grammar note recognition
+          const otherNotes = VOCAB_DATA.filter(x => x.id !== item.id);
+          const pickedNotes = shuffleArray(otherNotes).slice(0, 3);
+          itemsForWord.push({
+            id: `nmt-${item.id}-4`,
+            vocabId: item.id,
+            vocabPhrase: item.phrase,
+            topic: item.topic,
+            format: 'НМТ • Правило та граматика',
+            question: `Which comment correctly describes the usage or nuance of "${item.phrase}"?`,
+            correctText: item.note,
+            distractors: pickedNotes.map(x => x.note),
+            explanation: `Примітка до одиниці «${item.phrase}»: ${item.note}`
+          });
+
+          // 5) Ukrainian situation prompt -> English expression
+          const otherShort = VOCAB_DATA.filter(x => x.id !== item.id);
+          const pickedShort = shuffleArray(otherShort).slice(0, 3);
+          itemsForWord.push({
+            id: `nmt-${item.id}-5`,
+            vocabId: item.id,
+            vocabPhrase: item.phrase,
+            topic: item.topic,
+            format: 'НМТ • Мовленнєвий вибір',
+            question: `Оберіть англійський вираз, який відповідає українському значенню «${item.translation}»:`,
+            correctText: item.shortMatch,
+            distractors: pickedShort.map(x => x.shortMatch),
+            explanation: `Значенню «${item.translation}» відповідає «${item.phrase}».`
+          });
+        }
+
+        itemsForWord.forEach((q, idx) => {
+          nmtList.push({
+            ...q,
+            globalIndex: vIndex * 5 + idx
+          });
+        });
+      });
+
+      return nmtList;
+    }
+
+    const NMT_QUESTIONS = buildAllNmtQuestions();
+
+    // =========================================================================
+    // 7. APPLICATION STATE & HELPERS
+    // =========================================================================
+    let currentTopic = 'all';
+    let selectedNmtWordId = 'all';
+    let completedSet = new Set();
+    let totalTasksCount = 0;
+    let shuffleCounter = 1;
+
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedIds = new Set();
+
+    let activeQuizList = [];
+    let activeFillList = [];
+    let activeSituationsList = [];
+    let activeNmtList = [];
+
+    function getFilteredData(list) {
+      if (currentTopic === 'all') return list;
+      return list.filter(item => item.topic === currentTopic);
+    }
+
+    function getTopicLabel(topic) {
+      if (topic === 'relationships') return 'Стосунки';
+      if (topic === 'money') return 'Гроші та фінанси';
+      return 'Риси та характери';
+    }
+
+    function updateGlobalScore() {
+      const vocabCount = getFilteredData(VOCAB_DATA).length;
+      const quizCount = getFilteredData(QUIZ_QUESTIONS).length;
+      const fillCount = getFilteredData(FILL_QUESTIONS).length;
+      const sitCount = getFilteredData(SITUATION_QUESTIONS).length;
+      const nmtCount = getFilteredData(NMT_QUESTIONS).length;
+
+      totalTasksCount = vocabCount + quizCount + fillCount + sitCount + nmtCount;
+      const done = completedSet.size;
+      const pct = totalTasksCount > 0 ? Math.round((done / totalTasksCount) * 100) : 0;
+
+      document.getElementById('global-score').textContent = `${done} / ${totalTasksCount}`;
+      document.getElementById('global-percent').textContent = `${pct}%`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    function markCompleted(taskId) {
+      if (!completedSet.has(taskId)) {
+        completedSet.add(taskId);
+        updateGlobalScore();
+      }
+    }
+
+    function populateNmtWordDropdown() {
+      const select = document.getElementById('nmt-word-select');
+      const topicVocab = getFilteredData(VOCAB_DATA);
+
+      const optionsHtml = [
+        `<option value="all">Усі слова обраної теми (${topicVocab.length * 5} завдань НМТ)</option>`,
+        ...topicVocab.map(v => `<option value="${v.id}">${v.phrase} — ${v.translation} (5 завдань)</option>`)
+      ];
+
+      select.innerHTML = optionsHtml.join('');
+      if (!topicVocab.some(v => v.id === selectedNmtWordId)) {
+        selectedNmtWordId = 'all';
+      }
+      select.value = selectedNmtWordId;
+    }
+
+    function setTopic(topic) {
+      currentTopic = topic;
+      selectedNmtWordId = 'all';
+      shuffleCounter += 1;
+
+      document.querySelectorAll('.topic-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`topic-${topic}`).classList.add('active');
+
+      completedSet.clear();
+      populateNmtWordDropdown();
+      renderDictionary();
+      initMatchGame();
+      renderQuiz(true);
+      renderFill(true);
+      renderSituations(true);
+      renderNmtSection(true);
+      updateGlobalScore();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+
+      ['dictionary', 'match', 'quiz', 'fill', 'situations', 'nmt'].forEach(sec => {
+        const el = document.getElementById(`section-${sec}`);
+        if (sec === tabName) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. SECTION RENDERERS & INTERACTION LOGIC
+    // =========================================================================
+    function toggleTranslationReveal(itemId) {
+      const panel = document.getElementById(`dict-reveal-${itemId}`);
+      const btn = document.getElementById(`dict-reveal-btn-${itemId}`);
+      const isHidden = panel.classList.contains('hidden');
+
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        btn.textContent = 'HIDE TRANSLATION';
+        markCompleted(`dict-${itemId}`);
+      } else {
+        panel.classList.add('hidden');
+        btn.textContent = 'REVEAL TRANSLATION';
+      }
+    }
+
+    function renderDictionary() {
+      const grid = document.getElementById('dictionary-grid');
+      const items = getFilteredData(VOCAB_DATA);
+      document.getElementById('dict-count').textContent = `Показано: ${items.length} виразів`;
+
+      grid.innerHTML = items.map((item, idx) => {
+        const isRel = item.topic === 'relationships';
+        const isMoney = item.topic === 'money';
+        const topicTag = isRel
+          ? '<span class="text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 bg-forest/10 text-forest">СТОСУНКИ</span>'
+          : isMoney
+            ? '<span class="text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 bg-tangerine/15 text-graphite">ГРОШІ ТА ФІНАНСИ</span>'
+            : `<span class="text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 bg-lime/35 text-forest">РИСИ • БЛОК ${item.blockNum}</span>`;
+
+        const accentBar = isRel ? 'bg-forest' : (isMoney ? 'bg-tangerine' : 'bg-graphite');
+
+        return `
+          <article class="bg-white hairline-box flex flex-col justify-between">
+            <div>
+              <div class="h-1 w-full ${accentBar}"></div>
+              <div class="p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 hairline-b">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-editorial text-xs font-extrabold text-graphite/55">№ ${String(idx + 1).padStart(2, '0')}</span>
+                    ${topicTag}
+                  </div>
+                  <button id="dict-reveal-btn-${item.id}" type="button" onclick="toggleTranslationReveal('${item.id}')"
+                    class="text-[11px] font-bold uppercase tracking-[0.08em] text-graphite hover:text-tangerine px-3 py-1 bg-cream hairline-box transition">
+                    REVEAL TRANSLATION
+                  </button>
+                </div>
+
+                <h3 class="font-editorial text-xl sm:text-2xl font-extrabold text-graphite leading-tight mb-2.5">
+                  ${item.phrase}
+                </h3>
+
+                <p class="text-sm sm:text-base font-semibold text-forest mb-3">
+                  ${item.translation}
+                </p>
+
+                <div id="dict-reveal-${item.id}" class="hidden mb-3.5 p-3 bg-lime/25 border-l-2 border-forest text-xs sm:text-sm text-graphite">
+                  <span class="font-bold uppercase tracking-[0.08em] text-[10px] text-forest block mb-0.5">ПЕРЕКЛАД ТА ЗНАЧЕННЯ</span>
+                  ${item.translation}
+                </div>
+
+                <div class="bg-cream p-3 hairline-box text-xs text-graphite/80 leading-relaxed">
+                  <span class="font-bold uppercase tracking-[0.08em] text-[10px] text-tangerine block mb-1">ПРИМІТКА ТА КОНТЕКСТ</span>
+                  ${item.note}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-6 py-4 bg-cream/65 hairline-t">
+              <p class="text-sm font-medium text-graphite leading-relaxed">
+                “${item.example}”
+              </p>
+              <p class="text-xs text-graphite/65 mt-1.5 leading-relaxed">
+                ${item.exampleUa}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Matching
+    function initMatchGame() {
+      selectedLeft = null;
+      selectedRight = null;
+      matchedIds.clear();
+
+      const feedback = document.getElementById('match-feedback');
+      feedback.classList.add('hidden');
+
+      const items = getFilteredData(VOCAB_DATA);
+      const leftItems = shuffleArray(items);
+      const rightItems = shuffleArray(items);
+
+      document.getElementById('match-left').innerHTML = leftItems.map(item => `
+        <button id="m-left-${item.id}" type="button" onclick="selectMatch('left', '${item.id}')"
+          class="match-item w-full text-left px-4 py-3 text-sm font-semibold flex items-center justify-between gap-2">
+          <span>${item.shortMatch}</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.1em] text-graphite/45">EN</span>
+        </button>
+      `).join('');
+
+      document.getElementById('match-right').innerHTML = rightItems.map(item => `
+        <button id="m-right-${item.id}" type="button" onclick="selectMatch('right', '${item.id}')"
+          class="match-item w-full text-left px-4 py-3 text-sm font-normal flex items-center justify-between gap-2">
+          <span>${item.translation}</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.1em] text-graphite/45">UA</span>
+        </button>
+      `).join('');
+    }
+
+    function selectMatch(side, id) {
+      if (matchedIds.has(id)) return;
+
+      if (side === 'left') {
+        if (selectedLeft) {
+          document.getElementById(`m-left-${selectedLeft}`).classList.remove('is-selected');
+        }
+        selectedLeft = id;
+        document.getElementById(`m-left-${id}`).classList.add('is-selected');
+      } else {
+        if (selectedRight) {
+          document.getElementById(`m-right-${selectedRight}`).classList.remove('is-selected');
+        }
+        selectedRight = id;
+        document.getElementById(`m-right-${id}`).classList.add('is-selected');
+      }
+
+      if (selectedLeft && selectedRight) {
+        const leftBtn = document.getElementById(`m-left-${selectedLeft}`);
+        const rightBtn = document.getElementById(`m-right-${selectedRight}`);
+        const feedback = document.getElementById('match-feedback');
+
+        if (selectedLeft === selectedRight) {
+          matchedIds.add(selectedLeft);
+          markCompleted(`match-${selectedLeft}`);
+
+          [leftBtn, rightBtn].forEach(btn => {
+            btn.disabled = true;
+            btn.classList.remove('is-selected');
+            btn.classList.add('is-correct');
+          });
+
+          feedback.className = 'mb-5 p-3.5 text-sm font-medium bg-[#EBF4EF] text-forest border border-forest/30';
+          feedback.textContent = 'CORRECT — Правильно! Пара з’єднана.';
+          feedback.classList.remove('hidden');
+
+          const totalPairs = getFilteredData(VOCAB_DATA).length;
+          if (matchedIds.size === totalPairs) {
+            feedback.textContent = 'COMPLETED — Усі пари в цій темі з’єднано правильно.';
+          }
+        } else {
+          [leftBtn, rightBtn].forEach(btn => {
+            btn.classList.remove('is-selected');
+            btn.classList.add('is-incorrect');
+          });
+
+          feedback.className = 'mb-5 p-3.5 text-sm font-medium bg-[#FDECEC] text-[#7A1C1D] border border-[#9E2A2B]/30';
+          feedback.textContent = 'TRY AGAIN — Значення не збігаються. Спробуйте іншу пару.';
+          feedback.classList.remove('hidden');
+
+          const l = leftBtn, r = rightBtn;
+          setTimeout(() => {
+            l.classList.remove('is-incorrect');
+            r.classList.remove('is-incorrect');
+          }, 500);
+        }
+
+        selectedLeft = null;
+        selectedRight = null;
+      }
+    }
+
+    // Multiple Choice Quiz
+    function renderQuiz(reshuffle = false) {
+      if (reshuffle || activeQuizList.length === 0) {
+        shuffleCounter += 1;
+        const raw = shuffleArray(getFilteredData(QUIZ_QUESTIONS));
+        activeQuizList = raw.map((q, idx) => ({
+          ...q,
+          shuffledOptions: arrangeBalancedOptions(q.options, q.correctText, idx, shuffleCounter)
+        }));
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const container = document.getElementById('quiz-container');
+
+      container.innerHTML = activeQuizList.map((q, index) => `
+        <div id="quiz-card-${q.id}" class="bg-white hairline-box p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 hairline-b">
+            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-tangerine">
+              ПИТАННЯ ${index + 1} З ${activeQuizList.length}
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-graphite/65 bg-cream px-2.5 py-0.5 hairline-box">
+              ${getTopicLabel(q.topic)}
+            </span>
+          </div>
+          <p class="text-base sm:text-lg font-semibold text-graphite mb-4 leading-snug">${q.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.shuffledOptions.map((opt, optIdx) => `
+              <button type="button" onclick="checkQuizAnswer('${q.id}', ${optIdx})" id="q-btn-${q.id}-${optIdx}"
+                class="choice-btn text-left px-4 py-3 text-sm font-medium flex items-center gap-3">
+                <span id="q-badge-${q.id}-${optIdx}" class="w-6 h-6 bg-cream hairline-box text-graphite text-xs font-bold flex items-center justify-center shrink-0">
+                  ${letters[optIdx]}
+                </span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="q-exp-${q.id}" class="hidden mt-4 p-3.5 text-sm leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuizAnswer(qId, selectedOptIdx) {
+      const q = activeQuizList.find(item => item.id === qId);
+      if (!q) return;
+
+      const selectedText = q.shuffledOptions[selectedOptIdx];
+      const isCorrect = selectedText === q.correctText;
+      const expEl = document.getElementById(`q-exp-${qId}`);
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.getElementById(`q-btn-${qId}-${idx}`);
+        const badge = document.getElementById(`q-badge-${qId}-${idx}`);
+        btn.disabled = true;
+
+        if (opt === q.correctText) {
+          btn.classList.add('is-correct');
+          badge.className = 'w-6 h-6 bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0';
+        } else if (idx === selectedOptIdx && !isCorrect) {
+          btn.classList.add('is-incorrect');
+          badge.className = 'w-6 h-6 bg-[#9E2A2B] text-white text-xs font-bold flex items-center justify-center shrink-0';
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+
+      if (isCorrect) {
+        markCompleted(`quiz-${qId}`);
+        expEl.className = 'mt-4 p-3.5 text-sm leading-relaxed bg-[#EBF4EF] text-forest border border-forest/30';
+        expEl.innerHTML = `<strong>CORRECT:</strong> ${q.explanation}`;
+      } else {
+        expEl.className = 'mt-4 p-3.5 text-sm leading-relaxed bg-[#FDECEC] text-[#7A1C1D] border border-[#9E2A2B]/30';
+        expEl.innerHTML = `<strong>INCORRECT:</strong> Правильна відповідь — <u>${q.correctText}</u>. ${q.explanation}`;
+      }
+      expEl.classList.remove('hidden');
+    }
+
+    // Fill in the blanks
+    function renderFill(reshuffle = false) {
+      if (reshuffle || activeFillList.length === 0) {
+        activeFillList = shuffleArray(getFilteredData(FILL_QUESTIONS));
+      }
+
+      const container = document.getElementById('fill-container');
+      container.innerHTML = activeFillList.map((f, idx) => `
+        <div class="bg-white hairline-box p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3.5 hairline-b">
+            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-forest">
+              ЗАВДАННЯ ${idx + 1} З ${activeFillList.length}
+            </span>
+            <span class="text-xs bg-lime/25 text-graphite border border-forest/25 px-3 py-1 font-medium">
+              Підказка: ${f.hint}
+            </span>
+          </div>
+          <div class="text-base text-graphite font-medium leading-relaxed flex flex-wrap items-center gap-2 my-3">
+            <span>${f.before}</span>
+            <input type="text" id="fill-input-${f.id}" placeholder="впишіть форму..."
+              onkeydown="if(event.key==='Enter') checkFill('${f.id}')"
+              class="px-3 py-1.5 border border-graphite/35 bg-cream/60 text-sm font-semibold text-graphite focus:outline-none focus:border-tangerine focus:bg-white w-44 transition" />
+            <span>${f.after}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 mt-4">
+            <button type="button" onclick="checkFill('${f.id}')" class="px-4 py-2 bg-tangerine hover:bg-graphite text-white text-xs font-bold uppercase tracking-[0.08em] transition">
+              CHECK ANSWER
+            </button>
+            <button type="button" onclick="revealFill('${f.id}')" class="px-3.5 py-2 bg-cream hover:bg-graphite/10 text-graphite hairline-box text-xs font-bold uppercase tracking-[0.08em] transition">
+              SHOW ANSWER
+            </button>
+          </div>
+          <div id="fill-fb-${f.id}" class="hidden mt-3.5 p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkFill(fId) {
+      const f = activeFillList.find(item => item.id === fId);
+      const input = document.getElementById(`fill-input-${fId}`);
+      const fb = document.getElementById(`fill-fb-${fId}`);
+      const userVal = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+
+      if (!userVal) return;
+
+      if (f.answers.includes(userVal)) {
+        markCompleted(`fill-${fId}`);
+        input.classList.remove('border-graphite/35', 'border-[#9E2A2B]', 'bg-[#FDECEC]');
+        input.classList.add('border-forest', 'bg-[#EBF4EF]', 'text-forest');
+        fb.className = 'mt-3.5 p-3.5 text-xs sm:text-sm leading-relaxed bg-[#EBF4EF] text-forest border border-forest/30';
+        fb.innerHTML = `<strong>CORRECT:</strong> ${f.note}`;
+      } else {
+        input.classList.remove('border-graphite/35', 'border-forest', 'bg-[#EBF4EF]', 'text-forest');
+        input.classList.add('border-[#9E2A2B]', 'bg-[#FDECEC]');
+        fb.className = 'mt-3.5 p-3.5 text-xs sm:text-sm leading-relaxed bg-[#FDECEC] text-[#7A1C1D] border border-[#9E2A2B]/30';
+        fb.innerHTML = `<strong>TRY AGAIN:</strong> Перевірте форму або правопис. Підказка: <em>${f.hint}</em>`;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    function revealFill(fId) {
+      const f = activeFillList.find(item => item.id === fId);
+      const input = document.getElementById(`fill-input-${fId}`);
+      const fb = document.getElementById(`fill-fb-${fId}`);
+
+      input.value = f.answers[0];
+      input.classList.remove('border-[#9E2A2B]', 'bg-[#FDECEC]');
+      input.classList.add('border-forest', 'bg-lime/25', 'text-graphite');
+      fb.className = 'mt-3.5 p-3.5 text-xs sm:text-sm leading-relaxed bg-cream text-graphite hairline-box';
+      fb.innerHTML = `<strong>ANSWER:</strong> <strong>${f.displayCorrect}</strong>. ${f.note}`;
+      fb.classList.remove('hidden');
+    }
+
+    // Real-Life Situations
+    function renderSituations(reshuffle = false) {
+      if (reshuffle || activeSituationsList.length === 0) {
+        shuffleCounter += 1;
+        const raw = shuffleArray(getFilteredData(SITUATION_QUESTIONS));
+        activeSituationsList = raw.map((s, idx) => ({
+          ...s,
+          shuffledOptions: arrangeBalancedOptions(s.options, s.correctText, idx, shuffleCounter)
+        }));
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const container = document.getElementById('situations-container');
+
+      container.innerHTML = activeSituationsList.map((s, idx) => `
+        <div class="bg-white hairline-box p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 hairline-b">
+            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-tangerine">
+              СИТУАЦІЯ ${idx + 1} З ${activeSituationsList.length}
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-graphite/65 bg-cream px-2.5 py-0.5 hairline-box">
+              ${getTopicLabel(s.topic)}
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-graphite bg-cream p-4 hairline-box border-l-4 border-l-forest mb-4 leading-relaxed">
+            ${s.scenario}
+          </p>
+          <div class="space-y-2.5">
+            ${s.shuffledOptions.map((opt, optIdx) => `
+              <button type="button" onclick="checkSituation('${s.id}', ${optIdx})" id="sit-btn-${s.id}-${optIdx}"
+                class="choice-btn w-full text-left px-4 py-3 text-sm font-medium flex items-center gap-3">
+                <span id="sit-badge-${s.id}-${optIdx}" class="w-6 h-6 bg-cream hairline-box text-graphite text-xs font-bold flex items-center justify-center shrink-0">
+                  ${letters[optIdx]}
+                </span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="sit-fb-${s.id}" class="hidden mt-4 p-3.5 text-sm leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkSituation(sId, selectedOptIdx) {
+      const s = activeSituationsList.find(item => item.id === sId);
+      if (!s) return;
+
+      const selectedText = s.shuffledOptions[selectedOptIdx];
+      const isCorrect = selectedText === s.correctText;
+      const fb = document.getElementById(`sit-fb-${sId}`);
+
+      s.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.getElementById(`sit-btn-${sId}-${idx}`);
+        const badge = document.getElementById(`sit-badge-${sId}-${idx}`);
+        btn.disabled = true;
+
+        if (opt === s.correctText) {
+          btn.classList.add('is-correct');
+          badge.className = 'w-6 h-6 bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0';
+        } else if (idx === selectedOptIdx && !isCorrect) {
+          btn.classList.add('is-incorrect');
+          badge.className = 'w-6 h-6 bg-[#9E2A2B] text-white text-xs font-bold flex items-center justify-center shrink-0';
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+
+      if (isCorrect) {
+        markCompleted(`sit-${sId}`);
+        fb.className = 'mt-4 p-3.5 text-sm leading-relaxed bg-[#EBF4EF] text-forest border border-forest/30';
+        fb.innerHTML = `<strong>CORRECT:</strong> ${s.explanation}`;
+      } else {
+        fb.className = 'mt-4 p-3.5 text-sm leading-relaxed bg-[#FDECEC] text-[#7A1C1D] border border-[#9E2A2B]/30';
+        fb.innerHTML = `<strong>INCORRECT:</strong> Найкращий варіант — <u>${s.correctText}</u>. ${s.explanation}`;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    // NMT Section (5 per word = 290 items)
+    function onNmtWordChange() {
+      selectedNmtWordId = document.getElementById('nmt-word-select').value;
+      renderNmtSection(true);
+    }
+
+    function resetNmtFilter() {
+      selectedNmtWordId = 'all';
+      document.getElementById('nmt-word-select').value = 'all';
+      renderNmtSection(true);
+    }
+
+    function renderNmtSection(reshuffle = false) {
+      if (reshuffle || activeNmtList.length === 0) {
+        shuffleCounter += 1;
+        let filtered = getFilteredData(NMT_QUESTIONS);
+        if (selectedNmtWordId !== 'all') {
+          filtered = filtered.filter(q => q.vocabId === selectedNmtWordId);
+        }
+        activeNmtList = filtered.map((q, idx) => ({
+          ...q,
+          shuffledOptions: arrangeBalancedOptions(q.options, q.correctText, idx, shuffleCounter, q.distractors)
+        }));
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const container = document.getElementById('nmt-container');
+      const countLabel = document.getElementById('nmt-count-label');
+      const activeWordLabel = document.getElementById('nmt-active-word-label');
+
+      countLabel.textContent = `Показано: ${activeNmtList.length} завдань НМТ`;
+      if (selectedNmtWordId === 'all') {
+        activeWordLabel.textContent = `Режим: усі слова поточної теми (${getFilteredData(VOCAB_DATA).length * 5} завдань)`;
+      } else {
+        const voc = VOCAB_DATA.find(v => v.id === selectedNmtWordId);
+        activeWordLabel.textContent = `Слово: ${voc ? voc.phrase : ''} (5 завдань НМТ)`;
+      }
+
+      container.innerHTML = activeNmtList.map((q, idx) => `
+        <div id="nmt-card-${q.id}" class="bg-white hairline-box p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3.5 hairline-b">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-tangerine">
+                НМТ № ${idx + 1}
+              </span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.08em] px-2.5 py-0.5 bg-cream hairline-box text-graphite">
+                ${q.format}
+              </span>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-forest bg-lime/25 px-2.5 py-0.5 hairline-box">
+              ЦІЛЬОВА ОДИНИЦЯ: ${q.vocabPhrase}
+            </span>
+          </div>
+
+          <p class="text-base font-semibold text-graphite mb-4 leading-snug">${q.question}</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${q.shuffledOptions.map((opt, optIdx) => `
+              <button type="button" onclick="checkNmtAnswer('${q.id}', ${optIdx})" id="nmt-btn-${q.id}-${optIdx}"
+                class="choice-btn text-left px-4 py-3 text-sm font-medium flex items-start gap-3">
+                <span id="nmt-badge-${q.id}-${optIdx}" class="w-6 h-6 bg-cream hairline-box text-graphite text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${letters[optIdx]}
+                </span>
+                <span class="leading-snug">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="nmt-fb-${q.id}" class="hidden mt-4 p-3.5 text-sm leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkNmtAnswer(qId, selectedOptIdx) {
+      const q = activeNmtList.find(item => item.id === qId);
+      if (!q) return;
+
+      const selectedText = q.shuffledOptions[selectedOptIdx];
+      const isCorrect = selectedText === q.correctText;
+      const fb = document.getElementById(`nmt-fb-${qId}`);
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.getElementById(`nmt-btn-${qId}-${idx}`);
+        const badge = document.getElementById(`nmt-badge-${qId}-${idx}`);
+        btn.disabled = true;
+
+        if (opt === q.correctText) {
+          btn.classList.add('is-correct');
+          badge.className = 'w-6 h-6 bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
+        } else if (idx === selectedOptIdx && !isCorrect) {
+          btn.classList.add('is-incorrect');
+          badge.className = 'w-6 h-6 bg-[#9E2A2B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+
+      if (isCorrect) {
+        markCompleted(`nmt-${qId}`);
+        fb.className = 'mt-4 p-3.5 text-sm leading-relaxed bg-[#EBF4EF] text-forest border border-forest/30';
+        fb.innerHTML = `<strong>CORRECT:</strong> ${q.explanation}`;
+      } else {
+        fb.className = 'mt-4 p-3.5 text-sm leading-relaxed bg-[#FDECEC] text-[#7A1C1D] border border-[#9E2A2B]/30';
+        fb.innerHTML = `<strong>INCORRECT:</strong> Правильна відповідь — <u>${q.correctText}</u>. ${q.explanation}`;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    // Reset All Progress
+    function resetAllProgress() {
+      completedSet.clear();
+      shuffleCounter += 1;
+      initMatchGame();
+      renderQuiz(true);
+      renderFill(true);
+      renderSituations(true);
+      renderNmtSection(true);
+      updateGlobalScore();
+    }
+
+    // Initial Render
+    window.addEventListener('DOMContentLoaded', () => {
+      populateNmtWordDropdown();
+      renderDictionary();
+      initMatchGame();
+      renderQuiz(true);
+      renderFill(true);
+      renderSituations(true);
+      renderNmtSection(true);
+      updateGlobalScore();
+    });
+  </script>
+</body>
+</html>
